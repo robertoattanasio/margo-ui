@@ -3,13 +3,13 @@
 A highlighted note, with an optional title.
 
 ```ts
-Callout<T>(props: CalloutProps<T>): JSX.Element
+Callout(props: CalloutProps): JSX.Element
 ```
 
 | Prop      | Type              | Default   |                                    |
 | --------- | ----------------- | --------- | ---------------------------------- |
-| `as`      | `ElementType`     | `"aside"` | the element or component to render |
-| `...rest` | the props of `as` |           | spread on the element              |
+| `render`    | `ReactElement`    |         | the element to render in its place, `render={<aside />}` by default |
+| `...rest` | the props of the element |           | spread on the element              |
 
 ## Parts
 

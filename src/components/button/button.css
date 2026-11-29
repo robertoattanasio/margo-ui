@@ -1,9 +1,12 @@
+@import "rib-ui/button.css";
+
 @layer components {
   :where(.margo-button) {
     display: flex;
     width: fit-content;
     height: 2rem;
     flex-shrink: 0;
+    gap: 0.75rem;
     align-items: center;
     padding-inline: 0.5rem;
     border: var(--margo-border) solid var(--margo-color-border);
@@ -38,7 +41,8 @@
     scale: 0.95;
   }
 
-  :where(.margo-button[data-margo-disabled="true"]) {
+  :where(.margo-button:disabled),
+  :where(.margo-button[aria-disabled="true"]) {
     opacity: 0.4;
     pointer-events: none;
   }
@@ -67,68 +71,5 @@
     white-space: nowrap;
     direction: ltr;
     text-box: trim-start cap alphabetic;
-  }
-
-  :where(.margo-button-icon-label) {
-    display: grid;
-    align-items: center;
-    gap: 0;
-    grid-template-columns: 1rem 0fr;
-    white-space: nowrap;
-    transition-property: grid-template-columns, gap;
-    transition-duration: 180ms;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  :where(.margo-button-icon-label[data-margo-reverse="true"]) {
-    grid-template-columns: auto 0rem;
-  }
-
-  :where(.margo-button-icon-label[data-margo-direction="left"]) {
-    direction: rtl;
-  }
-
-  :where(.margo-button-slot) {
-    overflow: hidden;
-    min-width: 0;
-    white-space: nowrap;
-    opacity: 0;
-    transition-property: opacity;
-    transition-duration: 180ms;
-    transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
-  }
-
-  :where(
-    .margo-button:focus-visible .margo-button-icon-label,
-    .margo-button[data-margo-open="true"] .margo-button-icon-label
-  ) {
-    gap: var(--margo-button-gap);
-    grid-template-columns: 1rem 1fr;
-  }
-
-  :where(
-    .margo-button:focus-visible .margo-button-icon-label[data-margo-reverse="true"],
-    .margo-button[data-margo-open="true"] .margo-button-icon-label[data-margo-reverse="true"]
-  ) {
-    grid-template-columns: auto 1rem;
-  }
-
-  :where(.margo-button:focus-visible .margo-button-slot, .margo-button[data-margo-open="true"] .margo-button-slot) {
-    opacity: 1;
-  }
-
-  @media (hover: hover) {
-    :where(.margo-button:hover .margo-button-icon-label) {
-      gap: var(--margo-button-gap);
-      grid-template-columns: 1rem 1fr;
-    }
-
-    :where(.margo-button:hover .margo-button-icon-label[data-margo-reverse="true"]) {
-      grid-template-columns: auto 1rem;
-    }
-
-    :where(.margo-button:hover .margo-button-slot) {
-      opacity: 1;
-    }
   }
 }

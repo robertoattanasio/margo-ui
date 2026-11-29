@@ -1,13 +1,15 @@
-import type { ComponentPropsWithRef } from "react";
+import type { ReactNode } from "react";
+import type { SelectControlProps as RibSelectControlProps, SelectProps as RibSelectProps } from "rib-ui";
 
-export type SelectOwnProps<T> = {
-  options?: readonly T[];
-  itemExtractor?: ((args: { row: T; index: number }) => string) | null;
-  valueExtractor?: ((args: { row: T; index: number }) => string | number) | null;
-  placeholder?: string;
-  canBeEmpty?: boolean;
+export type SelectOwnProps = {
   active?: boolean;
-  clickable?: boolean;
 };
 
-export type SelectProps<T> = Omit<ComponentPropsWithRef<"select">, "children"> & SelectOwnProps<T>;
+export type SelectProps = RibSelectProps & SelectOwnProps;
+
+export type SelectControlProps = RibSelectControlProps;
+
+export type SelectIconProps = {
+  children?: ReactNode;
+  className?: string;
+};

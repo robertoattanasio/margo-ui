@@ -3,21 +3,21 @@
 A panel that slides in from an edge, with a body and a footer. Put it inside a [Layer](./layer.md).
 
 ```ts
-Sheet<T>(props: SheetProps<T>): JSX.Element
+Sheet(props: SheetProps): JSX.Element
 ```
 
 | Prop        | Type                                     | Default   |                                    |
 | ----------- | ---------------------------------------- | --------- | ---------------------------------- |
-| `as`        | `ElementType`                            | `"div"`   | the element or component to render |
+| `render`    | `ReactElement`    |         | the element to render in its place, `render={<div />}` by default |
 | `placement` | `"top" \| "right" \| "bottom" \| "left"` | `"right"` | the edge it slides from            |
-| `...rest`   | the props of `as`                        |           | spread on the element              |
+| `...rest`   | the props of the element                        |           | spread on the element              |
 
 ## Parts
 
 | Part           | Element | Class                |                                         |
 | -------------- | ------- | -------------------- | --------------------------------------- |
-| `Sheet.Body`   | `div`   | `margo-sheet-body`   | the scrolling content. Takes `as`       |
-| `Sheet.Footer` | `div`   | `margo-sheet-footer` | actions, aligned to the end. Takes `as` |
+| `Sheet.Body`   | `div`   | `margo-sheet-body`   | the scrolling content. Takes `render`       |
+| `Sheet.Footer` | `div`   | `margo-sheet-footer` | actions, aligned to the end. Takes `render` |
 
 ## Data attributes
 

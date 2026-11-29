@@ -1,11 +1,9 @@
-import type { TagProps } from "react-renderable";
-import type { ComponentPropsWithoutRef, ElementType } from "react";
+import type { TextAreaControlProps as RibTextAreaControlProps, TextAreaProps as RibTextAreaProps } from "rib-ui";
 
 export type TextAreaOwnProps = {
   active?: boolean;
-  clickable?: boolean;
 };
 
-export type TextAreaProps<T extends ElementType = "div"> = TagProps<T, TextAreaOwnProps>;
+export type TextAreaProps = RibTextAreaProps & TextAreaOwnProps;
 
-export type TextAreaTextProps = ComponentPropsWithoutRef<"textarea">;
+export type TextAreaControlProps = RibTextAreaControlProps;

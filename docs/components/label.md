@@ -3,15 +3,15 @@
 A form label.
 
 ```ts
-Label<T>(props: LabelProps<T>): JSX.Element
+Label(props: LabelProps): JSX.Element
 ```
 
 | Prop       | Type              | Default   |                                                     |
 | ---------- | ----------------- | --------- | --------------------------------------------------- |
-| `as`       | `ElementType`     | `"label"` | the element or component to render                  |
+| `render`    | `ReactElement`    |         | the element to render in its place, `render={<label />}` by default |
 | `disabled` | `boolean`         | `false`   | dims it                                             |
 | `spaced`   | `boolean`         | `false`   | an indent and a bottom margin, to sit above a field |
-| `...rest`  | the props of `as` |           | spread on the element                               |
+| `...rest`  | the props of the element |           | spread on the element                               |
 
 ## Data attributes
 
@@ -29,6 +29,6 @@ Class: `margo-label`.
   email
 </Label>
 <Input>
-  <Input.Text id="email" />
+  <Input.Control id="email" />
 </Input>
 ```

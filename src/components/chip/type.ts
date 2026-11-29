@@ -1,8 +1,8 @@
-import type { TagProps } from "react-renderable";
-import type { ElementType } from "react";
+import type { ComponentProps } from "react";
+import type { RibProps } from "rib-ui";
 
 export type ChipOwnProps = {
   active?: boolean;
 };
 
-export type ChipProps<T extends ElementType = "div"> = TagProps<T, ChipOwnProps>;
+export type ChipProps = ComponentProps<"div"> & Pick<RibProps, "render"> & ChipOwnProps;

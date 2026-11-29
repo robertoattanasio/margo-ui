@@ -1,12 +1,12 @@
 # Toggle
 
-A switch: a native checkbox with `role="switch"`.
+A switch: a native checkbox with `role="switch"`. Built on rib-ui's `Toggle.Control`.
 
 ```ts
 Toggle(props: ToggleProps): JSX.Element
 ```
 
-Every other prop is spread on the element: the props of `<input>`, without `type` and `role`, `ref` included.
+`clickable` and `render` come from rib-ui. Every other prop is spread on the element: the props of `<input>`, without `type` and `role`, `ref` included.
 
 ## Custom properties
 

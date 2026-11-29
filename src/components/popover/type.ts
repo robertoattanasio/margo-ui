@@ -1,19 +1,18 @@
-import type { TagProps } from "react-renderable";
-import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
+import type {
+  PopoverAnchorProps as RibPopoverAnchorProps,
+  PopoverContentProps as RibPopoverContentProps,
+  PopoverProps as RibPopoverProps,
+} from "rib-ui";
+import type { ButtonProps } from "../button/type.js";
 
 export type PopoverPlacement = "top" | "right" | "bottom" | "left";
 
 export type PopoverAlign = "start" | "center" | "end";
 
-export type PopoverProps = ComponentPropsWithoutRef<"div"> & {
-  open?: boolean;
-  onClose?: () => void;
-  dismissible?: boolean;
-  placement?: PopoverPlacement;
-  align?: PopoverAlign;
-  children?: ReactNode;
-};
+export type PopoverProps = RibPopoverProps;
 
-export type PopoverAnchorProps<T extends ElementType = "div"> = TagProps<T>;
+export type PopoverAnchorProps = RibPopoverAnchorProps;
 
-export type PopoverBodyProps<T extends ElementType = "div"> = TagProps<T>;
+export type PopoverTriggerProps = ButtonProps & { expanded?: boolean };
+
+export type PopoverContentProps = RibPopoverContentProps;

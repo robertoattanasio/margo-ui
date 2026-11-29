@@ -1,8 +1,8 @@
-import type { TagProps } from "react-renderable";
-import type { ElementType } from "react";
+import type { ComponentProps } from "react";
+import type { RibProps } from "rib-ui";
 
 export type SpinnerOwnProps = {
   label?: string;
 };
 
-export type SpinnerProps<T extends ElementType = "span"> = TagProps<T, SpinnerOwnProps>;
+export type SpinnerProps = ComponentProps<"span"> & Pick<RibProps, "render"> & SpinnerOwnProps;

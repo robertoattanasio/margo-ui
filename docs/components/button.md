@@ -1,78 +1,61 @@
 # Button
 
-A button with a ripple, and parts for an icon, a label, or an icon that reveals its label.
+A button with a ripple, and parts for an icon and a label. Built on rib-ui's `Button`.
 
 ```ts
-Button<T>(props: ButtonProps<T>): JSX.Element
+Button(props: ButtonProps): JSX.Element
 ```
 
-| Prop        | Type                             | Default    |                                                                |
-| ----------- | -------------------------------- | ---------- | -------------------------------------------------------------- |
-| `as`        | `ElementType`                    | `"button"` | the element or component to render                             |
-| `clickable` | `boolean`                        | `true`     | `false` sets `inert` and turns the ripple off                  |
-| `disabled`  | `boolean`                        | `false`    | native `disabled` on a `<button>`, `aria-disabled` otherwise   |
-| `active`    | `boolean`                        | `false`    | a selected state                                               |
-| `open`      | `boolean`                        | `false`    | something it controls is open. Also reveals `Button.IconLabel` |
-| `onClick`   | `MouseEventHandler<HTMLElement>` |            | not called while `disabled`                                    |
-| `...rest`   | the props of `as`                |            | spread on the element                                          |
+| Prop        | Type           | Default      |                                                                          |
+| ----------- | -------------- | ------------ | ------------------------------------------------------------------------ |
+| `render`    | `ReactElement` | `<button />` | the element to render in its place, `render={<a href="…" />}`            |
+| `clickable` | `boolean`      | `true`       | `false` makes it non-interactive, out of the tab order, ripple off       |
+| `disabled`  | `boolean`      | `false`      | native `disabled`; a `div` or a link rendered as a button gets `aria-disabled` |
+| `active`    | `boolean`      | `false`      | a selected state                                                         |
+| `...rest`   | the props of `<button>`, or of the element given to `render` |  | spread on the element            |
 
 ## Parts
 
-| Part               | Element | Class                     |                                                 |
-| ------------------ | ------- | ------------------------- | ----------------------------------------------- |
-| `Button.Icon`      | `span`  | `margo-button-icon`       | an icon, `children`                             |
-| `Button.Label`     | `span`  | `margo-button-label`      | a label, `children`                             |
-| `Button.IconLabel` | `span`  | `margo-button-icon-label` | an icon with a label that slides out, see below |
+| Part           | Element | Class                | Built on              |                     |
+| -------------- | ------- | -------------------- | --------------------- | ------------------- |
+| `Button.Icon`  | `span`  | `margo-button-icon`  | `Button.Icon` of rib  | an icon, `children` |
+| `Button.Label` | `span`  | `margo-button-label` | `Button.Label` of rib | a label, `children` |
 
 ## Data attributes
 
-| Attribute             |            |
-| --------------------- | ---------- |
-| `data-margo-active`   | `active`   |
-| `data-margo-open`     | `open`     |
-| `data-margo-disabled` | `disabled` |
+| Attribute           |          |
+| ------------------- | -------- |
+| `data-margo-active` | `active` |
 
-## Button.IconLabel
-
-| Prop        | Type                | Default    |                                        |
-| ----------- | ------------------- | ---------- | -------------------------------------- |
-| `icon`      | `ReactNode`         | required   | a `Button.Icon`                        |
-| `label`     | `ReactNode`         | required   | a `Button.Label`                       |
-| `gap`       | `string`            | `"0.5rem"` | space between them once revealed       |
-| `reverse`   | `boolean`           | `false`    | show the label, reveal the icon        |
-| `direction` | `"left" \| "right"` | `"right"`  | the side the hidden part slides out to |
-| `className` | `string`            |            |                                        |
-
-Only the icon shows, and the label slides out on hover, on `:focus-visible`, or while the Button is `open`. With `reverse`, the label shows and the icon slides out.
+`disabled` is read from `:disabled` and `[aria-disabled="true"]`, `clickable` from `[data-clickable="false"]`: both come from rib-ui.
 
 ## Behavior
 
-- Wrapped in [Ripple](../decorators/ripple.md): the ripple plays on pointer up, unless `disabled` or not `clickable`.
-- Changing `reverse` on `Button.IconLabel` remounts it, without a transition.
+- Everything rib-ui's `Button` does: a `div` given to `render` behaves as a button (role, tab stop, Enter and Space), a link loses its `href` when disabled, `type="button"` by default.
+- Primary border and shadow when active or focused, `on-main` border on hover.
+- Scales down while pressed, and ripples from the pointer.
+- The label is lowercase and never wraps.
+- Dimmed and without pointer events when disabled.
 - Parts work from Server Components: only the root is a client component.
-- Types: `ButtonProps`, `ButtonIconProps`, `ButtonLabelProps`, `ButtonIconLabelProps`, `ButtonIconLabelDirection`.
 
-Class: `margo-button`.
+Class: `margo-button`. Import `rib-ui/button.css` before `margo-ui/css` is not needed: `margo.css` imports it.
+
+## Removed in 8.0
+
+- `as`: use `render`.
+- `open` and `Button.IconLabel`: the icon that revealed its label. Compose `Button.Icon` and `Button.Label`.
 
 ## Example
 
 ```tsx
-<Button onClick={save}>
-  <Button.Label>Save</Button.Label>
+<Button active onClick={send}>
+  <Button.Icon>
+    <MdSend />
+  </Button.Icon>
+  <Button.Label>send</Button.Label>
 </Button>
 
-<Button aria-label="Settings">
-  <Button.IconLabel
-    icon={
-      <Button.Icon>
-        <MdSettings />
-      </Button.Icon>
-    }
-    label={<Button.Label>Settings</Button.Label>}
-  />
-</Button>
-
-<Button as="a" href="/docs">
-  <Button.Label>Docs</Button.Label>
+<Button render={<a href="/docs" />}>
+  <Button.Label>docs</Button.Label>
 </Button>
 ```

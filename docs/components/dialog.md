@@ -3,20 +3,20 @@
 The box of a modal dialog, with a body and a footer. Put it inside a [Layer](./layer.md).
 
 ```ts
-Dialog<T>(props: DialogProps<T>): JSX.Element
+Dialog(props: DialogProps): JSX.Element
 ```
 
 | Prop      | Type              | Default |                                    |
 | --------- | ----------------- | ------- | ---------------------------------- |
-| `as`      | `ElementType`     | `"div"` | the element or component to render |
-| `...rest` | the props of `as` |         | spread on the element              |
+| `render`    | `ReactElement`    |         | the element to render in its place, `render={<div />}` by default |
+| `...rest` | the props of the element |         | spread on the element              |
 
 ## Parts
 
 | Part            | Element | Class                 |                                         |
 | --------------- | ------- | --------------------- | --------------------------------------- |
-| `Dialog.Body`   | `div`   | `margo-dialog-body`   | the scrolling content. Takes `as`       |
-| `Dialog.Footer` | `div`   | `margo-dialog-footer` | actions, aligned to the end. Takes `as` |
+| `Dialog.Body`   | `div`   | `margo-dialog-body`   | the scrolling content. Takes `render`       |
+| `Dialog.Footer` | `div`   | `margo-dialog-footer` | actions, aligned to the end. Takes `render` |
 
 ## Behavior
 

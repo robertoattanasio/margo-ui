@@ -1,3 +1,5 @@
+@import "rib-ui/select.css";
+
 @layer components {
   :where(.margo-select) {
     position: relative;
@@ -5,6 +7,8 @@
     width: 100%;
     height: 2.5rem;
     align-items: center;
+    gap: 0.25rem;
+    padding-inline: 0.75rem;
     border: var(--margo-border) solid transparent;
     border-radius: var(--margo-radius);
     background-color: var(--margo-color-low);
@@ -39,7 +43,7 @@
     min-width: 0;
     height: 100%;
     flex: 1;
-    padding-left: 0.75rem;
+    padding: 0;
     border-radius: var(--margo-radius);
     background-color: transparent;
     color: var(--margo-color-on-main);
@@ -71,18 +75,15 @@
 
   :where(.margo-select-icon) {
     display: flex;
-    width: 2rem;
-    height: 100%;
+    width: 1rem;
+    height: 1rem;
     flex: none;
     align-items: center;
     justify-content: center;
-    padding-right: 0.75rem;
-    padding-left: 0.25rem;
     pointer-events: none;
   }
 
   :where(.margo-select-arrow) {
     font-size: 1.125rem;
-    translate: 0.125rem 0;
   }
 }

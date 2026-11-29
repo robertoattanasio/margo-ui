@@ -3,13 +3,13 @@
 A surface with a border and a radius.
 
 ```ts
-Card<T>(props: CardProps<T>): JSX.Element
+Card(props: CardProps): JSX.Element
 ```
 
 | Prop      | Type              | Default |                                    |
 | --------- | ----------------- | ------- | ---------------------------------- |
-| `as`      | `ElementType`     | `"div"` | the element or component to render |
-| `...rest` | the props of `as` |         | spread on the element              |
+| `render`    | `ReactElement`    |         | the element to render in its place, `render={<div />}` by default |
+| `...rest` | the props of the element |         | spread on the element              |
 
 Class: `margo-card`.
 

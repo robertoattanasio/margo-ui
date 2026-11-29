@@ -3,14 +3,14 @@
 A spinning loader.
 
 ```ts
-Spinner<T>(props: SpinnerProps<T>): JSX.Element
+Spinner(props: SpinnerProps): JSX.Element
 ```
 
 | Prop      | Type              | Default     |                                    |
 | --------- | ----------------- | ----------- | ---------------------------------- |
-| `as`      | `ElementType`     | `"span"`    | the element or component to render |
+| `render`    | `ReactElement`    |         | the element to render in its place, `render={<span />}` by default |
 | `label`   | `string`          | `"Loading"` | its accessible name                |
-| `...rest` | the props of `as` |             | spread on the element              |
+| `...rest` | the props of the element |             | spread on the element              |
 
 ## Behavior
 

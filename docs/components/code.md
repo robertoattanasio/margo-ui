@@ -3,14 +3,14 @@
 Inline code.
 
 ```ts
-Code<T>(props: CodeProps<T>): JSX.Element
+Code(props: CodeProps): JSX.Element
 ```
 
 | Prop      | Type              | Default  |                                    |
 | --------- | ----------------- | -------- | ---------------------------------- |
-| `as`      | `ElementType`     | `"code"` | the element or component to render |
+| `render`    | `ReactElement`    |         | the element to render in its place, `render={<code />}` by default |
 | `filled`  | `boolean`         | `false`  | adds a background                  |
-| `...rest` | the props of `as` |          | spread on the element              |
+| `...rest` | the props of the element |          | spread on the element              |
 
 ## Data attributes
 

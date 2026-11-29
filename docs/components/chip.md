@@ -3,14 +3,14 @@
 A small rounded tag.
 
 ```ts
-Chip<T>(props: ChipProps<T>): JSX.Element
+Chip(props: ChipProps): JSX.Element
 ```
 
 | Prop      | Type              | Default |                                    |
 | --------- | ----------------- | ------- | ---------------------------------- |
-| `as`      | `ElementType`     | `"div"` | the element or component to render |
+| `render`    | `ReactElement`    |         | the element to render in its place, `render={<div />}` by default |
 | `active`  | `boolean`         | `false` | a selected state                   |
-| `...rest` | the props of `as` |         | spread on the element              |
+| `...rest` | the props of the element |         | spread on the element              |
 
 ## Data attributes
 

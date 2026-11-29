@@ -3,13 +3,13 @@
 A row with a leading slot, a title and a trailing slot.
 
 ```ts
-Header<T>(props: HeaderProps<T>): JSX.Element
+Header(props: HeaderProps): JSX.Element
 ```
 
 | Prop      | Type              | Default    |                                    |
 | --------- | ----------------- | ---------- | ---------------------------------- |
-| `as`      | `ElementType`     | `"header"` | the element or component to render |
-| `...rest` | the props of `as` |            | spread on the element              |
+| `render`    | `ReactElement`    |         | the element to render in its place, `render={<header />}` by default |
+| `...rest` | the props of the element |            | spread on the element              |
 
 ## Parts
 

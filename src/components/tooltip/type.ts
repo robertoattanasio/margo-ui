@@ -1,14 +1,7 @@
-import type { TagProps } from "react-renderable";
-import type { ElementType, ReactNode } from "react";
+import type { TooltipContentProps as RibTooltipContentProps, TooltipProps as RibTooltipProps } from "rib-ui";
 
 export type TooltipPlacement = "top" | "right" | "bottom" | "left";
 
-export type TooltipOwnProps = {
-  label?: string;
-  id?: string;
-  content?: ReactNode;
-  placement?: TooltipPlacement;
-  children?: ReactNode;
-};
+export type TooltipProps = RibTooltipProps;
 
-export type TooltipProps<T extends ElementType = "div"> = TagProps<T, TooltipOwnProps>;
+export type TooltipContentProps = RibTooltipContentProps;

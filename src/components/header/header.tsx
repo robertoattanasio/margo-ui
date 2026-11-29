@@ -1,30 +1,29 @@
-import { Tag } from "react-renderable";
+import { renderElement } from "rib-ui";
 
 import { join } from "../../utils/join/join.js";
 
-import type { ElementType } from "react";
 import type { HeaderLeadingProps, HeaderProps, HeaderTitleProps, HeaderTrailingProps } from "./type.js";
 
-export const Header = <T extends ElementType = "header">({ className, children, ...rest }: HeaderProps<T>) => (
-  <Tag {...Tag.forward<T>(rest, "header")} className={join("margo-header", className)}>
-    {children}
-  </Tag>
-);
+export const Header = ({ render, className, ...rest }: HeaderProps) =>
+  renderElement({ render, fallback: <header />, props: { className: join("margo-header", className), ...rest } });
 
-Header.Leading = ({ children, className }: HeaderLeadingProps) => (
-  <span data-margo-header-slot={true} className={join("margo-header-leading", className)}>
-    {children}
-  </span>
-);
+Header.Leading = ({ render, className, ...rest }: HeaderLeadingProps) =>
+  renderElement({
+    render,
+    fallback: <span />,
+    props: { "data-margo-header-slot": true, className: join("margo-header-leading", className), ...rest },
+  });
 
-Header.Title = ({ children, id, className }: HeaderTitleProps) => (
-  <span data-margo-header-slot={true} id={id} className={join("margo-header-title", className)}>
-    {children}
-  </span>
-);
+Header.Title = ({ render, className, ...rest }: HeaderTitleProps) =>
+  renderElement({
+    render,
+    fallback: <span />,
+    props: { "data-margo-header-slot": true, className: join("margo-header-title", className), ...rest },
+  });
 
-Header.Trailing = ({ children, className }: HeaderTrailingProps) => (
-  <span data-margo-header-slot={true} className={join("margo-header-trailing", className)}>
-    {children}
-  </span>
-);
+Header.Trailing = ({ render, className, ...rest }: HeaderTrailingProps) =>
+  renderElement({
+    render,
+    fallback: <span />,
+    props: { "data-margo-header-slot": true, className: join("margo-header-trailing", className), ...rest },
+  });

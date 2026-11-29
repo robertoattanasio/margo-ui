@@ -51,24 +51,24 @@
     translate: 0 100%;
   }
 
-  :where(dialog[open] .margo-sheet) {
+  :where(dialog[data-open] .margo-sheet) {
     translate: 0 0;
   }
 
   @starting-style {
-    :where(dialog[open] .margo-sheet[data-margo-placement="left"]) {
+    :where(dialog[data-open] .margo-sheet[data-margo-placement="left"]) {
       translate: -100% 0;
     }
 
-    :where(dialog[open] .margo-sheet[data-margo-placement="right"]) {
+    :where(dialog[data-open] .margo-sheet[data-margo-placement="right"]) {
       translate: 100% 0;
     }
 
-    :where(dialog[open] .margo-sheet[data-margo-placement="top"]) {
+    :where(dialog[data-open] .margo-sheet[data-margo-placement="top"]) {
       translate: 0 -100%;
     }
 
-    :where(dialog[open] .margo-sheet[data-margo-placement="bottom"]) {
+    :where(dialog[data-open] .margo-sheet[data-margo-placement="bottom"]) {
       translate: 0 100%;
     }
   }

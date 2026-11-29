@@ -1,8 +1,8 @@
-import type { TagProps } from "react-renderable";
-import type { ElementType } from "react";
+import type { ComponentProps } from "react";
+import type { RibProps } from "rib-ui";
 
 export type CodeOwnProps = {
   filled?: boolean;
 };
 
-export type CodeProps<T extends ElementType = "code"> = TagProps<T, CodeOwnProps>;
+export type CodeProps = ComponentProps<"code"> & Pick<RibProps, "render"> & CodeOwnProps;

@@ -1,42 +1,26 @@
 "use client";
 
-import { Tag } from "react-renderable";
+import { Button as RibButton } from "rib-ui";
 
 import { Ripple } from "../../hoc/ripple/ripple.js";
 import { join } from "../../utils/join/join.js";
 
-import type { ElementType, MouseEvent } from "react";
 import type { ButtonProps } from "./type.js";
 
-export const ButtonClient = <T extends ElementType = "button">({
+export const ButtonClient = ({
   clickable = true,
   disabled = false,
   active = false,
-  open = false,
   className,
-  onClick,
   ...rest
-}: ButtonProps<T>) => {
-  const isNativeButton = (rest.as ?? "button") === "button";
-
-  const handleClick = (event: MouseEvent<HTMLElement>) => {
-    if (disabled) return event.preventDefault();
-    onClick?.(event);
-  };
-
-  return (
-    <Ripple disabled={disabled || !clickable}>
-      <Tag
-        {...Tag.forward<T>(rest, "button")}
-        data-margo-open={open}
-        data-margo-disabled={disabled}
-        data-margo-active={active}
-        disabled={(isNativeButton && disabled) || undefined}
-        aria-disabled={(!isNativeButton && disabled) || undefined}
-        inert={!clickable || undefined}
-        onClick={handleClick}
-        className={join("margo-button", className)}
-      />
-    </Ripple>
-  );
-};
+}: ButtonProps) => (
+  <Ripple disabled={disabled || !clickable}>
+    <RibButton
+      {...rest}
+      clickable={clickable}
+      disabled={disabled}
+      data-margo-active={active}
+      className={join("margo-button", className)}
+    />
+  </Ripple>
+);

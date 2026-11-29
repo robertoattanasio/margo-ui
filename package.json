@@ -53,8 +53,8 @@
     "build:release": "npm run ts:check && npm run build && npm pack && changeset publish && git push --follow-tags"
   },
   "dependencies": {
-    "react-icons": "^5.7.0",
-    "react-renderable": "^1.0.4"
+    "react-renderable": "^1.0.4",
+    "rib-ui": "^0.1.0"
   },
   "peerDependencies": {
     "react": "^19.0.0",

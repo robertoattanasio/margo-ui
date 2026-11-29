@@ -1,8 +1,8 @@
-import type { TagProps } from "react-renderable";
-import type { ElementType } from "react";
+import type { ComponentProps } from "react";
+import type { RibProps } from "rib-ui";
 
-export type DialogProps<T extends ElementType = "div"> = TagProps<T>;
+export type DialogProps = ComponentProps<"div"> & Pick<RibProps, "render">;
 
-export type DialogBodyProps<T extends ElementType = "div"> = TagProps<T>;
+export type DialogBodyProps = ComponentProps<"div"> & Pick<RibProps, "render">;
 
-export type DialogFooterProps<T extends ElementType = "div"> = TagProps<T>;
+export type DialogFooterProps = ComponentProps<"div"> & Pick<RibProps, "render">;

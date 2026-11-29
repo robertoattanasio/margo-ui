@@ -3,14 +3,14 @@
 A small, plain text button.
 
 ```ts
-ButtonMicro<T>(props: ButtonMicroProps<T>): JSX.Element
+ButtonMicro(props: ButtonMicroProps): JSX.Element
 ```
 
 | Prop      | Type              | Default    |                                    |
 | --------- | ----------------- | ---------- | ---------------------------------- |
-| `as`      | `ElementType`     | `"button"` | the element or component to render |
+| `render`    | `ReactElement`    |         | the element to render in its place, `render={<button />}` by default |
 | `active`  | `boolean`         | `false`    | a selected state                   |
-| `...rest` | the props of `as` |            | spread on the element              |
+| `...rest` | the props of the element |            | spread on the element              |
 
 ## Data attributes
 

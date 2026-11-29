@@ -3,13 +3,13 @@
 A quotation block.
 
 ```ts
-Blockquote<T>(props: BlockquoteProps<T>): JSX.Element
+Blockquote(props: BlockquoteProps): JSX.Element
 ```
 
 | Prop      | Type              | Default        |                                    |
 | --------- | ----------------- | -------------- | ---------------------------------- |
-| `as`      | `ElementType`     | `"blockquote"` | the element or component to render |
-| `...rest` | the props of `as` |                | spread on the element              |
+| `render`    | `ReactElement`    |         | the element to render in its place, `render={<blockquote />}` by default |
+| `...rest` | the props of the element |                | spread on the element              |
 
 Class: `margo-blockquote`.
 

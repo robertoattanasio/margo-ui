@@ -1,44 +1,17 @@
-import { MdKeyboardArrowDown } from "react-icons/md";
-
-import { List } from "react-renderable";
+import { Chevron, Select as RibSelect } from "rib-ui";
 
 import { join } from "../../utils/join/join.js";
 
-import type { SelectProps } from "./type.js";
+import type { SelectControlProps, SelectIconProps, SelectProps } from "./type.js";
 
-export const Select = <T,>({
-  options = [],
-  itemExtractor = null,
-  valueExtractor = null,
-  placeholder = "",
-  canBeEmpty = false,
-  active = false,
-  clickable = true,
-  className,
-  ...rest
-}: SelectProps<T>) => {
-  return (
-    <div data-margo-active={active} inert={!clickable || undefined} className={join("margo-select", className)}>
-      <select {...rest} className="margo-select-control">
-        {placeholder ? (
-          <option value="" disabled={!canBeEmpty} hidden={!canBeEmpty}>
-            {placeholder}
-          </option>
-        ) : null}
+export const Select = ({ active = false, className, ...rest }: SelectProps) => (
+  <RibSelect {...rest} data-margo-active={active} className={join("margo-select", className)} />
+);
 
-        <List
-          array={options}
-          itemExtractor={({ row, index }) => (
-            <option key={valueExtractor?.({ row, index }) ?? index} value={valueExtractor?.({ row, index })}>
-              {itemExtractor?.({ row, index })}
-            </option>
-          )}
-        />
-      </select>
+Select.Control = ({ className, ...rest }: SelectControlProps) => (
+  <RibSelect.Control {...rest} className={join("margo-select-control", className)} />
+);
 
-      <span className="margo-select-icon">
-        <MdKeyboardArrowDown className="margo-select-arrow" />
-      </span>
-    </div>
-  );
-};
+Select.Icon = ({ children = <Chevron className="margo-select-arrow" />, className }: SelectIconProps) => (
+  <RibSelect.Icon className={join("margo-select-icon", className)}>{children}</RibSelect.Icon>
+);

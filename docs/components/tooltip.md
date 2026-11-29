@@ -1,44 +1,45 @@
 # Tooltip
 
-A bubble shown on hover or focus, next to its children.
+A bubble shown next to its trigger, on hover and on focus. Built on rib-ui's `Tooltip`.
 
 ```ts
-Tooltip<T>(props: TooltipProps<T>): JSX.Element
+Tooltip(props: TooltipProps): JSX.Element
 ```
 
-| Prop        | Type                                     | Default    |                                                     |
-| ----------- | ---------------------------------------- | ---------- | --------------------------------------------------- |
-| `as`        | `ElementType`                            | `"div"`    | the element or component to render                  |
-| `content`   | `ReactNode`                              |            | what the bubble shows                               |
-| `label`     | `string`                                 |            | the bubble's `aria-label` while it has no `content` |
-| `placement` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` |                                                     |
-| `id`        | `string`                                 |            | on the bubble, for `aria-describedby`               |
-| `...rest`   | the props of `as`                        |            | spread on the element                               |
+| Prop       | Type                  | Default |                                    |
+| ---------- | --------------------- | ------- | ---------------------------------- |
+| `render`   | `ReactElement`        |         | the element to render in its place |
+| `children` | `ReactNode`           |         | the trigger, then the content      |
+| `...rest`  | the props of `<span>` |         | spread on the element              |
 
-## Data attributes
+## Parts
 
-| Attribute              |                                         |
-| ---------------------- | --------------------------------------- |
-| `data-margo-filled`    | on the bubble: whether it has `content` |
-| `data-margo-placement` | on the bubble: `placement`              |
+| Part              | Element | Class                   |                                                        |
+| ----------------- | ------- | ----------------------- | ------------------------------------------------------ |
+| `Tooltip.Content` | `span`  | `margo-tooltip-content` | the bubble, `role="tooltip"`; `placement` and `id`     |
+
+`Tooltip.Content` takes `placement` (`"top" | "right" | "bottom" | "left"`, `"top"` by default), an `id` for the trigger's `aria-describedby`, and the props of `<span>`.
 
 ## Behavior
 
-- The bubble shows only when it has `content`, on hover or when focus is inside.
-- It keeps the last `content` after `content` is cleared, so it fades out with its text.
-- The bubble's text is lowercase and on one line.
-- A client component.
+- Shows on hover after 400ms, and at once while the trigger has a visible focus (keyboard, not a click): rib-ui does it, in CSS.
+- Positioned absolutely around the trigger: it doesn't flip or avoid the viewport edges.
+- The bubble's text is lowercase and on one line, and fades in and out.
+- Removed in 8.0: `as`, `content`, `label` and `id` on the root. The content is `Tooltip.Content`.
 
 Class: `margo-tooltip`.
 
 ## Example
 
 ```tsx
-<Tooltip content="Copy link" placement="top" id="copy-tip">
+<Tooltip>
   <Button aria-describedby="copy-tip" onClick={copy}>
     <Button.Icon>
       <MdLink />
     </Button.Icon>
   </Button>
+  <Tooltip.Content id="copy-tip" placement="top">
+    Copy link
+  </Tooltip.Content>
 </Tooltip>
 ```

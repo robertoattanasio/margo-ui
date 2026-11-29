@@ -1,14 +1,11 @@
-import { Tag } from "react-renderable";
+import { renderElement } from "rib-ui";
 
 import { join } from "../../utils/join/join.js";
 
-import type { ElementType } from "react";
 import type { CalloutProps, CalloutTitleProps } from "./type.js";
 
-export const Callout = <T extends ElementType = "aside">({ className, ...rest }: CalloutProps<T>) => (
-  <Tag {...Tag.forward<T>(rest, "aside")} className={join("margo-callout", className)} />
-);
+export const Callout = ({ render, className, ...rest }: CalloutProps) =>
+  renderElement({ render, fallback: <aside />, props: { className: join("margo-callout", className), ...rest } });
 
-Callout.Title = ({ children, className }: CalloutTitleProps) => (
-  <span className={join("margo-callout-title", className)}>{children}</span>
-);
+Callout.Title = ({ render, className, ...rest }: CalloutTitleProps) =>
+  renderElement({ render, fallback: <span />, props: { className: join("margo-callout-title", className), ...rest } });

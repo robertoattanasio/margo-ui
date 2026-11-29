@@ -1,23 +1,22 @@
 # TextArea
 
-A multi-line field: a box holding a native `<textarea>`.
+A multi-line field: a box holding a native `<textarea>`. Built on rib-ui's `TextArea`.
 
 ```ts
-TextArea<T>(props: TextAreaProps<T>): JSX.Element
+TextArea(props: TextAreaProps): JSX.Element
 ```
 
 | Prop        | Type              | Default |                                    |
 | ----------- | ----------------- | ------- | ---------------------------------- |
-| `as`        | `ElementType`     | `"div"` | the element or component to render |
+| `render`    | `ReactElement`    |         | the element to render in its place |
 | `active`    | `boolean`         | `false` | a highlighted state                |
-| `clickable` | `boolean`         | `true`  | `false` sets `inert`               |
-| `...rest`   | the props of `as` |         | spread on the element              |
+| `...rest`   | the props of `<div>` |      | spread on the element              |
 
 ## Parts
 
 | Part            | Element    | Class                  |                                                                         |
 | --------------- | ---------- | ---------------------- | ----------------------------------------------------------------------- |
-| `TextArea.Text` | `textarea` | `margo-text-area-text` | the native textarea, every prop of `<textarea>`. `rows` defaults to `4` |
+| `TextArea.Control` | `textarea` | `margo-text-area-control` | the native textarea, every prop of `<textarea>`, `clickable` and `render` from rib-ui. `rows` defaults to `4` |
 
 ## Data attributes
 
@@ -27,7 +26,10 @@ TextArea<T>(props: TextAreaProps<T>): JSX.Element
 
 ## Behavior
 
-- The root is a box, not the textarea: `value`, `onChange` and the rest go on `TextArea.Text`.
+- `clickable` goes on `TextArea.Control`, as in rib-ui: the box has no behaviour of its own.
+- The root is a box, not the textarea: `value`, `onChange` and the rest go on `TextArea.Control`.
+- Fixed height from `rows`: rib-ui's auto-grow (`field-sizing: content`) is switched off by `field-sizing: fixed`.
+- Removed in 8.0: `as` (use `render`) and `TextArea.Text` (now `TextArea.Control`).
 
 Class: `margo-text-area`.
 
@@ -35,6 +37,6 @@ Class: `margo-text-area`.
 
 ```tsx
 <TextArea>
-  <TextArea.Text placeholder="Message" value={message} onChange={(event) => setMessage(event.target.value)} />
+  <TextArea.Control placeholder="Message" value={message} onChange={(event) => setMessage(event.target.value)} />
 </TextArea>
 ```

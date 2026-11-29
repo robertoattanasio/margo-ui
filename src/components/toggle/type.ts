@@ -1,3 +1,3 @@
-import type { ComponentPropsWithRef } from "react";
+import type { ToggleControlProps } from "rib-ui";
 
-export type ToggleProps = Omit<ComponentPropsWithRef<"input">, "type" | "role">;
+export type ToggleProps = Omit<ToggleControlProps, "type" | "role">;

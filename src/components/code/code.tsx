@@ -1,17 +1,12 @@
-import { Tag } from "react-renderable";
+import { renderElement } from "rib-ui";
 
 import { join } from "../../utils/join/join.js";
 
-import type { ElementType } from "react";
 import type { CodeProps } from "./type.js";
 
-export const Code = <T extends ElementType = "code">({
-  filled = false,
-  className,
-  children,
-  ...rest
-}: CodeProps<T>) => (
-  <Tag {...Tag.forward<T>(rest, "code")} data-margo-filled={filled} className={join("margo-code", className)}>
-    {children}
-  </Tag>
-);
+export const Code = ({ render, filled = false, className, ...rest }: CodeProps) =>
+  renderElement({
+    render,
+    fallback: <code />,
+    props: { "data-margo-filled": filled, className: join("margo-code", className), ...rest },
+  });

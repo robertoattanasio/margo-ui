@@ -1,6 +1,6 @@
 # Slider
 
-A native range input, with the filled part of the track drawn.
+A native range input, with the filled part of the track drawn. Built on rib-ui's `Slider`.
 
 ```ts
 Slider(props: SliderProps): JSX.Element
@@ -8,9 +8,11 @@ Slider(props: SliderProps): JSX.Element
 
 | Prop      | Type                                                   | Default |                       |
 | --------- | ------------------------------------------------------ | ------- | --------------------- |
-| `min`     | `number`                                               | `0`     |                       |
-| `max`     | `number`                                               | `100`   |                       |
-| `...rest` | the props of `<input>`, without `type`, `ref` included |         | spread on the element |
+| `min`       | `number`                                               | `0`     |                                                        |
+| `max`       | `number`                                               | `100`   |                                                        |
+| `clickable` | `boolean`                                              | `true`  | `false` makes it non-interactive, out of the tab order |
+| `render`    | `ReactElement`                                         |         | the element to render in its place                     |
+| `...rest`   | the props of `<input>`, without `type`, `ref` included |         | spread on the element                                  |
 
 ## Custom properties
 
@@ -22,8 +24,8 @@ Slider(props: SliderProps): JSX.Element
 | `--margo-slider-thumb-border` | `--margo-color-primary-darken`           |
 | `--margo-slider-thumb-shadow` | a soft shadow, darker in dark mode       |
 | `--margo-slider-thumb-size`   | `1rem`                                   |
-| `--margo-slider-track-size`   | `0.375rem`                               |
-| `--margo-slider-value`        | set by the component: the filled percent |
+| `--margo-slider-track-size`   | `0.25rem`                                |
+| `--rib-slider-value`          | written by rib-ui: the filled percent |
 
 ## Behavior
 

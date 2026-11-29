@@ -1,9 +1,6 @@
-import type { TagProps } from "react-renderable";
-import type { ElementType, ReactNode } from "react";
+import type { ComponentProps } from "react";
+import type { RibProps } from "rib-ui";
 
-export type CalloutProps<T extends ElementType = "aside"> = TagProps<T>;
+export type CalloutProps = ComponentProps<"aside"> & Pick<RibProps, "render">;
 
-export type CalloutTitleProps = {
-  children: ReactNode;
-  className?: string;
-};
+export type CalloutTitleProps = ComponentProps<"span"> & Pick<RibProps, "render">;

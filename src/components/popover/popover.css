@@ -1,3 +1,5 @@
+@import "rib-ui/popover.css";
+
 @layer components {
   :where(.margo-popover-anchor) {
     position: relative;
@@ -33,89 +35,89 @@
     box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.5);
   }
 
-  :where(.margo-popover[data-margo-placement="top"], .margo-popover[data-margo-placement="bottom"]) {
+  :where(.margo-popover[data-placement="top"], .margo-popover[data-placement="bottom"]) {
     margin-block: 0.25rem;
   }
 
-  :where(.margo-popover[data-margo-placement="left"], .margo-popover[data-margo-placement="right"]) {
+  :where(.margo-popover[data-placement="left"], .margo-popover[data-placement="right"]) {
     margin-inline: 0.25rem;
   }
 
-  :where(.margo-popover[data-margo-placement="top"]) {
+  :where(.margo-popover[data-placement="top"]) {
     bottom: 100%;
     transform-origin: bottom;
   }
 
-  :where(.margo-popover[data-margo-placement="bottom"]) {
+  :where(.margo-popover[data-placement="bottom"]) {
     top: 100%;
     transform-origin: top;
   }
 
-  :where(.margo-popover[data-margo-placement="left"]) {
+  :where(.margo-popover[data-placement="left"]) {
     right: 100%;
     transform-origin: right;
   }
 
-  :where(.margo-popover[data-margo-placement="right"]) {
+  :where(.margo-popover[data-placement="right"]) {
     left: 100%;
     transform-origin: left;
   }
 
   :where(
-    .margo-popover[data-margo-placement="top"][data-margo-align="start"],
-    .margo-popover[data-margo-placement="bottom"][data-margo-align="start"]
+    .margo-popover[data-placement="top"][data-align="start"],
+    .margo-popover[data-placement="bottom"][data-align="start"]
   ) {
     left: 0;
   }
 
   :where(
-    .margo-popover[data-margo-placement="top"][data-margo-align="center"],
-    .margo-popover[data-margo-placement="bottom"][data-margo-align="center"]
+    .margo-popover[data-placement="top"][data-align="center"],
+    .margo-popover[data-placement="bottom"][data-align="center"]
   ) {
     left: 50%;
     translate: -50% 0;
   }
 
   :where(
-    .margo-popover[data-margo-placement="top"][data-margo-align="end"],
-    .margo-popover[data-margo-placement="bottom"][data-margo-align="end"]
+    .margo-popover[data-placement="top"][data-align="end"],
+    .margo-popover[data-placement="bottom"][data-align="end"]
   ) {
     right: 0;
   }
 
   :where(
-    .margo-popover[data-margo-placement="left"][data-margo-align="start"],
-    .margo-popover[data-margo-placement="right"][data-margo-align="start"]
+    .margo-popover[data-placement="left"][data-align="start"],
+    .margo-popover[data-placement="right"][data-align="start"]
   ) {
     top: 0;
   }
 
   :where(
-    .margo-popover[data-margo-placement="left"][data-margo-align="center"],
-    .margo-popover[data-margo-placement="right"][data-margo-align="center"]
+    .margo-popover[data-placement="left"][data-align="center"],
+    .margo-popover[data-placement="right"][data-align="center"]
   ) {
     top: 50%;
     translate: 0 -50%;
   }
 
   :where(
-    .margo-popover[data-margo-placement="left"][data-margo-align="end"],
-    .margo-popover[data-margo-placement="right"][data-margo-align="end"]
+    .margo-popover[data-placement="left"][data-align="end"],
+    .margo-popover[data-placement="right"][data-align="end"]
   ) {
     bottom: 0;
   }
 
-  :where(.margo-popover:not([data-margo-open="true"])) {
+  :where(.margo-popover:not([data-open])) {
     visibility: hidden;
     pointer-events: none;
   }
 
-  :where(.margo-popover[data-margo-open="true"]) {
+  :where(.margo-popover[data-open]) {
     opacity: 1;
     scale: 1;
   }
 
-  :where(.margo-popover-body) {
+  :where(.margo-popover-content) {
     display: flex;
     overflow-y: auto;
     width: 16rem;

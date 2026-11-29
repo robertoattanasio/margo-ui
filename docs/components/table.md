@@ -3,13 +3,13 @@
 A table in a horizontally scrolling wrapper, with parts for every element.
 
 ```ts
-Table<T>(props: TableProps<T>): JSX.Element
+Table(props: TableProps): JSX.Element
 ```
 
 | Prop      | Type              | Default   |                                    |
 | --------- | ----------------- | --------- | ---------------------------------- |
-| `as`      | `ElementType`     | `"table"` | the element or component to render |
-| `...rest` | the props of `as` |           | spread on the element              |
+| `render`    | `ReactElement`    |         | the element to render in its place, `render={<table />}` by default |
+| `...rest` | the props of the element |           | spread on the element              |
 
 ## Parts
 
@@ -24,7 +24,7 @@ Table<T>(props: TableProps<T>): JSX.Element
 ## Behavior
 
 - The table sits in a `div.margo-table-wrapper`. `className` and the other props go to the table, not the wrapper.
-- Every part takes `as`.
+- Every part takes `render`.
 
 Class: `margo-table`.
 

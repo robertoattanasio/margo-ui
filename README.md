@@ -1,6 +1,6 @@
 # margo-ui
 
-Margo UI is a set of React components styled with plain CSS. Many components have smaller parts you can compose, and their state is exposed through `data-*` attributes. The component styles have zero specificity, so your own classes can override them directly.
+Margo UI is a set of React components styled with plain CSS, built on [rib-ui](https://github.com/robertoattanasio/rib-ui): the behaviour, the accessibility and the `render` prop come from there, Margo UI adds the look. Many components have smaller parts you can compose, and their state is exposed through native attributes and `data-*` attributes. The component styles have zero specificity, so your own classes can override them directly.
 
 Package: [npmjs.com/package/margo-ui](https://www.npmjs.com/package/margo-ui)
 
@@ -12,7 +12,7 @@ Documentation: [margo-ui.robertoattanasio.com](https://margo-ui.robertoattanasio
 npm install margo-ui
 ```
 
-React 19 and React DOM 19 are required as peer dependencies.
+React 19 and React DOM 19 are required as peer dependencies. `rib-ui` is a dependency and comes with the package.
 
 Import the stylesheet once in your app's entry point or main stylesheet:
 
@@ -71,7 +71,6 @@ Along with the components, Margo UI includes decorators that add effects to othe
 - [BorderGlow](./docs/decorators/border-glow.md)
 - [MaskGradientX](./docs/decorators/mask-gradient-x.md)
 - [MaskGradientY](./docs/decorators/mask-gradient-y.md)
-- [PointerHolder](./docs/decorators/pointer-holder.md)
 - [Ripple](./docs/decorators/ripple.md)
 
 ## Scripts

@@ -1,14 +1,11 @@
-import type { TagProps } from "react-renderable";
-import type { ElementType, MouseEventHandler, ReactNode } from "react";
+import type { ReactNode } from "react";
+import type { ButtonProps as RibButtonProps } from "rib-ui";
 
 export type ItemOwnProps = {
-  clickable?: boolean;
-  disabled?: boolean;
   active?: boolean;
-  onClick?: MouseEventHandler<HTMLElement>;
 };
 
-export type ItemProps<T extends ElementType = "button"> = TagProps<T, ItemOwnProps>;
+export type ItemProps = RibButtonProps & ItemOwnProps;
 
 export type ItemIconProps = {
   children?: ReactNode;

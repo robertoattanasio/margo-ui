@@ -1,9 +1,9 @@
-import type { TagProps } from "react-renderable";
-import type { ElementType } from "react";
+import type { ComponentProps } from "react";
+import type { RibProps } from "rib-ui";
 
 export type LabelOwnProps = {
   disabled?: boolean;
   spaced?: boolean;
 };
 
-export type LabelProps<T extends ElementType = "label"> = TagProps<T, LabelOwnProps>;
+export type LabelProps = ComponentProps<"label"> & Pick<RibProps, "render"> & LabelOwnProps;

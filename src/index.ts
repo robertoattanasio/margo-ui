@@ -26,7 +26,6 @@ export { Tooltip } from "./components/tooltip/tooltip.js";
 
 export { BackgroundGlow } from "./hoc/background-glow/background-glow.js";
 export { BorderGlow } from "./hoc/border-glow/border-glow.js";
-export { PointerHolder } from "./hoc/pointer-holder/pointer-holder.js";
 export { MaskGradientX } from "./hoc/mask-gradient-x/mask-gradient-x.js";
 export { MaskGradientY } from "./hoc/mask-gradient-y/mask-gradient-y.js";
 export { Ripple } from "./hoc/ripple/ripple.js";
@@ -35,18 +34,8 @@ export { isMargoLayerSupported } from "./utils/support/support.js";
 
 export type { BlockquoteProps } from "./components/blockquote/type.js";
 
-export type {
-  ButtonIconLabelProps,
-  ButtonIconLabelDirection,
-  ButtonIconProps,
-  ButtonLabelProps,
-  ButtonProps,
-} from "./components/button/type.js";
-export type {
-  ButtonGroupItemOwnProps,
-  ButtonGroupItemProps,
-  ButtonGroupProps,
-} from "./components/button-group/type.js";
+export type { ButtonIconProps, ButtonLabelProps, ButtonProps } from "./components/button/type.js";
+export type { ButtonGroupItemProps, ButtonGroupProps } from "./components/button-group/type.js";
 export type { ButtonMicroProps } from "./components/button-micro/type.js";
 export type { CalloutProps, CalloutTitleProps } from "./components/callout/type.js";
 export type { CardProps } from "./components/card/type.js";
@@ -62,16 +51,17 @@ export type {
 } from "./components/header/type.js";
 export type { LabelOwnProps, LabelProps } from "./components/label/type.js";
 export type { LayerProps } from "./components/layer/type.js";
-export type { InputIconProps, InputProps, InputTextProps } from "./components/input/type.js";
+export type { InputControlProps, InputIconProps, InputProps } from "./components/input/type.js";
 export type { ItemIconProps, ItemLabelProps, ItemProps } from "./components/item/type.js";
 export type {
   PopoverAlign,
   PopoverAnchorProps,
-  PopoverBodyProps,
+  PopoverContentProps,
   PopoverPlacement,
   PopoverProps,
+  PopoverTriggerProps,
 } from "./components/popover/type.js";
-export type { ProgressBarMode, ProgressBarProps } from "./components/progress-bar/type.js";
+export type { ProgressBarOwnProps, ProgressBarProps } from "./components/progress-bar/type.js";
 export type {
   TableBodyProps,
   TableCellProps,
@@ -80,17 +70,16 @@ export type {
   TableProps,
   TableRowProps,
 } from "./components/table/type.js";
-export type { SelectOwnProps, SelectProps } from "./components/select/type.js";
+export type { SelectControlProps, SelectIconProps, SelectOwnProps, SelectProps } from "./components/select/type.js";
 export type { SheetBodyProps, SheetFooterProps, SheetPlacement, SheetProps } from "./components/sheet/type.js";
 export type { SliderProps } from "./components/slider/type.js";
 export type { SpinnerProps } from "./components/spinner/type.js";
-export type { TextAreaOwnProps, TextAreaProps, TextAreaTextProps } from "./components/text-area/type.js";
+export type { TextAreaControlProps, TextAreaOwnProps, TextAreaProps } from "./components/text-area/type.js";
 export type { ToggleProps } from "./components/toggle/type.js";
-export type { TooltipPlacement, TooltipProps } from "./components/tooltip/type.js";
+export type { TooltipContentProps, TooltipPlacement, TooltipProps } from "./components/tooltip/type.js";
 
 export type { BackgroundGlowProps } from "./hoc/background-glow/type.js";
 export type { BorderGlowPlacement, BorderGlowProps } from "./hoc/border-glow/type.js";
-export type { PointerHolderProps } from "./hoc/pointer-holder/type.js";
 export type { MaskGradientXProps } from "./hoc/mask-gradient-x/type.js";
 export type { MaskGradientYProps } from "./hoc/mask-gradient-y/type.js";
 export type { RippleProps } from "./hoc/ripple/type.js";

@@ -1,3 +1,3 @@
-import type { ComponentPropsWithRef } from "react";
+import type { SliderProps as RibSliderProps } from "rib-ui";
 
-export type SliderProps = Omit<ComponentPropsWithRef<"input">, "type">;
+export type SliderProps = Omit<RibSliderProps, "type">;

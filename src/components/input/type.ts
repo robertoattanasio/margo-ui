@@ -1,16 +1,15 @@
-import type { TagProps } from "react-renderable";
-import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
+import type { ReactNode } from "react";
+import type { InputControlProps as RibInputControlProps, InputProps as RibInputProps } from "rib-ui";
 
 export type InputOwnProps = {
   active?: boolean;
-  clickable?: boolean;
 };
 
-export type InputProps<T extends ElementType = "div"> = TagProps<T, InputOwnProps>;
+export type InputProps = RibInputProps & InputOwnProps;
 
 export type InputIconProps = {
   children?: ReactNode;
   className?: string;
 };
 
-export type InputTextProps = ComponentPropsWithoutRef<"input">;
+export type InputControlProps = RibInputControlProps;

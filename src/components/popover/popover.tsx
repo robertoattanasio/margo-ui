@@ -1,21 +1,22 @@
-import { Tag } from "react-renderable";
+import { Popover as RibPopover } from "rib-ui";
 
 import { join } from "../../utils/join/join.js";
-import { PopoverClient } from "./popover-client.js";
+import { Button } from "../button/button.js";
 
-import type { ElementType } from "react";
-import type { PopoverAnchorProps, PopoverBodyProps, PopoverProps } from "./type.js";
+import type { PopoverAnchorProps, PopoverContentProps, PopoverProps, PopoverTriggerProps } from "./type.js";
 
-export const Popover = (props: PopoverProps) => <PopoverClient {...props} />;
-
-Popover.Anchor = <T extends ElementType = "div">({ className, children, ...rest }: PopoverAnchorProps<T>) => (
-  <Tag {...Tag.forward<T>(rest)} className={join("margo-popover-anchor", className)}>
-    {children}
-  </Tag>
+export const Popover = ({ className, ...rest }: PopoverProps) => (
+  <RibPopover {...rest} className={join("margo-popover", className)} />
 );
 
-Popover.Body = <T extends ElementType = "div">({ className, children, ...rest }: PopoverBodyProps<T>) => (
-  <Tag {...Tag.forward<T>(rest)} className={join("margo-popover-body", className)}>
-    {children}
-  </Tag>
+Popover.Anchor = ({ className, ...rest }: PopoverAnchorProps) => (
+  <RibPopover.Anchor {...rest} className={join("margo-popover-anchor", className)} />
+);
+
+Popover.Trigger = ({ expanded = false, ...rest }: PopoverTriggerProps) => (
+  <Button data-trigger="" aria-expanded={expanded} aria-haspopup="dialog" {...rest} />
+);
+
+Popover.Content = ({ className, ...rest }: PopoverContentProps) => (
+  <RibPopover.Content {...rest} className={join("margo-popover-content", className)} />
 );

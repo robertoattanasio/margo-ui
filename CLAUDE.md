@@ -1,6 +1,6 @@
 # margo-ui
 
-A React component kit in plain CSS, with compound components and styles the consumer's classes always override. Public package on npm.
+A React component kit in plain CSS, built on rib-ui: the behaviour and the accessibility come from rib-ui, margo-ui adds the look, with compound components and styles the consumer's classes always override. Public package on npm.
 
 ## Docs
 
@@ -19,9 +19,9 @@ src/
   css/variables.css              the tokens, light and .dark
   components/<name>/
     <name>.tsx                   the component and its parts
-    <name>_client.tsx            the part that needs the browser, when the component has parts
-    <name>.css                   its styles
-    type.ts                      its prop types
+    <name>-client.tsx            the part that needs the browser, when the component has parts
+    <name>.css                   its styles, starting with the import of its rib-ui CSS
+    type.ts                      its prop types, built on rib-ui's
   hoc/<name>/                    decorators, same split
   utils/join/join.ts             joins class names
   utils/support/support.ts       isMargoLayerSupported
@@ -34,7 +34,7 @@ docs/
 
 | What                | Convention                                                 | Example                         |
 | ------------------- | ---------------------------------------------------------- | ------------------------------- |
-| folder and file     | snake_case                                                 | `progress_bar/progress_bar.tsx` |
+| folder and file     | kebab-case                                                 | `progress-bar/progress-bar.tsx` |
 | component           | PascalCase                                                 | `ProgressBar`                   |
 | part                | `Component.Part`                                           | `Button.Label`                  |
 | own props type      | `<Component>OwnProps`                                      | `ChipOwnProps`                  |
@@ -45,29 +45,30 @@ docs/
 | variant CSS class   | `margo-<component>--<variant>`                             | `margo-border-glow--ring`       |
 | CSS custom property | `--margo-<component>-<thing>`                              | `--margo-progress-bar-fill`     |
 | token               | `--margo-color-<role>`, `--margo-border`, `--margo-radius` | `--margo-color-primary`         |
-| data attribute      | `data-margo-<thing>`                                       | `data-margo-open`               |
+| data attribute      | `data-margo-<thing>`, only for a state rib-ui has not  | `data-margo-active`             |
 
 Everything in code is in English.
 
 ## Components
 
-- A component renders its `margo-<component>` class, joined with the consumer's `className` by `join`. Classes are never merged: the consumer's win through the cascade.
-- States are `data-margo-*` attributes, never classes swapped in JavaScript.
-- Defaults are set in the signature. Prop types go in `type.ts`.
-- `as` is supported where it makes sense, through `TagProps` and `Tag.forward` from `react-renderable`. Components built around a native control extend that control's props instead.
-- A component that uses hooks or handles events needs the browser. Without parts, its file is `"use client"`. With parts, that code moves to `<name>_client.tsx`, `"use client"` and never exported, and `<name>.tsx` renders it and carries the parts, so `Component.Part` works from Server Components.
-- A component's CSS is imported from `margo.css`, never from the component.
+- A component wraps its rib-ui counterpart, or renders through `renderElement` from rib-ui when it is only a look: it adds its `margo-<component>` class, joined with the consumer's `className` by `join`, and the props that are only margo-ui's, such as `active`. Classes are never merged: the consumer's win through the cascade.
+- Props are rib-ui's: `render` in place of the old `as`, `clickable`, native `disabled`, the native element's props. Margo-ui adds only what is about its look. A component built around a native control takes that control's props through rib-ui's `Control` part.
+- States are the native ones first (`:disabled`, `:checked`, `[open]`, `aria-pressed`, `aria-expanded`) and rib-ui's (`data-open`, `data-placement`, `data-clickable`). A `data-margo-*` attribute exists only for a state rib-ui has not, such as `active`.
+- Defaults are set in the signature. Prop types go in `type.ts`, built on rib-ui's types.
+- A component that uses hooks or handles events needs the browser. Without parts, its file is `"use client"`. With parts, that code moves to `<name>-client.tsx`, `"use client"` and never exported, and `<name>.tsx` renders it and carries the parts, so `Component.Part` works from Server Components.
+- A component's CSS is imported from `margo.css`, never from the component. The rib-ui CSS it builds on is imported once, at the top of the component's own CSS. A component built on another margo-ui component, as Item and ButtonMicro on Button, does not import it again: a second import would come later in the cascade and undo margo-ui's overrides.
+- The CSS never restates a state rib-ui already handles, such as the hidden tooltip or the closed popover: a later rule at the same specificity would override rib-ui's. It adds the look of each state.
 
 ### Parts
 
 - Parts are static members: `Button.Label`, `Header.Title`.
-- A part takes its content as `children`. `Button.IconLabel` takes `icon` and `label`, because it arranges two parts.
-- Parts read the root's state through descendant selectors on its `data-margo-*` attributes.
+- A part takes its content as `children`. Icon and label sit in the JSX order, with the root's `gap` between them and the root's padding around: no slot rules, no optical margins. Where an icon needs an optical nudge, it is a `translate` on that icon, case by case.
+- Parts read the root's state through descendant selectors on its native and `data-*` attributes.
 
 ### States
 
-- `disabled` is native: the `disabled` attribute on a `<button>`, `aria-disabled` otherwise.
-- `clickable={false}` sets `inert`, for UI-only states like a loading button.
+- `disabled` is native, through rib-ui: the `disabled` attribute on a native element, `aria-disabled` and `tabindex="-1"` on a `div` or a link rendered as a button.
+- `clickable={false}`, through rib-ui, makes an element non-interactive and out of the tab order without changing how it looks, for UI-only states like a loading button.
 
 ## Styles
 
@@ -78,7 +79,8 @@ Everything in code is in English.
 - A border on one side sets its width and style on that side and its color on all sides.
 - `outline-style: none`, never the `outline: none` shorthand.
 - The open and close transitions of Layer, Sheet and Popover drop to `1ms` under `prefers-reduced-motion: reduce`, in the component's own file.
-- `@keyframes` and page-level rules, like `html:has(.margo-layer[open])`, stay outside the layer.
+- Layer and Popover key their open state on rib-ui's `data-open`, never on `[open]`: rib-ui removes `data-open` first and closes the dialog after the animation.
+- `@keyframes` and page-level rules, like `html:has(.margo-layer[data-open])`, stay outside the layer.
 
 ## Decorators
 
@@ -87,12 +89,13 @@ Decorators in `hoc/` clone their only child with `cloneElement`, add their `marg
 ## Conventions
 
 - Relative imports end in `.js`, types are imported with `import type`.
-- Dependencies: `react-renderable` and `react-icons`. React and React DOM are peer dependencies.
+- Dependencies: `rib-ui` and `react-renderable` (only `Guard`, in Ripple). No icon library: the default arrows are rib-ui's `Chevron`. React and React DOM are peer dependencies.
+- `tsconfig.json` maps `react` to this package's `@types/react` with `paths`, so a linked rib-ui does not bring a second copy of the React types.
 - No comments in the code unless asked.
 
 ## Adding a component
 
-1. `src/components/<name>/<name>.tsx`, `<name>.css`, `type.ts`, and `<name>_client.tsx` if it has parts and needs the browser.
+1. `src/components/<name>/<name>.tsx` on the rib-ui component, `<name>.css` starting with `@import "rib-ui/<name>.css"`, `type.ts`, and `<name>-client.tsx` if it has parts and needs the browser.
 2. Import the CSS in `margo.css`.
 3. Export the component and its types from `src/index.ts`.
 4. `docs/components/<name>.md`, same layout as the others.

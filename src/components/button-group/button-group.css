@@ -1,3 +1,5 @@
+@import "rib-ui/button-group.css";
+
 @layer components {
   :where(.margo-button-group) {
     display: inline-grid;
@@ -36,7 +38,7 @@
     margin-inline-start: calc(var(--margo-border) * -1);
   }
 
-  :where(.margo-button-group-item[data-margo-active="true"]) {
+  :where(.margo-button-group-item[aria-pressed="true"]) {
     z-index: 1;
     border-color: var(--margo-color-primary);
     color: var(--margo-color-on-main);
@@ -57,6 +59,12 @@
     outline-offset: 1px;
   }
 
+  :where(.margo-button-group-item .margo-button-label) {
+    padding-inline: 0;
+    font-size: inherit;
+    text-transform: none;
+  }
+
   :where(.margo-button-group-item) > * {
     overflow-x: clip;
     min-width: 0;
@@ -71,7 +79,8 @@
     scale: 0.95;
   }
 
-  :where(.margo-button-group-item[data-margo-disabled="true"]) {
+  :where(.margo-button-group-item:disabled),
+  :where(.margo-button-group-item[aria-disabled="true"]) {
     opacity: 0.4;
     pointer-events: none;
   }

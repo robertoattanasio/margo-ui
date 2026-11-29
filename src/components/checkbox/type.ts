@@ -1,5 +1,3 @@
-import type { ComponentPropsWithRef } from "react";
+import type { CheckboxControlProps } from "rib-ui";
 
-export type CheckboxProps = Omit<ComponentPropsWithRef<"input">, "type"> & {
-  indeterminate?: boolean;
-};
+export type CheckboxProps = Omit<CheckboxControlProps, "type">;

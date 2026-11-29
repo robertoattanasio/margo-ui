@@ -1,6 +1,6 @@
 # Popover
 
-A floating panel placed next to an anchor.
+A floating panel placed next to an anchor. Built on rib-ui's `Popover`.
 
 ```ts
 Popover(props: PopoverProps): JSX.Element
@@ -13,30 +13,28 @@ Popover(props: PopoverProps): JSX.Element
 | `dismissible` | `boolean`                                | `true`     | whether `Escape` and outside clicks ask to close      |
 | `placement`   | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | the side of the anchor                                |
 | `align`       | `"start" \| "center" \| "end"`           | `"center"` | the alignment along that side                         |
+| `render`      | `ReactElement`                           |            | the element to render in its place                    |
 | `...rest`     | the props of `<div>`                     |            | spread on the element                                 |
 
 ## Parts
 
-| Part             | Element | Class                  |                                                                   |
-| ---------------- | ------- | ---------------------- | ----------------------------------------------------------------- |
-| `Popover.Anchor` | `div`   | `margo-popover-anchor` | wraps the trigger and the popover. Takes `as`                     |
-| `Popover.Body`   | `div`   | `margo-popover-body`   | the scrolling content, 16rem wide, 14rem high at most. Takes `as` |
+| Part              | Element  | Class                   |                                                                 |
+| ----------------- | -------- | ----------------------- | --------------------------------------------------------------- |
+| `Popover.Anchor`  | `div`    | `margo-popover-anchor`  | wraps the trigger and the popover: the positioning box          |
+| `Popover.Trigger` | `button` | `margo-button`          | a [Button](./button.md) with `expanded`, which sets `aria-expanded` |
+| `Popover.Content` | `div`    | `margo-popover-content` | the scrolling content, 16rem wide, 14rem high at most           |
 
 ## Data attributes
 
-| Attribute              |             |
-| ---------------------- | ----------- |
-| `data-margo-open`      | `open`      |
-| `data-margo-placement` | `placement` |
-| `data-margo-align`     | `align`     |
+From rib-ui: `data-open` while open, `data-placement`, `data-align`.
 
 ## Behavior
 
 - Positioned with CSS only, `position: absolute` inside `Popover.Anchor`: it doesn't flip or shift to stay on screen.
 - A pointer down inside the popover or inside its anchor doesn't close it.
-- Closing waits for its animation before unmounting the children.
+- Closing waits for its animation before unmounting the children: rib-ui does it.
 - Fades and scales in and out.
-- Parts work from Server Components: only the root is a client component.
+- Removed in 8.0: `as` on the parts (use `render`) and `Popover.Body` (now `Popover.Content`).
 
 Class: `margo-popover`.
 
@@ -44,18 +42,15 @@ Class: `margo-popover`.
 
 ```tsx
 <Popover.Anchor>
-  <Button open={open} onClick={() => setOpen(!open)}>
+  <Popover.Trigger expanded={open} onClick={() => setOpen(!open)}>
     <Button.Label>Sort</Button.Label>
-  </Button>
+  </Popover.Trigger>
   <Popover open={open} onClose={() => setOpen(false)} align="start">
-    <Popover.Body>
+    <Popover.Content>
       <Item>
         <Item.Label>Newest</Item.Label>
       </Item>
-      <Item>
-        <Item.Label>Oldest</Item.Label>
-      </Item>
-    </Popover.Body>
+    </Popover.Content>
   </Popover>
 </Popover.Anchor>
 ```

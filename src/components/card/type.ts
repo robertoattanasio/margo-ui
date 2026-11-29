@@ -1,4 +1,4 @@
-import type { TagProps } from "react-renderable";
-import type { ElementType } from "react";
+import type { ComponentProps } from "react";
+import type { RibProps } from "rib-ui";
 
-export type CardProps<T extends ElementType = "div"> = TagProps<T>;
+export type CardProps = ComponentProps<"div"> & Pick<RibProps, "render">;

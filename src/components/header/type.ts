@@ -1,20 +1,10 @@
-import type { TagProps } from "react-renderable";
-import type { ElementType, ReactNode } from "react";
+import type { ComponentProps } from "react";
+import type { RibProps } from "rib-ui";
 
-export type HeaderProps<T extends ElementType = "header"> = TagProps<T>;
+export type HeaderProps = ComponentProps<"header"> & Pick<RibProps, "render">;
 
-export type HeaderLeadingProps = {
-  children?: ReactNode;
-  className?: string;
-};
+export type HeaderLeadingProps = ComponentProps<"span"> & Pick<RibProps, "render">;
 
-export type HeaderTitleProps = {
-  children: ReactNode;
-  id?: string;
-  className?: string;
-};
+export type HeaderTitleProps = ComponentProps<"span"> & Pick<RibProps, "render">;
 
-export type HeaderTrailingProps = {
-  children?: ReactNode;
-  className?: string;
-};
+export type HeaderTrailingProps = ComponentProps<"span"> & Pick<RibProps, "render">;

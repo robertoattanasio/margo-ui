@@ -1,8 +1,3 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import type { LayerProps as RibLayerProps } from "rib-ui";
 
-export type LayerProps = Omit<ComponentPropsWithoutRef<"dialog">, "onClose" | "open"> & {
-  open?: boolean;
-  onClose?: () => void;
-  dismissible?: boolean;
-  children?: ReactNode;
-};
+export type LayerProps = RibLayerProps;

@@ -1,4 +1,4 @@
-import type { TagProps } from "react-renderable";
-import type { ElementType } from "react";
+import type { ComponentProps } from "react";
+import type { RibProps } from "rib-ui";
 
-export type BlockquoteProps<T extends ElementType = "blockquote"> = TagProps<T>;
+export type BlockquoteProps = ComponentProps<"blockquote"> & Pick<RibProps, "render">;
