@@ -22,6 +22,8 @@ Label(props: LabelProps): JSX.Element
 
 Class: `margo-label`.
 
+Stylesheet: `margo-ui/label.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

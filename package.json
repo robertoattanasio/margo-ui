@@ -42,7 +42,34 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./css": "./margo.css"
+    "./css": "./margo.css",
+    "./blockquote.css": "./src/components/blockquote/blockquote.css",
+    "./button-group.css": "./src/components/button-group/button-group.css",
+    "./button-micro.css": "./src/components/button-micro/button-micro.css",
+    "./button.css": "./src/components/button/button.css",
+    "./callout.css": "./src/components/callout/callout.css",
+    "./card.css": "./src/components/card/card.css",
+    "./checkbox.css": "./src/components/checkbox/checkbox.css",
+    "./chip.css": "./src/components/chip/chip.css",
+    "./code.css": "./src/components/code/code.css",
+    "./dialog.css": "./src/components/dialog/dialog.css",
+    "./header.css": "./src/components/header/header.css",
+    "./input.css": "./src/components/input/input.css",
+    "./item.css": "./src/components/item/item.css",
+    "./label.css": "./src/components/label/label.css",
+    "./layer.css": "./src/components/layer/layer.css",
+    "./popover.css": "./src/components/popover/popover.css",
+    "./progress-bar.css": "./src/components/progress-bar/progress-bar.css",
+    "./select.css": "./src/components/select/select.css",
+    "./sheet.css": "./src/components/sheet/sheet.css",
+    "./slider.css": "./src/components/slider/slider.css",
+    "./spinner.css": "./src/components/spinner/spinner.css",
+    "./table.css": "./src/components/table/table.css",
+    "./text-area.css": "./src/components/text-area/text-area.css",
+    "./toggle.css": "./src/components/toggle/toggle.css",
+    "./tooltip.css": "./src/components/tooltip/tooltip.css",
+    "./border-glow.css": "./src/hoc/border-glow/border-glow.css",
+    "./ripple.css": "./src/hoc/ripple/ripple.css"
   },
   "scripts": {
     "ts:check": "tsc --noEmit",
@@ -54,7 +81,7 @@
   },
   "dependencies": {
     "react-renderable": "^1.0.4",
-    "rib-ui": "^0.1.0"
+    "rib-ui": "^0.3.0"
   },
   "peerDependencies": {
     "react": "^19.0.0",

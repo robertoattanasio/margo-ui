@@ -18,11 +18,11 @@ Popover(props: PopoverProps): JSX.Element
 
 ## Parts
 
-| Part              | Element  | Class                   |                                                                 |
-| ----------------- | -------- | ----------------------- | --------------------------------------------------------------- |
-| `Popover.Anchor`  | `div`    | `margo-popover-anchor`  | wraps the trigger and the popover: the positioning box          |
-| `Popover.Trigger` | `button` | `margo-button`          | a [Button](./button.md) with `expanded`, which sets `aria-expanded` |
-| `Popover.Content` | `div`    | `margo-popover-content` | the scrolling content, 16rem wide, 14rem high at most           |
+| Part              | Element  | Class                   |                                                                                                |
+| ----------------- | -------- | ----------------------- | ---------------------------------------------------------------------------------------------- |
+| `Popover.Anchor`  | `div`    | `margo-popover-anchor`  | wraps the trigger and the popover: the positioning box                                         |
+| `Popover.Trigger` | `button` | `margo-button`          | rib-ui's `Popover.Trigger` dressed as a [Button](./button.md): `expanded` sets `aria-expanded` |
+| `Popover.Content` | `div`    | `margo-popover-content` | the scrolling content, 16rem wide, 14rem high at most                                          |
 
 ## Data attributes
 
@@ -37,6 +37,8 @@ From rib-ui: `data-open` while open, `data-placement`, `data-align`.
 - Removed in 8.0: `as` on the parts (use `render`) and `Popover.Body` (now `Popover.Content`).
 
 Class: `margo-popover`.
+
+Stylesheet: `margo-ui/popover.css`, which brings the rib-ui CSS it builds on.
 
 ## Example
 

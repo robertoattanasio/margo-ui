@@ -1,9 +1,9 @@
+@layer components.rib, components.margo;
+
 @import "rib-ui/progress.css";
 
-@layer components {
+@layer components.margo {
   :where(.margo-progress-bar) {
-    position: relative;
-    overflow: hidden;
     height: 0.125rem;
   }
 

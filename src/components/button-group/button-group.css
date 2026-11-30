@@ -1,6 +1,9 @@
-@import "rib-ui/button-group.css";
+@layer components.rib, components.margo;
 
-@layer components {
+@import "rib-ui/button-group.css";
+@import "rib-ui/button.css";
+
+@layer components.margo {
   :where(.margo-button-group) {
     display: inline-grid;
     max-width: 100%;
@@ -18,7 +21,7 @@
     padding-inline: 0.75rem;
     border: var(--margo-border) solid var(--margo-color-border);
     background-color: var(--margo-color-main);
-    color: var(--margo-color-medium);
+    color: var(--margo-color-muted);
     font-size: 0.75rem;
     cursor: pointer;
     user-select: none;

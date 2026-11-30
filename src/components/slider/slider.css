@@ -1,6 +1,8 @@
+@layer components.rib, components.margo;
+
 @import "rib-ui/slider.css";
 
-@layer components {
+@layer components.margo {
   :where(.margo-slider) {
     --margo-slider-track: var(--margo-color-border);
     --margo-slider-fill: var(--margo-color-primary);

@@ -1,59 +1,59 @@
-@layer components {
-  :where(.margo-toggle) {
+@layer components.rib, components.margo;
+
+@import "rib-ui/toggle.css";
+
+@layer components.margo {
+  :where(.margo-toggle-track) {
     width: 2.25rem;
     height: 1.25rem;
-    flex: none;
     padding: 0.125rem;
     border: var(--margo-border) solid var(--margo-color-border);
     border-radius: calc(infinity * 1px);
     background-color: var(--margo-color-main);
     color: var(--margo-color-on-main);
-    cursor: pointer;
     transform-origin: center;
-    transition-property: transform, translate, scale, rotate;
+    transition-property: scale;
     transition-duration: 160ms;
     transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
-    user-select: none;
-    appearance: none;
   }
 
-  :where(.margo-toggle)::before {
-    content: "";
-    display: block;
-    block-size: 100%;
+  :where(.margo-toggle-thumb) {
+    height: 100%;
     aspect-ratio: 1;
     border-radius: 9999px;
     background-color: currentColor;
-    transition: translate 160ms ease-out;
+    transition-duration: 160ms;
+    transition-timing-function: ease-out;
   }
 
-  :where(.margo-toggle:checked)::before {
-    translate: var(--margo-toggle-travel, 1rem) 0;
-  }
-
-  :where(.margo-toggle:checked) {
+  :where(.margo-toggle:has([data-control]:checked) .margo-toggle-track) {
     border-color: var(--margo-color-primary);
     color: var(--margo-color-primary);
   }
 
-  :where(.margo-toggle:focus-visible) {
+  :where(.margo-toggle:has([data-control]:focus-visible) .margo-toggle-track) {
     border-color: var(--margo-color-primary);
     outline: 1px solid var(--margo-color-on-main);
     outline-offset: 1px;
   }
 
-  :where(.margo-toggle:enabled:active) {
+  :where(.margo-toggle:active .margo-toggle-track) {
     scale: 0.92;
   }
 
   @media (hover: hover) {
-    :where(.margo-toggle:enabled:hover) {
+    :where(.margo-toggle:hover .margo-toggle-track) {
       border-color: var(--margo-color-on-main);
     }
   }
 
-  :where(.margo-toggle:disabled) {
+  :where(.margo-toggle:has([data-control]:disabled)) {
     opacity: 0.4;
-    cursor: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(.margo-toggle-track, .margo-toggle-thumb) {
+      transition-duration: 1ms;
+    }
   }
 }

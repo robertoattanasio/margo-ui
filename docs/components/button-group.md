@@ -34,6 +34,8 @@ ButtonGroup(props: ButtonGroupProps): JSX.Element
 
 Class: `margo-button-group`.
 
+Stylesheet: `margo-ui/button-group.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

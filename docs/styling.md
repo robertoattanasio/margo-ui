@@ -4,9 +4,10 @@ How the kit's styles are built, and how to override them.
 
 ## Layers and specificity
 
-- Component rules sit in `@layer components`, wrapped in `:where()`: their specificity is 0.
+- Component rules sit in `@layer components.margo`, wrapped in `:where()`: their specificity is 0. The rib-ui rules under them sit in `@layer components.rib`.
+- Every stylesheet opens with `@layer components.rib, components.margo;`: rib-ui always comes first and Margo UI after, whatever the order of the imports, even if a stylesheet comes twice.
 - `base.css` sits in `@layer base`.
-- Any class of the project wins over the kit, whatever the order of the stylesheets. Classes are never merged in JavaScript: the cascade decides.
+- Any class of the project wins over the kit, whatever the order of the stylesheets: unlayered, in `@layer components` itself, or in Tailwind's `utilities`. Classes are never merged in JavaScript: the cascade decides.
 
 ## Classes
 

@@ -24,10 +24,7 @@ export { TextArea } from "./components/text-area/text-area.js";
 export { Spinner } from "./components/spinner/spinner.js";
 export { Tooltip } from "./components/tooltip/tooltip.js";
 
-export { BackgroundGlow } from "./hoc/background-glow/background-glow.js";
 export { BorderGlow } from "./hoc/border-glow/border-glow.js";
-export { MaskGradientX } from "./hoc/mask-gradient-x/mask-gradient-x.js";
-export { MaskGradientY } from "./hoc/mask-gradient-y/mask-gradient-y.js";
 export { Ripple } from "./hoc/ripple/ripple.js";
 
 export { isMargoLayerSupported } from "./utils/support/support.js";
@@ -78,8 +75,5 @@ export type { TextAreaControlProps, TextAreaOwnProps, TextAreaProps } from "./co
 export type { ToggleProps } from "./components/toggle/type.js";
 export type { TooltipContentProps, TooltipPlacement, TooltipProps } from "./components/tooltip/type.js";
 
-export type { BackgroundGlowProps } from "./hoc/background-glow/type.js";
 export type { BorderGlowPlacement, BorderGlowProps } from "./hoc/border-glow/type.js";
-export type { MaskGradientXProps } from "./hoc/mask-gradient-x/type.js";
-export type { MaskGradientYProps } from "./hoc/mask-gradient-y/type.js";
 export type { RippleProps } from "./hoc/ripple/type.js";

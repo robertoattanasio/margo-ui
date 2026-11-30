@@ -24,6 +24,8 @@ ButtonMicro(props: ButtonMicroProps): JSX.Element
 
 Class: `margo-button-micro`.
 
+Stylesheet: `margo-ui/button-micro.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

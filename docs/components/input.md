@@ -34,6 +34,8 @@ Input(props: InputProps): JSX.Element
 
 Class: `margo-input`.
 
+Stylesheet: `margo-ui/input.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

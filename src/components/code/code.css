@@ -1,6 +1,8 @@
-@layer components {
+@layer components.rib, components.margo;
+
+@layer components.margo {
   :where(.margo-code) {
-    color: var(--margo-color-medium);
+    color: var(--margo-color-muted);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     font-size: 0.75rem;
   }

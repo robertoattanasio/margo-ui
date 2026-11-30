@@ -23,6 +23,8 @@ Ripple(props: RippleProps): JSX.Element
 
 Class: `margo-ripple-host`.
 
+Stylesheet: `margo-ui/ripple.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

@@ -1,4 +1,6 @@
-@layer components {
+@layer components.rib, components.margo;
+
+@layer components.margo {
   :where(.margo-table-wrapper) {
     overflow-x: auto;
     width: 100%;
@@ -17,7 +19,7 @@
   :where(.margo-table-head) {
     border-bottom: var(--margo-border) solid;
     border-color: var(--margo-color-border);
-    background-color: var(--margo-color-low);
+    background-color: var(--margo-color-surface);
     text-align: left;
   }
 

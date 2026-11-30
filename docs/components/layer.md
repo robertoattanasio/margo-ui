@@ -27,6 +27,8 @@ Layer(props: LayerProps): JSX.Element
 
 Class: `margo-layer`.
 
+Stylesheet: `margo-ui/layer.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

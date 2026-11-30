@@ -1,4 +1,9 @@
-@layer components {
+@layer components.rib, components.margo;
+
+@import "rib-ui/button.css";
+@import "../../hoc/ripple/ripple.css";
+
+@layer components.margo {
   :where(.margo-item) {
     display: flex;
     width: 100%;
@@ -9,8 +14,8 @@
     padding-inline: 0.75rem;
     border: var(--margo-border) solid transparent;
     border-radius: var(--margo-radius);
-    background-color: var(--margo-color-low);
-    color: var(--margo-color-medium);
+    background-color: var(--margo-color-surface);
+    color: var(--margo-color-muted);
     font-size: 0.875rem;
     cursor: pointer;
     transform-origin: center;

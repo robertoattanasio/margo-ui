@@ -25,6 +25,8 @@ Dialog(props: DialogProps): JSX.Element
 
 Class: `margo-dialog`.
 
+Stylesheet: `margo-ui/dialog.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

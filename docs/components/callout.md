@@ -19,6 +19,8 @@ Callout(props: CalloutProps): JSX.Element
 
 Class: `margo-callout`.
 
+Stylesheet: `margo-ui/callout.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

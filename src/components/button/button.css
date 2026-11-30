@@ -1,6 +1,9 @@
-@import "rib-ui/button.css";
+@layer components.rib, components.margo;
 
-@layer components {
+@import "rib-ui/button.css";
+@import "../../hoc/ripple/ripple.css";
+
+@layer components.margo {
   :where(.margo-button) {
     display: flex;
     width: fit-content;

@@ -20,6 +20,8 @@ Code(props: CodeProps): JSX.Element
 
 Class: `margo-code`.
 
+Stylesheet: `margo-ui/code.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

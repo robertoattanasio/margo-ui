@@ -12,5 +12,7 @@ Item.Icon = ({ children = <Chevron className="margo-item-chevron" />, className 
 );
 
 Item.Label = ({ children, className }: ItemLabelProps) => (
-  <span className={join("margo-item-label", className)}>{children}</span>
+  <span className={join("margo-item-label", className)}>
+    <RibButton.Label>{children}</RibButton.Label>
+  </span>
 );

@@ -20,6 +20,8 @@ Chip(props: ChipProps): JSX.Element
 
 Class: `margo-chip`.
 
+Stylesheet: `margo-ui/chip.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

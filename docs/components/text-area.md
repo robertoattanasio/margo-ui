@@ -33,6 +33,8 @@ TextArea(props: TextAreaProps): JSX.Element
 
 Class: `margo-text-area`.
 
+Stylesheet: `margo-ui/text-area.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

@@ -12,7 +12,7 @@ Read the component's doc before changing it. When a prop, a part, a state or a s
 ## Structure
 
 ```
-margo.css                        imports every stylesheet, exported as "margo-ui/css"
+margo.css                        the tokens and base.css, exported as "margo-ui/css"
 src/
   index.ts                       the only barrel
   css/base.css                   page resets, in @layer base
@@ -56,7 +56,7 @@ Everything in code is in English.
 - States are the native ones first (`:disabled`, `:checked`, `[open]`, `aria-pressed`, `aria-expanded`) and rib-ui's (`data-open`, `data-placement`, `data-clickable`). A `data-margo-*` attribute exists only for a state rib-ui has not, such as `active`.
 - Defaults are set in the signature. Prop types go in `type.ts`, built on rib-ui's types.
 - A component that uses hooks or handles events needs the browser. Without parts, its file is `"use client"`. With parts, that code moves to `<name>-client.tsx`, `"use client"` and never exported, and `<name>.tsx` renders it and carries the parts, so `Component.Part` works from Server Components.
-- A component's CSS is imported from `margo.css`, never from the component. The rib-ui CSS it builds on is imported once, at the top of the component's own CSS. A component built on another margo-ui component, as Item and ButtonMicro on Button, does not import it again: a second import would come later in the cascade and undo margo-ui's overrides.
+- One stylesheet per component and per decorator, exported as `margo-ui/<name>.css`; `margo-ui/css` holds only the tokens and `base.css`. Each stylesheet opens with `@layer components.rib, components.margo;`, then imports what it builds on: its rib-ui CSS, `rib-ui/button.css` for a part that is a rib-ui Button, the stylesheet of a margo-ui component or decorator it renders (Button imports Ripple, Popover imports Button). The order of the imports, and a stylesheet imported twice, never change the result.
 - The CSS never restates a state rib-ui already handles, such as the hidden tooltip or the closed popover: a later rule at the same specificity would override rib-ui's. It adds the look of each state.
 
 ### Parts
@@ -72,7 +72,7 @@ Everything in code is in English.
 
 ## Styles
 
-- Every rule is wrapped in `:where(...)` inside `@layer components`. Pseudo-elements go after the `:where()`: `:where(.margo-checkbox:checked)::before`.
+- Every rule is wrapped in `:where(...)` inside `@layer components.margo`, after rib-ui's `components.rib`. Pseudo-elements go after the `:where()`: `:where(.margo-checkbox:checked)::before`.
 - Rules follow the order states take priority in: base, data states, `:focus-within`, `:hover` inside `@media (hover: hover)`, `:focus-visible`, `:active`, disabled.
 - Tokens are only colors, the border width and the radius. Every other value is written in the component's CSS.
 - Values that change with the theme get a second rule on `:where(.dark .margo-<component>)`.
@@ -96,7 +96,7 @@ Decorators in `hoc/` clone their only child with `cloneElement`, add their `marg
 ## Adding a component
 
 1. `src/components/<name>/<name>.tsx` on the rib-ui component, `<name>.css` starting with `@import "rib-ui/<name>.css"`, `type.ts`, and `<name>-client.tsx` if it has parts and needs the browser.
-2. Import the CSS in `margo.css`.
+2. Open `<name>.css` with `@layer components.rib, components.margo;` and the imports it needs, and add it to `exports` in `package.json` as `./<name>.css`.
 3. Export the component and its types from `src/index.ts`.
 4. `docs/components/<name>.md`, same layout as the others.
 5. Link it in `README.md`.

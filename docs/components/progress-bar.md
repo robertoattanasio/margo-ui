@@ -39,6 +39,8 @@ ProgressBar(props: ProgressBarProps): JSX.Element
 
 Class: `margo-progress-bar`.
 
+Stylesheet: `margo-ui/progress-bar.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

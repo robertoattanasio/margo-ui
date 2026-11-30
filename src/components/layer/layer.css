@@ -1,22 +1,10 @@
+@layer components.rib, components.margo;
+
 @import "rib-ui/layer.css";
 
-@layer components {
+@layer components.margo {
   :where(.margo-layer) {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: grid;
-    overflow: clip;
-    width: 100dvw;
-    max-width: none;
-    height: 100dvh;
-    max-height: none;
-    place-items: center;
-    margin: 0;
-    padding: 0;
-    background-color: transparent;
     color: var(--margo-color-on-main);
-    outline-style: none;
   }
 
   :where(.margo-layer > *:not([data-margo-travel])) {

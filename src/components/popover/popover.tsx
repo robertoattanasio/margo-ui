@@ -14,7 +14,7 @@ Popover.Anchor = ({ className, ...rest }: PopoverAnchorProps) => (
 );
 
 Popover.Trigger = ({ expanded = false, ...rest }: PopoverTriggerProps) => (
-  <Button data-trigger="" aria-expanded={expanded} aria-haspopup="dialog" {...rest} />
+  <Button {...rest} render={<RibPopover.Trigger expanded={expanded} />} />
 );
 
 Popover.Content = ({ className, ...rest }: PopoverContentProps) => (

@@ -14,11 +14,15 @@ npm install margo-ui
 
 React 19 and React DOM 19 are required as peer dependencies. `rib-ui` is a dependency and comes with the package.
 
-Import the stylesheet once in your app's entry point or main stylesheet:
+Import the tokens and base styles once, then the stylesheet of every component you use, as with rib-ui. In the main stylesheet:
 
-```ts
-import "margo-ui/css";
+```css
+@import "margo-ui/css";
+@import "margo-ui/button.css";
+@import "margo-ui/popover.css";
 ```
+
+Each component stylesheet brings the rib-ui CSS it builds on, and the order of the imports doesn't matter: see [Styling](./docs/styling.md).
 
 Then import and compose the components you need:
 
@@ -67,10 +71,7 @@ Along with the components, Margo UI includes decorators that add effects to othe
 
 ### Decorators
 
-- [BackgroundGlow](./docs/decorators/background-glow.md)
 - [BorderGlow](./docs/decorators/border-glow.md)
-- [MaskGradientX](./docs/decorators/mask-gradient-x.md)
-- [MaskGradientY](./docs/decorators/mask-gradient-y.md)
 - [Ripple](./docs/decorators/ripple.md)
 
 ## Scripts

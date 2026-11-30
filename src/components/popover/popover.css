@@ -1,22 +1,14 @@
+@layer components.rib, components.margo;
+
 @import "rib-ui/popover.css";
+@import "../button/button.css";
 
-@layer components {
-  :where(.margo-popover-anchor) {
-    position: relative;
-    display: inline-block;
-    width: fit-content;
-    height: fit-content;
-  }
-
+@layer components.margo {
   :where(.margo-popover) {
-    position: absolute;
-    z-index: 20;
     display: flex;
     overflow: clip;
-    width: max-content;
     max-width: calc(100vw - 2rem);
     flex-direction: column;
-    margin: 0;
     border: var(--margo-border) solid var(--margo-color-border);
     border-radius: var(--margo-radius);
     background-color: var(--margo-color-main);
@@ -35,81 +27,20 @@
     box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.5);
   }
 
-  :where(.margo-popover[data-placement="top"], .margo-popover[data-placement="bottom"]) {
-    margin-block: 0.25rem;
-  }
-
-  :where(.margo-popover[data-placement="left"], .margo-popover[data-placement="right"]) {
-    margin-inline: 0.25rem;
-  }
-
   :where(.margo-popover[data-placement="top"]) {
-    bottom: 100%;
     transform-origin: bottom;
   }
 
   :where(.margo-popover[data-placement="bottom"]) {
-    top: 100%;
     transform-origin: top;
   }
 
   :where(.margo-popover[data-placement="left"]) {
-    right: 100%;
     transform-origin: right;
   }
 
   :where(.margo-popover[data-placement="right"]) {
-    left: 100%;
     transform-origin: left;
-  }
-
-  :where(
-    .margo-popover[data-placement="top"][data-align="start"],
-    .margo-popover[data-placement="bottom"][data-align="start"]
-  ) {
-    left: 0;
-  }
-
-  :where(
-    .margo-popover[data-placement="top"][data-align="center"],
-    .margo-popover[data-placement="bottom"][data-align="center"]
-  ) {
-    left: 50%;
-    translate: -50% 0;
-  }
-
-  :where(
-    .margo-popover[data-placement="top"][data-align="end"],
-    .margo-popover[data-placement="bottom"][data-align="end"]
-  ) {
-    right: 0;
-  }
-
-  :where(
-    .margo-popover[data-placement="left"][data-align="start"],
-    .margo-popover[data-placement="right"][data-align="start"]
-  ) {
-    top: 0;
-  }
-
-  :where(
-    .margo-popover[data-placement="left"][data-align="center"],
-    .margo-popover[data-placement="right"][data-align="center"]
-  ) {
-    top: 50%;
-    translate: 0 -50%;
-  }
-
-  :where(
-    .margo-popover[data-placement="left"][data-align="end"],
-    .margo-popover[data-placement="right"][data-align="end"]
-  ) {
-    bottom: 0;
-  }
-
-  :where(.margo-popover:not([data-open])) {
-    visibility: hidden;
-    pointer-events: none;
   }
 
   :where(.margo-popover[data-open]) {

@@ -4,6 +4,11 @@ import { join } from "../../utils/join/join.js";
 
 import type { ToggleProps } from "./type.js";
 
-export const Toggle = ({ className, ...rest }: ToggleProps) => (
-  <RibToggle.Control {...rest} className={join("margo-toggle", className)} />
+export const Toggle = ({ className, style, ...rest }: ToggleProps) => (
+  <RibToggle className={join("margo-toggle", className)} style={style}>
+    <RibToggle.Control {...rest} />
+    <RibToggle.Track className="margo-toggle-track">
+      <RibToggle.Thumb className="margo-toggle-thumb" />
+    </RibToggle.Track>
+  </RibToggle>
 );

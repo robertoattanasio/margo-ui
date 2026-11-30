@@ -1,6 +1,8 @@
+@layer components.rib, components.margo;
+
 @import "rib-ui/input.css";
 
-@layer components {
+@layer components.margo {
   :where(.margo-input) {
     display: flex;
     width: 100%;
@@ -10,8 +12,8 @@
     padding-inline: 0.75rem;
     border: var(--margo-border) solid transparent;
     border-radius: var(--margo-radius);
-    background-color: var(--margo-color-low);
-    color: var(--margo-color-medium);
+    background-color: var(--margo-color-surface);
+    color: var(--margo-color-muted);
     font-size: 0.875rem;
     cursor: text;
     user-select: none;
@@ -64,7 +66,7 @@
   }
 
   :where(.margo-input-control::placeholder) {
-    color: var(--margo-color-medium);
+    color: var(--margo-color-muted);
   }
 
   :where(.margo-input-control:disabled) {

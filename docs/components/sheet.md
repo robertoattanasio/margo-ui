@@ -34,6 +34,8 @@ Sheet(props: SheetProps): JSX.Element
 
 Class: `margo-sheet`.
 
+Stylesheet: `margo-ui/sheet.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

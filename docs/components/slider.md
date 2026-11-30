@@ -35,6 +35,8 @@ Slider(props: SliderProps): JSX.Element
 
 Class: `margo-slider`.
 
+Stylesheet: `margo-ui/slider.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

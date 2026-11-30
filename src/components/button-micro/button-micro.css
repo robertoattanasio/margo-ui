@@ -1,7 +1,11 @@
-@layer components {
+@layer components.rib, components.margo;
+
+@import "rib-ui/button.css";
+
+@layer components.margo {
   :where(.margo-button-micro) {
     width: fit-content;
-    color: var(--margo-color-medium);
+    color: var(--margo-color-muted);
     font-size: 0.75rem;
     text-decoration-line: underline;
     text-underline-offset: 2px;

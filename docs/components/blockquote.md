@@ -13,6 +13,8 @@ Blockquote(props: BlockquoteProps): JSX.Element
 
 Class: `margo-blockquote`.
 
+Stylesheet: `margo-ui/blockquote.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

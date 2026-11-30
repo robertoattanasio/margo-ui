@@ -1,8 +1,10 @@
-@layer components {
+@layer components.rib, components.margo;
+
+@layer components.margo {
   :where(.margo-label) {
     display: block;
     overflow: hidden;
-    color: var(--margo-color-medium);
+    color: var(--margo-color-muted);
     font-size: 0.625rem;
     letter-spacing: 0.1em;
     text-overflow: ellipsis;

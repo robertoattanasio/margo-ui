@@ -27,6 +27,8 @@ Header(props: HeaderProps): JSX.Element
 
 Class: `margo-header`.
 
+Stylesheet: `margo-ui/header.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

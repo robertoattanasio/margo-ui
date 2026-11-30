@@ -29,6 +29,8 @@ Tooltip(props: TooltipProps): JSX.Element
 
 Class: `margo-tooltip`.
 
+Stylesheet: `margo-ui/tooltip.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

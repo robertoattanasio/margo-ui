@@ -13,6 +13,8 @@ Card(props: CardProps): JSX.Element
 
 Class: `margo-card`.
 
+Stylesheet: `margo-ui/card.css`, which brings the rib-ui CSS it builds on.
+
 ## Example
 
 ```tsx

@@ -38,7 +38,9 @@ Button(props: ButtonProps): JSX.Element
 - Dimmed and without pointer events when disabled.
 - Parts work from Server Components: only the root is a client component.
 
-Class: `margo-button`. Import `rib-ui/button.css` before `margo-ui/css` is not needed: `margo.css` imports it.
+Class: `margo-button`.
+
+Stylesheet: `margo-ui/button.css`, which brings the rib-ui CSS it builds on.
 
 ## Removed in 8.0
 

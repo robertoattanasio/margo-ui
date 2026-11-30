@@ -1,69 +1,70 @@
-@layer components {
-  :where(.margo-checkbox) {
+@layer components.rib, components.margo;
+
+@import "rib-ui/checkbox.css";
+
+@layer components.margo {
+  :where(.margo-checkbox-indicator) {
     width: 1.25rem;
     height: 1.25rem;
-    flex: none;
     padding: 0.25rem;
     border: var(--margo-border) solid var(--margo-color-border);
     border-radius: var(--margo-radius-sm);
     background-color: var(--margo-color-main);
     color: var(--margo-color-on-main);
-    cursor: pointer;
     transform-origin: center;
-    transition-property: transform, translate, scale, rotate;
+    transition-property: scale;
     transition-duration: 120ms;
     transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
-    user-select: none;
-    appearance: none;
   }
 
-  :where(.margo-checkbox)::before {
-    content: "";
-    display: block;
-    block-size: 100%;
-    inline-size: 100%;
+  :where(.margo-checkbox-mark) {
+    width: 100%;
+    height: 100%;
     background-color: currentColor;
     clip-path: polygon(14% 44%, 0 60%, 39% 100%, 100% 16%, 85% 0, 39% 69%);
     scale: 0.6;
     opacity: 0;
-    transition:
-      scale 160ms ease-out,
-      opacity 160ms ease-out;
+    transition-property: scale, opacity, visibility;
+    transition-duration: 160ms;
+    transition-timing-function: ease-out;
   }
 
-  :where(.margo-checkbox:checked)::before {
+  :where(.margo-checkbox:has([data-control]:checked, [data-control]:indeterminate) .margo-checkbox-mark) {
     scale: 1;
     opacity: 1;
   }
 
-  :where(.margo-checkbox:indeterminate)::before {
+  :where(.margo-checkbox:has([data-control]:indeterminate) .margo-checkbox-mark) {
     clip-path: inset(44% 12% 44% 12% round 1px);
-    scale: 1;
-    opacity: 1;
   }
 
-  :where(.margo-checkbox:checked, .margo-checkbox:indeterminate) {
+  :where(.margo-checkbox:has([data-control]:checked, [data-control]:indeterminate) .margo-checkbox-indicator) {
     border-color: var(--margo-color-primary);
   }
 
-  :where(.margo-checkbox:focus-visible) {
+  :where(.margo-checkbox:has([data-control]:focus-visible) .margo-checkbox-indicator) {
     border-color: var(--margo-color-primary);
     outline: 1px solid var(--margo-color-on-main);
     outline-offset: 1px;
   }
 
-  :where(.margo-checkbox:enabled:active) {
+  :where(.margo-checkbox:active .margo-checkbox-indicator) {
     scale: 0.92;
   }
 
   @media (hover: hover) {
-    :where(.margo-checkbox:enabled:hover) {
+    :where(.margo-checkbox:hover .margo-checkbox-indicator) {
       border-color: var(--margo-color-on-main);
     }
   }
 
-  :where(.margo-checkbox:disabled) {
+  :where(.margo-checkbox:has([data-control]:disabled)) {
     opacity: 0.4;
-    cursor: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(.margo-checkbox-indicator, .margo-checkbox-mark) {
+      transition-duration: 1ms;
+    }
   }
 }

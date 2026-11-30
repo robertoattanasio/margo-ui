@@ -27,11 +27,13 @@ Select(props: SelectProps): JSX.Element
 
 ## Behavior
 
-- The options are yours: write the `<option>`s inside `Select.Control`. A placeholder is a first option with `value=""`, `disabled` and `hidden`; the control turns `--margo-color-medium` while it is the one selected.
+- The options are yours: write the `<option>`s inside `Select.Control`. A placeholder is a first option with `value=""`, `disabled` and `hidden`; the control turns `--margo-color-muted` while it is the one selected.
 - `Select.Icon` switches the native arrow off: rib-ui does it.
 - Removed in 8.0: `options`, `itemExtractor`, `valueExtractor`, `placeholder`, `canBeEmpty`, and `clickable` on the root (it goes on `Select.Control`).
 
 Class: `margo-select`.
+
+Stylesheet: `margo-ui/select.css`, which brings the rib-ui CSS it builds on.
 
 ## Example
 
