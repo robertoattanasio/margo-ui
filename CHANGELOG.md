@@ -1,5 +1,11 @@
 # margo-ui
 
+## 9.1.1
+
+### Patch Changes
+
+- c87ffce: `ButtonIndex` follows the colors of `ButtonMicro`: the text turns `on-main` on hover and focus, not `primary`, and changes color without a transition. Only the line still animates.
+
 ## 9.1.0
 
 ### Minor Changes
