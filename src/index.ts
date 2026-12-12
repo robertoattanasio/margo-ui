@@ -1,6 +1,7 @@
 export { Blockquote } from "./components/blockquote/blockquote.js";
 export { Button } from "./components/button/button.js";
 export { ButtonGroup } from "./components/button-group/button-group.js";
+export { ButtonIndex } from "./components/button-index/button-index.js";
 export { ButtonMicro } from "./components/button-micro/button-micro.js";
 export { Callout } from "./components/callout/callout.js";
 export { Card } from "./components/card/card.js";
@@ -33,6 +34,7 @@ export type { BlockquoteProps } from "./components/blockquote/type.js";
 
 export type { ButtonIconProps, ButtonLabelProps, ButtonProps } from "./components/button/type.js";
 export type { ButtonGroupItemProps, ButtonGroupProps } from "./components/button-group/type.js";
+export type { ButtonIndexLabelProps, ButtonIndexMarkerProps, ButtonIndexProps } from "./components/button-index/type.js";
 export type { ButtonMicroProps } from "./components/button-micro/type.js";
 export type { CalloutProps, CalloutTitleProps } from "./components/callout/type.js";
 export type { CardProps } from "./components/card/type.js";

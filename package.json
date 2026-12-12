@@ -45,6 +45,7 @@
     "./css": "./margo.css",
     "./blockquote.css": "./src/components/blockquote/blockquote.css",
     "./button-group.css": "./src/components/button-group/button-group.css",
+    "./button-index.css": "./src/components/button-index/button-index.css",
     "./button-micro.css": "./src/components/button-micro/button-micro.css",
     "./button.css": "./src/components/button/button.css",
     "./callout.css": "./src/components/callout/callout.css",
@@ -80,7 +81,7 @@
     "build:release": "npm run ts:check && npm run build && npm pack && changeset publish && git push --follow-tags"
   },
   "dependencies": {
-    "react-renderable": "^1.0.4",
+    "react-renderable": "^2.0.0",
     "rib-ui": "^0.3.0"
   },
   "peerDependencies": {

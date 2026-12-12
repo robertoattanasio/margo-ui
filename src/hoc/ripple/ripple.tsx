@@ -2,7 +2,7 @@
 
 import { cloneElement } from "react";
 
-import { Guard } from "react-renderable";
+import { r } from "react-renderable";
 
 import { join } from "../../utils/join/join.js";
 import { useRipple } from "./use-ripple.js";
@@ -24,7 +24,7 @@ export const Ripple = ({ children, disabled = false, rippleClassName }: RipplePr
     children: (
       <>
         {children.props.children}
-        <Guard guardIf={!ripple} shouldHide>
+        <r.show when={ripple}>
           <span
             key={ripple?.id}
             aria-hidden
@@ -37,7 +37,7 @@ export const Ripple = ({ children, disabled = false, rippleClassName }: RipplePr
             }}
             onAnimationEnd={endRipple}
           />
-        </Guard>
+        </r.show>
       </>
     ),
   });

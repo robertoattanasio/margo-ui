@@ -89,7 +89,7 @@ Decorators in `hoc/` clone their only child with `cloneElement`, add their `marg
 ## Conventions
 
 - Relative imports end in `.js`, types are imported with `import type`.
-- Dependencies: `rib-ui` and `react-renderable` (only `Guard`, in Ripple). No icon library: the default arrows are rib-ui's `Chevron`. React and React DOM are peer dependencies.
+- Dependencies: `rib-ui` and `react-renderable` (only `r.show`, in Ripple). No icon library: the default arrows are rib-ui's `Chevron`. React and React DOM are peer dependencies.
 - `tsconfig.json` maps `react` to this package's `@types/react` with `paths`, so a linked rib-ui does not bring a second copy of the React types.
 - No comments in the code unless asked.
 

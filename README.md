@@ -46,6 +46,7 @@ Along with the components, Margo UI includes decorators that add effects to othe
 - [Blockquote](./docs/components/blockquote.md)
 - [Button](./docs/components/button.md)
 - [ButtonGroup](./docs/components/button-group.md)
+- [ButtonIndex](./docs/components/button-index.md)
 - [ButtonMicro](./docs/components/button-micro.md)
 - [Callout](./docs/components/callout.md)
 - [Card](./docs/components/card.md)
