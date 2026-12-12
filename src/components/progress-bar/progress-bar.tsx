@@ -13,21 +13,23 @@ export const ProgressBar = ({
   style,
   className,
   ...rest
-}: ProgressBarProps) => (
-  <Progress
-    {...rest}
-    data-margo-animate={animate}
-    style={
-      {
-        ...style,
-        "--margo-progress-bar-fill": fill,
-        ...(delay != null && {
-          "--margo-progress-bar-delay": typeof delay === "number" ? `${delay}ms` : delay,
-        }),
-      } as CSSProperties
-    }
-    className={join("margo-progress-bar", className)}
-  >
-    <Progress.Indicator className="margo-progress-bar-indicator" />
-  </Progress>
-);
+}: ProgressBarProps) => {
+  return (
+    <Progress
+      {...rest}
+      data-margo-animate={animate}
+      style={
+        {
+          ...style,
+          "--margo-progress-bar-fill": fill,
+          ...(delay != null && {
+            "--margo-progress-bar-delay": typeof delay === "number" ? `${delay}ms` : delay,
+          }),
+        } as CSSProperties
+      }
+      className={join("margo-progress-bar", className)}
+    >
+      <Progress.Indicator className="margo-progress-bar-indicator" />
+    </Progress>
+  );
+};

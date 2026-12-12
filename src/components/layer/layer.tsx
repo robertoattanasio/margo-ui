@@ -4,6 +4,6 @@ import { join } from "../../utils/join/join.js";
 
 import type { LayerProps } from "./type.js";
 
-export const Layer = ({ className, ...rest }: LayerProps) => (
-  <RibLayer {...rest} className={join("margo-layer", className)} />
-);
+export const Layer = ({ className, ...rest }: LayerProps) => {
+  return <RibLayer {...rest} className={join("margo-layer", className)} />;
+};

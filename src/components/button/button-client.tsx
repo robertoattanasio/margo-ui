@@ -13,14 +13,16 @@ export const ButtonClient = ({
   active = false,
   className,
   ...rest
-}: ButtonProps) => (
-  <Ripple disabled={disabled || !clickable}>
-    <RibButton
-      {...rest}
-      clickable={clickable}
-      disabled={disabled}
-      data-margo-active={active}
-      className={join("margo-button", className)}
-    />
-  </Ripple>
-);
+}: ButtonProps) => {
+  return (
+    <Ripple disabled={disabled || !clickable}>
+      <RibButton
+        {...rest}
+        clickable={clickable}
+        disabled={disabled}
+        data-margo-active={active}
+        className={join("margo-button", className)}
+      />
+    </Ripple>
+  );
+};

@@ -11,11 +11,13 @@ import type {
   TableCellProps,
 } from "./type.js";
 
-export const Table = ({ render, className, ...rest }: TableProps) => (
-  <div className="margo-table-wrapper">
-    {renderElement({ render, fallback: <table />, props: { className: join("margo-table", className), ...rest } })}
-  </div>
-);
+export const Table = ({ render, className, ...rest }: TableProps) => {
+  return (
+    <div className="margo-table-wrapper">
+      {renderElement({ render, fallback: <table />, props: { className: join("margo-table", className), ...rest } })}
+    </div>
+  );
+};
 
 Table.Head = ({ render, className, ...rest }: TableHeadProps) =>
   renderElement({ render, fallback: <thead />, props: { className: join("margo-table-head", className), ...rest } });

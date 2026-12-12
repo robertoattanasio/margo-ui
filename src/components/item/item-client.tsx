@@ -7,14 +7,16 @@ import { join } from "../../utils/join/join.js";
 
 import type { ItemProps } from "./type.js";
 
-export const ItemClient = ({ clickable = true, disabled = false, active = false, className, ...rest }: ItemProps) => (
-  <Ripple disabled={disabled || !clickable}>
-    <RibButton
-      {...rest}
-      clickable={clickable}
-      disabled={disabled}
-      data-margo-active={active}
-      className={join("margo-item", className)}
-    />
-  </Ripple>
-);
+export const ItemClient = ({ clickable = true, disabled = false, active = false, className, ...rest }: ItemProps) => {
+  return (
+    <Ripple disabled={disabled || !clickable}>
+      <RibButton
+        {...rest}
+        clickable={clickable}
+        disabled={disabled}
+        data-margo-active={active}
+        className={join("margo-item", className)}
+      />
+    </Ripple>
+  );
+};
