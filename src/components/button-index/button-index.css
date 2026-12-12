@@ -11,9 +11,6 @@
     color: var(--margo-color-muted);
     font-size: 0.75rem;
     outline-style: none;
-    transition-property: color;
-    transition-duration: 250ms;
-    transition-timing-function: ease;
   }
 
   :where(.margo-button-index-marker) {
@@ -36,7 +33,7 @@
 
   @media (hover: hover) {
     :where(.margo-button-index:hover) {
-      color: var(--margo-color-primary);
+      color: var(--margo-color-on-main);
     }
 
     :where(.margo-button-index:hover .margo-button-index-marker) {
@@ -45,7 +42,7 @@
   }
 
   :where(.margo-button-index:focus-visible) {
-    color: var(--margo-color-primary);
+    color: var(--margo-color-on-main);
   }
 
   :where(.margo-button-index:focus-visible .margo-button-index-marker) {

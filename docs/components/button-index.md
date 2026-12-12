@@ -34,7 +34,7 @@ The label keeps the full line height, unlike `Button.Label`, which trims it to t
 ## Behavior
 
 - Everything rib-ui's `Button` does: a `div` given to `render` behaves as a button, a link loses its `href` when disabled, `type="button"` by default.
-- Muted text, no underline. On hover and focus the text turns `primary` and the line stretches from `0.5rem` to `1.75rem`; when active the text is `primary-darken` and the line stays stretched.
+- Muted text, no underline. On hover and focus the text turns `on-main`, as in `ButtonMicro`, and the line stretches from `0.5rem` to `1.75rem`; when active the text is `primary-darken` and the line stays stretched.
 - The line is `1px` high in the current color.
 - Dimmed when disabled; rib-ui takes away its pointer events.
 - No ripple, no client code: the parts work from Server Components.
