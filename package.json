@@ -12,7 +12,7 @@
   ],
   "license": "MIT",
   "author": "Roberto Attanasio",
-  "homepage": "https://margo-ui.robertoattanasio.com",
+  "homepage": "https://dev.robertoattanasio.com/en/margo-ui",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/robertoattanasio/margo-ui.git"
@@ -26,7 +26,8 @@
   "files": [
     "dist",
     "src",
-    "margo.css"
+    "margo.css",
+    "docs"
   ],
   "workspaces": [
     "."
@@ -70,7 +71,10 @@
     "./toggle.css": "./src/components/toggle/toggle.css",
     "./tooltip.css": "./src/components/tooltip/tooltip.css",
     "./border-glow.css": "./src/hoc/border-glow/border-glow.css",
-    "./ripple.css": "./src/hoc/ripple/ripple.css"
+    "./ripple.css": "./src/hoc/ripple/ripple.css",
+    "./README.md": "./README.md",
+    "./docs/*": "./docs/*",
+    "./package.json": "./package.json"
   },
   "scripts": {
     "ts:check": "tsc --noEmit",

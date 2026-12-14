@@ -1,0 +1,37 @@
+# Ripple
+
+A ripple from the point where the pointer is released.
+
+```ts
+Ripple(props: RippleProps): JSX.Element
+```
+
+| Prop              | Type           | Required | Default |                             |
+| ----------------- | -------------- | -------- | ------- | --------------------------- |
+| `children`        | `ReactElement` | yes      |         | one element                 |
+| `disabled`        | `boolean`      |          | `false` | no ripple                   |
+| `rippleClassName` | `string`       |          |         | added to the ripple element |
+
+## Behavior
+
+- It clones its only child and adds its class next to the child's `className`. The child's own `onPointerUp` still runs, after the decorator's.
+- On pointer up it adds a `span.margo-ripple` inside the child, after the child's own children, centered on the pointer and twice the child's diagonal wide, and removes it when its animation ends.
+- The child must render its `children`: the ripple is passed to it as one of them.
+- The child gets `position: relative` and `overflow: hidden`. The ripple sits at `z-index: 0` and ignores the pointer.
+- The ripple is `--margo-color-primary-darken`, growing from the pointer and fading from 50% opacity in 500ms.
+- Already applied by Button and Item.
+- A client component.
+
+Class: `margo-ripple-host` on the child, `margo-ripple` and `margo-animation-ripple` on the ripple.
+
+Stylesheet: `margo-ui/ripple.css`, which imports no other stylesheet.
+
+## Example
+
+```tsx
+<Ripple>
+  <div className="tile" onPointerUp={select}>
+    …
+  </div>
+</Ripple>
+```

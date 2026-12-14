@@ -5,7 +5,7 @@ A React component kit in plain CSS, built on rib-ui: the behaviour and the acces
 ## Docs
 
 - [README.md](./README.md): install, links to the docs.
-- [docs/](./docs/): [theme.md](./docs/theme.md), [styling.md](./docs/styling.md), one file per component in `docs/components/`, one per decorator in `docs/decorators/`, plus [scripts.md](./docs/scripts.md) and [release.md](./docs/release.md).
+- [docs/](./docs/): [theme.md](./docs/theme.md), [styling.md](./docs/styling.md), one file per component and per decorator, named after it in kebab-case (`docs/button.md`, `docs/border-glow.md`), plus [scripts.md](./docs/scripts.md) and [release.md](./docs/release.md).
 
 Read the component's doc before changing it. When a prop, a part, a state or a style contract changes, update its doc in the same change.
 
@@ -26,8 +26,7 @@ src/
   utils/join/join.ts             joins class names
   utils/support/support.ts       isMargoLayerSupported
 docs/
-  components/<name-kebab-case>.md
-  decorators/<name-kebab-case>.md
+  <name-kebab-case>.md           one page per component and per decorator, flat
 ```
 
 ## Naming
@@ -98,6 +97,6 @@ Decorators in `hoc/` clone their only child with `cloneElement`, add their `marg
 1. `src/components/<name>/<name>.tsx` on the rib-ui component, `<name>.css` starting with `@import "rib-ui/<name>.css"`, `type.ts`, and `<name>-client.tsx` if it has parts and needs the browser.
 2. Open `<name>.css` with `@layer components.rib, components.margo;` and the imports it needs, and add it to `exports` in `package.json` as `./<name>.css`.
 3. Export the component and its types from `src/index.ts`.
-4. `docs/components/<name>.md`, same layout as the others.
+4. `docs/<name>.md`, same layout as the others.
 5. Link it in `README.md`.
 6. `npm run ts:check`.

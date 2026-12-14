@@ -4,7 +4,7 @@ Margo UI is a set of React components styled with plain CSS, built on [rib-ui](h
 
 Package: [npmjs.com/package/margo-ui](https://www.npmjs.com/package/margo-ui)
 
-Documentation: [margo-ui.robertoattanasio.com](https://margo-ui.robertoattanasio.com)
+Documentation: [dev.robertoattanasio.com/en/margo-ui](https://dev.robertoattanasio.com/en/margo-ui)
 
 ## Installation
 
@@ -43,37 +43,37 @@ Along with the components, Margo UI includes decorators that add effects to othe
 
 ### Components
 
-- [Blockquote](./docs/components/blockquote.md)
-- [Button](./docs/components/button.md)
-- [ButtonGroup](./docs/components/button-group.md)
-- [ButtonIndex](./docs/components/button-index.md)
-- [ButtonMicro](./docs/components/button-micro.md)
-- [Callout](./docs/components/callout.md)
-- [Card](./docs/components/card.md)
-- [Checkbox](./docs/components/checkbox.md)
-- [Chip](./docs/components/chip.md)
-- [Code](./docs/components/code.md)
-- [Dialog](./docs/components/dialog.md)
-- [Header](./docs/components/header.md)
-- [Input](./docs/components/input.md)
-- [Item](./docs/components/item.md)
-- [Label](./docs/components/label.md)
-- [Layer](./docs/components/layer.md)
-- [Popover](./docs/components/popover.md)
-- [ProgressBar](./docs/components/progress-bar.md)
-- [Select](./docs/components/select.md)
-- [Sheet](./docs/components/sheet.md)
-- [Slider](./docs/components/slider.md)
-- [Spinner](./docs/components/spinner.md)
-- [Table](./docs/components/table.md)
-- [TextArea](./docs/components/text-area.md)
-- [Toggle](./docs/components/toggle.md)
-- [Tooltip](./docs/components/tooltip.md)
+- [Blockquote](./docs/blockquote.md): a quotation block
+- [Button](./docs/button.md): a button with a ripple, and parts for an icon and a label
+- [ButtonGroup](./docs/button-group.md): a row of joined buttons, one of them the current one
+- [ButtonIndex](./docs/button-index.md): a text link for lists, with a short line that stretches on hover and focus
+- [ButtonMicro](./docs/button-micro.md): a small, plain text button
+- [Callout](./docs/callout.md): a highlighted note, with an optional title
+- [Card](./docs/card.md): a surface with a border and a radius
+- [Checkbox](./docs/checkbox.md): a native checkbox, styled, with an indeterminate state
+- [Chip](./docs/chip.md): a small rounded tag
+- [Code](./docs/code.md): inline code
+- [Dialog](./docs/dialog.md): the box of a modal dialog, with a body and a footer
+- [Header](./docs/header.md): a row with a leading slot, a title and a trailing slot
+- [Input](./docs/input.md): a box holding an optional icon and a native `<input>`
+- [Item](./docs/item.md): a row of a list or a menu, with a ripple
+- [Label](./docs/label.md): a form label
+- [Layer](./docs/layer.md): a full-screen modal `<dialog>` with a backdrop
+- [Popover](./docs/popover.md): a floating panel placed next to an anchor
+- [ProgressBar](./docs/progress-bar.md): a thin progress bar, determinate or indeterminate
+- [Select](./docs/select.md): a native `<select>` in a box, with an arrow icon
+- [Sheet](./docs/sheet.md): a panel that slides in from an edge, with a body and a footer
+- [Slider](./docs/slider.md): a native range input, with the filled part of the track drawn
+- [Spinner](./docs/spinner.md): a spinning loader
+- [Table](./docs/table.md): a table in a horizontally scrolling wrapper, with parts for every element
+- [TextArea](./docs/text-area.md): a box holding a native `<textarea>`
+- [Toggle](./docs/toggle.md): a switch, a native checkbox with `role="switch"`
+- [Tooltip](./docs/tooltip.md): a bubble shown next to its trigger, on hover and on focus
 
 ### Decorators
 
-- [BorderGlow](./docs/decorators/border-glow.md)
-- [Ripple](./docs/decorators/ripple.md)
+- [BorderGlow](./docs/border-glow.md): a glow on the child's border, or one of its edges, that follows the mouse
+- [Ripple](./docs/ripple.md): a ripple from the point where the pointer is released
 
 ## Scripts
 
