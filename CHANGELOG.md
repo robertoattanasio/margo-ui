@@ -1,5 +1,11 @@
 # margo-ui
 
+## 9.1.2
+
+### Patch Changes
+
+- 61f2530: The docs ship in the package and can be imported: `margo-ui/README.md`, `margo-ui/docs/*`, `margo-ui/package.json`. The pages of the components and decorators moved out of `docs/components/` and `docs/decorators/` into `docs/`, one file each: `docs/button.md`. Every table of props says whether the prop is required and what it defaults to, and every page was checked against the code: the look of each state, the data attributes, the custom properties and the stylesheets each one imports. The docs moved to [dev.robertoattanasio.com/en/margo-ui](https://dev.robertoattanasio.com/en/margo-ui).
+
 ## 9.1.1
 
 ### Patch Changes
@@ -31,7 +37,6 @@
 - b8dbc28: margo-ui 8 is built on [rib-ui](https://www.npmjs.com/package/rib-ui): the behaviour, the accessibility and the `render` prop come from there, margo-ui adds the look. The UI is the same; the API follows rib-ui's.
 
   ### Changed
-
   - `render` replaces `as` on every component: `render={<a href="/docs" />}` instead of `as="a" href="/docs"`. Props, `className`, `style`, handlers and refs are merged on the element you give. Types lose their generics: `ButtonProps`, not `ButtonProps<"a">`.
   - `disabled` is native everywhere: the attribute on a native element, `aria-disabled` and `tabindex="-1"` on a `div` or a link rendered as a button. Style it with `:disabled` and `[aria-disabled="true"]`; `data-margo-disabled` is gone.
   - `clickable={false}` no longer sets `inert`: rib-ui makes the element non-interactive and takes it out of the tab order, with no visual change. It goes on the interactive part: `Input.Control`, `Select.Control`, `TextArea.Control`, not on the box.
@@ -49,7 +54,6 @@
   - `react-icons` is no longer a dependency: the arrows of `Select.Icon` and `Item.Icon` are rib-ui's `Chevron`, and `Input.Icon` has no default icon any more, give it its `children`.
 
   ### Removed
-
   - `Button.IconLabel` and `open` on `Button`: compose `Button.Icon` and `Button.Label`.
   - `PointerHolder`.
   - `as` on every component, `Input.Text`, `TextArea.Text`, `Popover.Body`, the `Select` data props, `ProgressBar`'s `mode`, `ButtonGroup.Item`'s `active`, `Tooltip`'s `content`, `label` and `id`, `data-margo-disabled`, `data-margo-open`, `data-margo-placement`, `data-margo-align`, `data-margo-filled`, `data-margo-mode`.
@@ -63,10 +67,7 @@
 
   ```tsx
   <ButtonGroup aria-label="View">
-    <ButtonGroup.Item
-      active={view === "preview"}
-      onClick={() => setView("preview")}
-    >
+    <ButtonGroup.Item active={view === "preview"} onClick={() => setView("preview")}>
       preview
     </ButtonGroup.Item>
     <ButtonGroup.Item active={view === "code"} onClick={() => setView("code")}>
@@ -330,7 +331,7 @@
     --margo-code-type: #1f6fd6;
     --margo-code-punct: #6e7781;
   }
-
+  
   .dark {
     --margo-code-surface: #0d0d0d;
     --margo-code-bar: #161616;
