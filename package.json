@@ -27,7 +27,8 @@
     "dist",
     "src",
     "margo.css",
-    "docs"
+    "docs",
+    "CHANGELOG.md"
   ],
   "workspaces": [
     "."

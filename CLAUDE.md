@@ -97,6 +97,6 @@ Decorators in `hoc/` clone their only child with `cloneElement`, add their `marg
 1. `src/components/<name>/<name>.tsx` on the rib-ui component, `<name>.css` starting with `@import "rib-ui/<name>.css"`, `type.ts`, and `<name>-client.tsx` if it has parts and needs the browser.
 2. Open `<name>.css` with `@layer components.rib, components.margo;` and the imports it needs, and add it to `exports` in `package.json` as `./<name>.css`.
 3. Export the component and its types from `src/index.ts`.
-4. `docs/<name>.md`, same layout as the others.
+4. `docs/<name>.md`, same layout as the others (see `docs/library-doc.md` in dev.robertoattanasio.com).
 5. Link it in `README.md`.
 6. `npm run ts:check`.

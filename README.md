@@ -1,4 +1,4 @@
-# margo-ui
+# Margo UI
 
 Margo UI is a set of React components styled with plain CSS, built on [rib-ui](https://github.com/robertoattanasio/rib-ui): the behaviour, the accessibility and the `render` prop come from there, Margo UI adds the look. Many components have smaller parts you can compose, and their state is exposed through native attributes and `data-*` attributes. The component styles have zero specificity, so your own classes can override them directly.
 
