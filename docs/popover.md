@@ -6,15 +6,16 @@ A floating panel placed next to an anchor. Built on rib-ui's `Popover`.
 Popover(props: PopoverProps): JSX.Element
 ```
 
-| Prop          | Type                                     | Required | Default    |                                                       |
-| ------------- | ---------------------------------------- | -------- | ---------- | ----------------------------------------------------- |
-| `open`        | `boolean`                                |          | `false`    | whether it's open                                     |
-| `onClose`     | `() => void`                             |          |            | asked to close, by `Escape` or a pointer down outside |
-| `dismissible` | `boolean`                                |          | `true`     | whether `Escape` and outside clicks ask to close      |
-| `placement`   | `"top" \| "right" \| "bottom" \| "left"` |          | `"bottom"` | the side of the anchor                                |
-| `align`       | `"start" \| "center" \| "end"`           |          | `"center"` | the alignment along that side                         |
-| `render`      | `ReactElement`                           |          | `<div />`  | the element to render in its place                    |
-| `...rest`     | `ComponentProps<"div">`                  |          |            | spread on the element                                 |
+| Prop          | Type                                     | Required | Default    |                                                           |
+| ------------- | ---------------------------------------- | -------- | ---------- | --------------------------------------------------------- |
+| `open`        | `boolean`                                |          | `false`    | whether it's open                                         |
+| `onClose`     | `() => void`                             |          |            | asked to close, by `Escape` or a pointer down outside     |
+| `dismissible` | `boolean`                                |          | `true`     | whether `Escape` and outside clicks ask to close          |
+| `placement`   | `"top" \| "right" \| "bottom" \| "left"` |          | `"bottom"` | the side of the anchor                                    |
+| `align`       | `"start" \| "center" \| "end"`           |          | `"center"` | the alignment along that side                             |
+| `render`      | `ReactElement`                           |          | `<div />`  | the element to render in its place                        |
+| `clickable`   | `boolean`                                |          | `true`     | `false` makes it non-interactive and out of the tab order |
+| `...rest`     | `ComponentProps<"div">`                  |          |            | spread on the element                                     |
 
 Types: `PopoverPlacement`, `PopoverAlign`.
 
@@ -26,7 +27,7 @@ Types: `PopoverPlacement`, `PopoverAlign`.
 | `Popover.Trigger` | `button` | `margo-button`          | rib-ui's `Popover.Trigger` dressed as a [Button](./button.md) |
 | `Popover.Content` | `div`    | `margo-popover-content` | the scrolling content, `16rem` wide, `14rem` high at most     |
 
-`Popover.Anchor` and `Popover.Content` take `render`, default `<div />`, and the props of `<div>`. `Popover.Trigger` takes the props of [Button](./button.md), except `render`, and:
+`Popover.Anchor` and `Popover.Content` take `render`, default `<div />`, `clickable`, default `true`, and the props of `<div>`. `Popover.Trigger` takes the props of [Button](./button.md), `render` included: the element you pass becomes the trigger, with the look of the button and its attributes. It also takes:
 
 | Prop       | Type      | Required | Default |                                                                     |
 | ---------- | --------- | -------- | ------- | ------------------------------------------------------------------- |
@@ -34,7 +35,7 @@ Types: `PopoverPlacement`, `PopoverAlign`.
 
 ## Data attributes
 
-From rib-ui: `data-open` while open, `data-placement`, `data-align`.
+From rib-ui: `data-popover-open` while open, `data-popover-placement`, `data-popover-align`.
 
 ## Behavior
 

@@ -6,14 +6,14 @@ A text link for lists, such as a sitemap or the links of a card, led or followed
 ButtonIndex(props: ButtonIndexProps): JSX.Element
 ```
 
-| Prop        | Type                       | Required | Default      |                                                                                       |
-| ----------- | -------------------------- | -------- | ------------ | ------------------------------------------------------------------------------------- |
-| `render`    | `ReactElement`             |          | `<button />` | the element to render in its place, `render={<a href="…" />}`                         |
-| `clickable` | `boolean`                  |          | `true`       | `false` makes it non-interactive and out of the tab order                             |
-| `disabled`  | `boolean`                  |          | `false`      | native `disabled`; a `div` or a link rendered as a button gets `aria-disabled`        |
-| `type`      | `string`                   |          | `"button"`   | the native `type`, set only on a `<button>`                                           |
-| `active`    | `boolean`                  |          | `false`      | a selected state: the line stays stretched                                            |
-| `...rest`   | `ComponentProps<"button">` |          |              | spread on the element; with `render`, the props of the element it renders are allowed |
+| Prop        | Type                              | Required | Default      |                                                                                       |
+| ----------- | --------------------------------- | -------- | ------------ | ------------------------------------------------------------------------------------- |
+| `render`    | `ReactElement`                    |          | `<button />` | the element to render in its place, `render={<a href="…" />}`                         |
+| `clickable` | `boolean`                         |          | `true`       | `false` makes it non-interactive and out of the tab order                             |
+| `disabled`  | `boolean`                         |          | `false`      | native `disabled`; a `div` or a link rendered as a button gets `aria-disabled`        |
+| `type`      | `"button" \| "submit" \| "reset"` |          | `"button"`   | the native `type`, set only on a `<button>`                                           |
+| `active`    | `boolean`                         |          | `false`      | a selected state: the line stays stretched                                            |
+| `...rest`   | `ComponentProps<"button">`        |          |              | spread on the element; with `render`, the props of the element it renders are allowed |
 
 ## Parts
 
@@ -43,7 +43,7 @@ The label keeps the full line height, unlike `Button.Label`, which trims it to t
 - Everything rib-ui's `Button` does: a `div` given to `render` behaves as a button, a link loses its `href` when disabled.
 - Muted `0.75rem` text, with no focus outline. On hover and keyboard focus the text turns `on-main`, as in `ButtonMicro`, and the line stretches from `0.5rem` to `1.75rem`; when active the text is `primary-darken` and the line stays stretched.
 - The line is `1px` high in the current color.
-- No text decoration is set: a link keeps the browser's underline unless the project removes it.
+- Rendered as a link, it has no underline: it looks the same as the button.
 - Dimmed to 40% opacity when disabled; rib-ui takes away its pointer events.
 - No ripple, no client code: the parts work from Server Components.
 

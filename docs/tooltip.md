@@ -6,11 +6,12 @@ A bubble shown next to its trigger, on hover and on focus. Built on rib-ui's `To
 Tooltip(props: TooltipProps): JSX.Element
 ```
 
-| Prop       | Type                     | Required | Default    |                                    |
-| ---------- | ------------------------ | -------- | ---------- | ---------------------------------- |
-| `render`   | `ReactElement`           |          | `<span />` | the element to render in its place |
-| `children` | `ReactNode`              |          |            | the trigger, then the content      |
-| `...rest`  | `ComponentProps<"span">` |          |            | spread on the element              |
+| Prop        | Type                     | Required | Default    |                                                           |
+| ----------- | ------------------------ | -------- | ---------- | --------------------------------------------------------- |
+| `render`    | `ReactElement`           |          | `<span />` | the element to render in its place                        |
+| `clickable` | `boolean`                |          | `true`     | `false` makes it non-interactive and out of the tab order |
+| `children`  | `ReactNode`              |          |            | the trigger, then the content                             |
+| `...rest`   | `ComponentProps<"span">` |          |            | spread on the element                                     |
 
 ## Parts
 
@@ -20,18 +21,19 @@ Tooltip(props: TooltipProps): JSX.Element
 
 `Tooltip.Content` takes:
 
-| Prop        | Type                                     | Required | Default    |                                      |
-| ----------- | ---------------------------------------- | -------- | ---------- | ------------------------------------ |
-| `placement` | `"top" \| "right" \| "bottom" \| "left"` |          | `"top"`    | the side of the trigger              |
-| `id`        | `string`                                 |          |            | for the trigger's `aria-describedby` |
-| `render`    | `ReactElement`                           |          | `<span />` | the element to render in its place   |
-| `...rest`   | `ComponentProps<"span">`                 |          |            | spread on the element                |
+| Prop        | Type                                     | Required | Default    |                                                           |
+| ----------- | ---------------------------------------- | -------- | ---------- | --------------------------------------------------------- |
+| `placement` | `"top" \| "right" \| "bottom" \| "left"` |          | `"top"`    | the side of the trigger                                   |
+| `id`        | `string`                                 |          |            | for the trigger's `aria-describedby`                      |
+| `render`    | `ReactElement`                           |          | `<span />` | the element to render in its place                        |
+| `clickable` | `boolean`                                |          | `true`     | `false` makes it non-interactive and out of the tab order |
+| `...rest`   | `ComponentProps<"span">`                 |          |            | spread on the element                                     |
 
 Type: `TooltipPlacement`.
 
 ## Data attributes
 
-From rib-ui: `data-placement` on `Tooltip.Content`.
+From rib-ui: `data-tooltip-placement` on `Tooltip.Content`.
 
 ## Behavior
 

@@ -1,0 +1,35 @@
+@layer components.rib, components.margo;
+
+@import "rib-ui/tooltip.css";
+
+@layer components.margo {
+  :where(.margo-tooltip-content) {
+    z-index: 10;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--margo-radius-xs);
+    background-color: var(--margo-color-on-main);
+    color: var(--margo-color-main);
+    font-size: 0.75rem;
+    text-transform: lowercase;
+    white-space: nowrap;
+    transition-property: opacity;
+    transition-duration: 250ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  :where(.margo-tooltip-content[data-tooltip-placement="top"]) {
+    inset-block-end: calc(100% + 0.375rem);
+  }
+
+  :where(.margo-tooltip-content[data-tooltip-placement="bottom"]) {
+    inset-block-start: calc(100% + 0.375rem);
+  }
+
+  :where(.margo-tooltip-content[data-tooltip-placement="left"]) {
+    inset-inline-end: calc(100% + 0.5rem);
+  }
+
+  :where(.margo-tooltip-content[data-tooltip-placement="right"]) {
+    inset-inline-start: calc(100% + 0.5rem);
+  }
+}

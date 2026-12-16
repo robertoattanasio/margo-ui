@@ -24,7 +24,7 @@ Checkbox(props: CheckboxProps): JSX.Element
 | `<span>`, the box         | `margo-checkbox-indicator` | `Checkbox.Indicator`     |
 | `<span>`, the mark        | `margo-checkbox-mark`      | a child of the indicator |
 
-The input is visually hidden but focusable, with `data-control`; the states are read on the root with `:has()`. rib-ui shows the mark only when checked or indeterminate; Margo UI scales and fades it.
+The input is visually hidden but focusable, with `data-checkbox-control`; the states are read on the root with `:has()`. rib-ui shows the mark only when checked or indeterminate; Margo UI scales and fades it.
 
 ## Behavior
 

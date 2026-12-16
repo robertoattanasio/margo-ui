@@ -6,14 +6,14 @@ A button with a ripple, and parts for an icon and a label. Built on rib-ui's `Bu
 Button(props: ButtonProps): JSX.Element
 ```
 
-| Prop        | Type                       | Required | Default      |                                                                                       |
-| ----------- | -------------------------- | -------- | ------------ | ------------------------------------------------------------------------------------- |
-| `render`    | `ReactElement`             |          | `<button />` | the element to render in its place, `render={<a href="…" />}`                         |
-| `clickable` | `boolean`                  |          | `true`       | `false` makes it non-interactive and out of the tab order, and turns the ripple off   |
-| `disabled`  | `boolean`                  |          | `false`      | native `disabled`; a `div` or a link rendered as a button gets `aria-disabled`        |
-| `type`      | `string`                   |          | `"button"`   | the native `type`, set only on a `<button>`                                           |
-| `active`    | `boolean`                  |          | `false`      | a selected state                                                                      |
-| `...rest`   | `ComponentProps<"button">` |          |              | spread on the element; with `render`, the props of the element it renders are allowed |
+| Prop        | Type                              | Required | Default      |                                                                                       |
+| ----------- | --------------------------------- | -------- | ------------ | ------------------------------------------------------------------------------------- |
+| `render`    | `ReactElement`                    |          | `<button />` | the element to render in its place, `render={<a href="…" />}`                         |
+| `clickable` | `boolean`                         |          | `true`       | `false` makes it non-interactive and out of the tab order, and turns the ripple off   |
+| `disabled`  | `boolean`                         |          | `false`      | native `disabled`; a `div` or a link rendered as a button gets `aria-disabled`        |
+| `type`      | `"button" \| "submit" \| "reset"` |          | `"button"`   | the native `type`, set only on a `<button>`                                           |
+| `active`    | `boolean`                         |          | `false`      | a selected state                                                                      |
+| `...rest`   | `ComponentProps<"button">`        |          |              | spread on the element; with `render`, the props of the element it renders are allowed |
 
 ## Parts
 
@@ -35,14 +35,15 @@ Both parts take only these props:
 | ------------------- | ------------------------------------------- |
 | `data-margo-active` | `active`, always set: `"true"` or `"false"` |
 
-`disabled` is read from `:disabled` and `[aria-disabled="true"]`, `clickable` from `[data-clickable="false"]`: both come from rib-ui. `Button.Icon` has `aria-hidden` and `data-icon`, `Button.Label` has `data-label`, from rib-ui too.
+`disabled` is read from `:disabled` and `[aria-disabled="true"]`, `clickable` from `[data-clickable="false"]`: both come from rib-ui. `Button.Icon` has `aria-hidden` and `data-button-icon`, `Button.Label` has `data-button-label`, from rib-ui too.
 
 ## Behavior
 
 - Everything rib-ui's `Button` does: a `div` given to `render` behaves as a button (role, tab stop, Enter and Space), a link loses its `href` when disabled.
+- Rendered as a link, it has no underline: it looks the same as the button.
 - A `border` token wide border in the `border` color, `main` background, `2rem` high, as wide as its content.
 - Primary border when active. On hover, an `on-main` border. On keyboard focus, a primary border and a `1px` `on-main` outline.
-- Scales down to 95% while pressed, and ripples from the point where the pointer is released, see [Ripple](./ripple.md).
+- Scales down to 97% while pressed, and ripples from the point where the pointer is released, see [Ripple](./ripple.md).
 - The icon is a `1rem` square. The label is `0.875rem`, lowercase and never wraps.
 - Dimmed to 40% opacity and without pointer events when disabled.
 - Parts work from Server Components: only the root is a client component.

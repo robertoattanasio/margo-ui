@@ -6,11 +6,12 @@ A text field: a box holding an optional icon and a native `<input>`. Built on ri
 Input(props: InputProps): JSX.Element
 ```
 
-| Prop      | Type                    | Required | Default   |                                    |
-| --------- | ----------------------- | -------- | --------- | ---------------------------------- |
-| `render`  | `ReactElement`          |          | `<div />` | the element to render in its place |
-| `active`  | `boolean`               |          | `false`   | a highlighted state                |
-| `...rest` | `ComponentProps<"div">` |          |           | spread on the element              |
+| Prop        | Type                    | Required | Default   |                                                                                     |
+| ----------- | ----------------------- | -------- | --------- | ----------------------------------------------------------------------------------- |
+| `render`    | `ReactElement`          |          | `<div />` | the element to render in its place                                                  |
+| `clickable` | `boolean`               |          | `true`    | `false` takes the pointer away from the whole box; the input stays in the tab order |
+| `active`    | `boolean`               |          | `false`   | a highlighted state                                                                 |
+| `...rest`   | `ComponentProps<"div">` |          |           | spread on the element                                                               |
 
 ## Parts
 
@@ -40,13 +41,14 @@ Input(props: InputProps): JSX.Element
 | ------------------- | ------------------------------------------- |
 | `data-margo-active` | `active`, always set: `"true"` or `"false"` |
 
-The icon has `aria-hidden` and `data-icon`, the input `data-control`, from rib-ui.
+The icon has `aria-hidden` and `data-input-icon`, the input `data-input-control`, from rib-ui.
 
 ## Behavior
 
-- `clickable` goes on `Input.Control`, as in rib-ui: the box has no behaviour of its own.
+- To switch the field off without the disabled look, set `clickable={false}` on `Input.Control`: it leaves the tab order too. On the root it only takes the pointer away from the box.
 - The root is a box, not the input: `value`, `onChange` and the rest go on `Input.Control`.
 - A click on the box focuses the input: rib-ui does it.
+- The icon is a `1rem` square.
 - A full-width box, `2.5rem` high, with a `surface` background and muted `0.875rem` text. The input ends with an ellipsis when its text is too long.
 - Active, or with the input focused, the border is primary. On hover, the border and the text are `on-main`.
 - Dimmed to 40% opacity and without pointer events when the input is disabled.

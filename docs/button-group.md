@@ -6,10 +6,11 @@ A row of joined buttons, one of them the current one. Built on rib-ui's `ButtonG
 ButtonGroup(props: ButtonGroupProps): JSX.Element
 ```
 
-| Prop      | Type                    | Required | Default   |                                    |
-| --------- | ----------------------- | -------- | --------- | ---------------------------------- |
-| `render`  | `ReactElement`          |          | `<div />` | the element to render in its place |
-| `...rest` | `ComponentProps<"div">` |          |           | spread on the element              |
+| Prop        | Type                    | Required | Default   |                                                                                  |
+| ----------- | ----------------------- | -------- | --------- | -------------------------------------------------------------------------------- |
+| `render`    | `ReactElement`          |          | `<div />` | the element to render in its place                                               |
+| `clickable` | `boolean`               |          | `true`    | `false` makes it non-interactive and out of the tab order, with every item in it |
+| `...rest`   | `ComponentProps<"div">` |          |           | spread on the element                                                            |
 
 ## Parts
 
@@ -25,7 +26,7 @@ ButtonGroup(props: ButtonGroupProps): JSX.Element
 
 ## Behavior
 
-- The root has `role="group"`. Each item has `data-item`, from rib-ui.
+- The root has `role="group"`. Each item has `data-button-group-item`, from rib-ui.
 - Every item is as wide as the widest one, at least `2rem`, and `1.75rem` high.
 - Never wider than its container: items shrink, and the elements inside them end with an ellipsis.
 - Every item has its own border, overlapping the next one's, and only the first and last have rounded corners.

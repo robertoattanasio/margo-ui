@@ -1,0 +1,60 @@
+@layer components.rib, components.margo;
+
+@import "rib-ui/button.css";
+
+@layer components.margo {
+  :where(.margo-button-index) {
+    display: flex;
+    width: fit-content;
+    gap: 0.75rem;
+    align-items: center;
+    color: var(--margo-color-muted);
+    font-size: 0.75rem;
+    outline-style: none;
+    text-decoration-line: none;
+    padding: 0;
+    border-style: none;
+    background-color: transparent;
+  }
+
+  :where(.margo-button-index-marker) {
+    width: 0.5rem;
+    height: 1px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    transition-property: width;
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :where(.margo-button-index[data-margo-active="true"]) {
+    color: var(--margo-color-primary-darken);
+  }
+
+  :where(.margo-button-index[data-margo-active="true"] .margo-button-index-marker) {
+    width: 1.75rem;
+  }
+
+  @media (hover: hover) {
+    :where(.margo-button-index:hover) {
+      color: var(--margo-color-on-main);
+    }
+
+    :where(.margo-button-index:hover .margo-button-index-marker) {
+      width: 1.75rem;
+    }
+  }
+
+  :where(.margo-button-index:focus-visible) {
+    color: var(--margo-color-on-main);
+  }
+
+  :where(.margo-button-index:focus-visible .margo-button-index-marker) {
+    width: 1.75rem;
+  }
+
+  :where(.margo-button-index:disabled),
+  :where(.margo-button-index[aria-disabled="true"]) {
+    opacity: 0.4;
+  }
+}

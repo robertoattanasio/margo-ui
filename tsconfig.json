@@ -14,7 +14,7 @@
     "declarationMap": true,
     "sourceMap": true,
     "outDir": "dist",
-    "rootDir": "src",
+    "rootDir": ".",
     "isolatedModules": true,
     "skipLibCheck": true,
     "noUnusedLocals": true,
@@ -30,6 +30,7 @@
     }
   },
   "include": [
+    "index.ts",
     "src"
   ]
 }

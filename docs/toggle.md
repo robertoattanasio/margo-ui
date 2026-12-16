@@ -23,7 +23,7 @@ Toggle(props: ToggleProps): JSX.Element
 | `<span>`, the track       | `margo-toggle-track` | `Toggle.Track`   |
 | `<span>`, the knob        | `margo-toggle-thumb` | `Toggle.Thumb`   |
 
-The input is visually hidden but focusable, with `data-control`; the states are read on the root with `:has()`. The track has `aria-hidden`.
+The input is visually hidden but focusable, with `data-toggle-control`; the states are read on the root with `:has()`. The track has `aria-hidden`.
 
 ## Behavior
 

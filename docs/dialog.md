@@ -25,7 +25,7 @@ Both parts take the same props as the root: `render`, default `<div />`, and the
 - Dialog only draws the box. Opening, closing, the backdrop and focus belong to `Layer`.
 - The box is as wide as the layer minus `1rem` on each side, and at most as high: set a `max-width` from the project for a narrower one.
 - A `main` background, a `border` token wide border, the radius and a light shadow. Its content is a column: the body takes the space left and scrolls, the footer has a border on top.
-- Inside a `Layer`, as its direct child, it fades in and out with it.
+- Inside a `Layer`, as its direct child, it fades in and out with it. It carries `data-layer-exit`, so the layer waits for its fade before closing.
 - No client code: it works from Server Components.
 
 Class: `margo-dialog`.

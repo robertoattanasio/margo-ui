@@ -27,7 +27,7 @@ Every component adds its class next to the `className` it receives.
 
 ## States
 
-A state is read from the native attributes first (`:disabled`, `:checked`, `[open]`, `aria-pressed`, `aria-expanded`), then from rib-ui's (`data-open`, `data-placement`, `data-clickable`). A `data-margo-*` attribute exists only for a state rib-ui doesn't have, such as `active`: it is always set, to `"true"` or `"false"`, such as `data-margo-active="true"`. Style them from the project the same way:
+A state is read from the native attributes first (`:disabled`, `:checked`, `[open]`, `aria-pressed`, `aria-expanded`), then from rib-ui's (`data-layer-open`, `data-popover-placement`, `data-clickable`). A `data-margo-*` attribute exists only for a state rib-ui doesn't have, such as `active`: it is always set, to `"true"` or `"false"`, such as `data-margo-active="true"`. Style them from the project the same way:
 
 ```css
 .nav-item[data-margo-active="true"] {

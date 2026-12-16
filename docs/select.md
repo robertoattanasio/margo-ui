@@ -6,11 +6,12 @@ A native `<select>` in a box, with an arrow icon. Built on rib-ui's `Select`.
 Select(props: SelectProps): JSX.Element
 ```
 
-| Prop      | Type                    | Required | Default   |                                    |
-| --------- | ----------------------- | -------- | --------- | ---------------------------------- |
-| `render`  | `ReactElement`          |          | `<div />` | the element to render in its place |
-| `active`  | `boolean`               |          | `false`   | a highlighted state                |
-| `...rest` | `ComponentProps<"div">` |          |           | spread on the box                  |
+| Prop        | Type                    | Required | Default   |                                                                                      |
+| ----------- | ----------------------- | -------- | --------- | ------------------------------------------------------------------------------------ |
+| `render`    | `ReactElement`          |          | `<div />` | the element to render in its place                                                   |
+| `clickable` | `boolean`               |          | `true`    | `false` takes the pointer away from the whole box; the select stays in the tab order |
+| `active`    | `boolean`               |          | `false`   | a highlighted state                                                                  |
+| `...rest`   | `ComponentProps<"div">` |          |           | spread on the box                                                                    |
 
 ## Parts
 
@@ -41,17 +42,19 @@ Select(props: SelectProps): JSX.Element
 | ------------------- | ------------------------------------------- |
 | `data-margo-active` | `active`, always set: `"true"` or `"false"` |
 
-The icon has `aria-hidden` and `data-icon`, the select `data-control`, from rib-ui.
+The icon has `aria-hidden` and `data-select-icon`, the select `data-select-control`, from rib-ui.
 
 ## Behavior
 
 - The options are yours: write the `<option>`s inside `Select.Control`. A placeholder is a first option with `value=""`, `disabled` and `hidden`; the control turns `--margo-color-muted` while it is the one selected.
-- The native arrow is always off. `Select.Icon` sits after the control, or before it when written first, and lets the pointer through.
+- The native arrow is always off. The select fills the whole box, as in rib-ui, and `Select.Icon` sits inside it: at the end, or at the start when written first. The icon lets the pointer through, so a click on it, or anywhere in the box, opens the list.
+- To switch the select off without the disabled look, set `clickable={false}` on `Select.Control`: it leaves the tab order too. On the root it only takes the pointer away from the box.
+- The icon is a `1rem` square, `0.75rem` from the edge. The default chevron is `1.125rem` and has the class `margo-select-arrow`.
 - A full-width box, `2.5rem` high, with a `surface` background and muted `0.875rem` text. The selected text ends with an ellipsis.
 - Active, or with the select focused, the border is primary. On hover, the border and the text are `on-main`.
 - The options of the open list have a `main` background, the selected one `primary-darken`.
 - Dimmed to 40% opacity and without pointer events when the select is disabled.
-- Removed in 8.0: `options`, `itemExtractor`, `valueExtractor`, `placeholder`, `canBeEmpty`, and `clickable` on the root (it goes on `Select.Control`).
+- Removed in 8.0: `options`, `itemExtractor`, `valueExtractor`, `placeholder` and `canBeEmpty`.
 
 Class: `margo-select`.
 

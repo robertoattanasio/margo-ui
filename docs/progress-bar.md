@@ -6,22 +6,23 @@ A thin progress bar, determinate or indeterminate. Built on rib-ui's `Progress`.
 ProgressBar(props: ProgressBarProps): JSX.Element
 ```
 
-| Prop      | Type                    | Required | Default                                     |                                                             |
-| --------- | ----------------------- | -------- | ------------------------------------------- | ----------------------------------------------------------- |
-| `render`  | `ReactElement`          |          | `<div />`                                   | the element to render in its place                          |
-| `value`   | `number`                |          |                                             | the progress; without it the bar is indeterminate and loops |
-| `max`     | `number`                |          | `100`                                       | the value that fills the bar                                |
-| `animate` | `boolean`               |          | `true`                                      | animates changes of `value`                                 |
-| `delay`   | `number \| string`      |          |                                             | before the animation starts. A number is milliseconds       |
-| `fill`    | `string`                |          | a gradient of `primary-darken` to `primary` | any CSS `background`                                        |
-| `...rest` | `ComponentProps<"div">` |          |                                             | spread on the element; `style` is merged with its own       |
+| Prop        | Type                    | Required | Default                                     |                                                             |
+| ----------- | ----------------------- | -------- | ------------------------------------------- | ----------------------------------------------------------- |
+| `render`    | `ReactElement`          |          | `<div />`                                   | the element to render in its place                          |
+| `clickable` | `boolean`               |          | `true`                                      | `false` makes it non-interactive and out of the tab order   |
+| `value`     | `number`                |          |                                             | the progress; without it the bar is indeterminate and loops |
+| `max`       | `number`                |          | `100`                                       | the value that fills the bar                                |
+| `animate`   | `boolean`               |          | `true`                                      | animates changes of `value`                                 |
+| `delay`     | `number \| string`      |          |                                             | before the animation starts. A number is milliseconds       |
+| `fill`      | `string`                |          | a gradient of `primary-darken` to `primary` | any CSS `background`                                        |
+| `...rest`   | `ComponentProps<"div">` |          |                                             | spread on the element; `style` is merged with its own       |
 
 ## Data attributes
 
-| Attribute            |                                              |
-| -------------------- | -------------------------------------------- |
-| `data-margo-animate` | `animate`, always set: `"true"` or `"false"` |
-| `data-indeterminate` | from rib-ui: no `value` given                |
+| Attribute                     |                                              |
+| ----------------------------- | -------------------------------------------- |
+| `data-margo-animate`          | `animate`, always set: `"true"` or `"false"` |
+| `data-progress-indeterminate` | from rib-ui: no `value` given                |
 
 ## Custom properties
 

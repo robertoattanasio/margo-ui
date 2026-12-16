@@ -1,0 +1,36 @@
+@layer components.rib, components.margo;
+
+@import "rib-ui/button.css";
+
+@layer components.margo {
+  :where(.margo-button-micro) {
+    width: fit-content;
+    color: var(--margo-color-muted);
+    font-size: 0.75rem;
+    text-decoration-line: underline;
+    text-underline-offset: 2px;
+    outline-style: none;
+    padding: 0;
+    border-style: none;
+    background-color: transparent;
+  }
+
+  :where(.margo-button-micro[data-margo-active="true"]) {
+    color: var(--margo-color-primary-darken);
+  }
+
+  @media (hover: hover) {
+    :where(.margo-button-micro:hover) {
+      color: var(--margo-color-on-main);
+    }
+  }
+
+  :where(.margo-button-micro:focus-visible) {
+    color: var(--margo-color-on-main);
+  }
+
+  :where(.margo-button-micro:disabled),
+  :where(.margo-button-micro[aria-disabled="true"]) {
+    opacity: 0.4;
+  }
+}

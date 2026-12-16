@@ -29,10 +29,11 @@ Both parts take `render`, default `<div />`, and the props of `<div>`.
 | ---------------------- | ------------------------------------------------------------ |
 | `data-margo-placement` | `placement`                                                  |
 | `data-margo-travel`    | always `"true"`: tells the Layer it slides instead of fading |
+| `data-layer-exit`      | always set: the Layer waits for its slide before closing     |
 
 ## Behavior
 
-- Slides in, in 450ms, when an open `<dialog>` with `data-open` contains it, such as a Layer, and out when `data-open` goes.
+- Inside a `Layer` it starts off screen, on its side, slides in in 450ms when the layer has `data-layer-open`, and out when it goes. Outside a layer it has no motion: it is drawn in place.
 - Left and right: full height, 85% wide up to `26rem`. Top and bottom: full width, up to 40% high.
 - A `border` token wide border on the side facing the page, a `main` background.
 - Its content is a column: the body takes the space left and scrolls, the footer has a border on top.
