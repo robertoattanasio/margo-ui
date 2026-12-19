@@ -1,8 +1,7 @@
 import { Button as RibButton } from "rib-ui";
 
-import { join } from "./join.helper.js";
-
 import type { ButtonIndexLabelProps, ButtonIndexMarkerProps, ButtonIndexProps } from "./button-index.type.js";
+import { join } from "./join.helper.js";
 
 export const ButtonIndex = ({ active = false, className, ...rest }: ButtonIndexProps) => {
   return <RibButton {...rest} data-margo-active={active} className={join("margo-button-index", className)} />;

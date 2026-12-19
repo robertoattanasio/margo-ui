@@ -1,7 +1,6 @@
 import { TextArea as RibTextArea } from "rib-ui";
 
 import { join } from "./join.helper.js";
-
 import type { TextAreaControlProps, TextAreaProps } from "./text-area.type.js";
 
 export const TextArea = ({ active = false, className, ...rest }: TextAreaProps) => {

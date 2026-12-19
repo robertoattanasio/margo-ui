@@ -1,8 +1,7 @@
 import { Input as RibInput } from "rib-ui";
 
-import { join } from "./join.helper.js";
-
 import type { InputControlProps, InputIconProps, InputProps } from "./input.type.js";
+import { join } from "./join.helper.js";
 
 export const Input = ({ active = false, className, ...rest }: InputProps) => {
   return <RibInput {...rest} data-margo-active={active} className={join("margo-input", className)} />;

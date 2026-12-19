@@ -1,14 +1,13 @@
 import { renderElement } from "rib-ui";
 
 import { join } from "./join.helper.js";
-
 import type {
-  TableProps,
-  TableHeadProps,
   TableBodyProps,
-  TableRowProps,
-  TableHeadCellProps,
   TableCellProps,
+  TableHeadCellProps,
+  TableHeadProps,
+  TableProps,
+  TableRowProps,
 } from "./table.type.js";
 
 export const Table = ({ render, className, ...rest }: TableProps) => {

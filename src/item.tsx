@@ -1,9 +1,8 @@
-import { Button as RibButton, Chevron } from "rib-ui";
+import { Chevron, Button as RibButton } from "rib-ui";
 
-import { join } from "./join.helper.js";
 import { ItemClient } from "./item.client.js";
-
 import type { ItemIconProps, ItemLabelProps, ItemProps } from "./item.type.js";
+import { join } from "./join.helper.js";
 
 export const Item = (props: ItemProps) => {
   return <ItemClient {...props} />;

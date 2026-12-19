@@ -1,8 +1,7 @@
 import { renderElement } from "rib-ui";
 
-import { join } from "./join.helper.js";
-
 import type { HeaderLeadingProps, HeaderProps, HeaderTitleProps, HeaderTrailingProps } from "./header.type.js";
+import { join } from "./join.helper.js";
 
 export const Header = ({ render, className, ...rest }: HeaderProps) =>
   renderElement({ render, fallback: <header />, props: { className: join("margo-header", className), ...rest } });

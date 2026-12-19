@@ -1,8 +1,7 @@
 import { Popover as RibPopover } from "rib-ui";
 
-import { join } from "./join.helper.js";
 import { Button } from "./button.js";
-
+import { join } from "./join.helper.js";
 import type { PopoverAnchorProps, PopoverContentProps, PopoverProps, PopoverTriggerProps } from "./popover.type.js";
 
 export const Popover = ({ className, ...rest }: PopoverProps) => {

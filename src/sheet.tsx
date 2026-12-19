@@ -1,8 +1,7 @@
 import { renderElement } from "rib-ui";
 
 import { join } from "./join.helper.js";
-
-import type { SheetProps, SheetBodyProps, SheetFooterProps } from "./sheet.type.js";
+import type { SheetBodyProps, SheetFooterProps, SheetProps } from "./sheet.type.js";
 
 export const Sheet = ({ render, placement = "right", className, ...rest }: SheetProps) =>
   renderElement({

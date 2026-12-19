@@ -1,8 +1,7 @@
 import { renderElement } from "rib-ui";
 
-import { join } from "./join.helper.js";
-
 import type { CalloutProps, CalloutTitleProps } from "./callout.type.js";
+import { join } from "./join.helper.js";
 
 export const Callout = ({ render, className, ...rest }: CalloutProps) =>
   renderElement({ render, fallback: <aside />, props: { className: join("margo-callout", className), ...rest } });

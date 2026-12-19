@@ -1,6 +1,6 @@
 import { useState } from "react";
-
 import type { PointerEvent } from "react";
+
 import type { RippleState, UseRipple } from "./ripple.type.js";
 
 export const useRipple = (): UseRipple => {

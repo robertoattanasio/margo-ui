@@ -1,8 +1,7 @@
 import { renderElement } from "rib-ui";
 
+import type { DialogBodyProps, DialogFooterProps, DialogProps } from "./dialog.type.js";
 import { join } from "./join.helper.js";
-
-import type { DialogProps, DialogBodyProps, DialogFooterProps } from "./dialog.type.js";
 
 export const Dialog = ({ render, className, ...rest }: DialogProps) =>
   renderElement({

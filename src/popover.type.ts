@@ -3,6 +3,7 @@ import type {
   PopoverContentProps as RibPopoverContentProps,
   PopoverProps as RibPopoverProps,
 } from "rib-ui";
+
 import type { ButtonProps } from "./button.type.js";
 
 export type PopoverPlacement = "top" | "right" | "bottom" | "left";

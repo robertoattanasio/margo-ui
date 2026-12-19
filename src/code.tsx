@@ -1,8 +1,7 @@
 import { renderElement } from "rib-ui";
 
-import { join } from "./join.helper.js";
-
 import type { CodeProps } from "./code.type.js";
+import { join } from "./join.helper.js";
 
 export const Code = ({ render, filled = false, className, ...rest }: CodeProps) =>
   renderElement({

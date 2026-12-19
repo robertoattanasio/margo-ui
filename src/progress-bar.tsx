@@ -1,9 +1,8 @@
+import type { CSSProperties } from "react";
 import { Progress } from "rib-ui";
 
 import { join } from "./join.helper.js";
 import { progressBarDefaultFill } from "./progress-bar.constant.js";
-
-import type { CSSProperties } from "react";
 import type { ProgressBarProps } from "./progress-bar.type.js";
 
 export const ProgressBar = ({

@@ -2,10 +2,14 @@
 
 A React component kit in plain CSS, built on rib-ui: the behaviour and the accessibility come from rib-ui, margo-ui adds the look, with compound components and styles the consumer's classes always override. Public package on npm.
 
+## Shared rules
+
+What every package shares is written once, in `node_modules/@robertoattanasio/tools/docs/`: [code.md](./node_modules/@robertoattanasio/tools/docs/code.md), [package.md](./node_modules/@robertoattanasio/tools/docs/package.md), [release.md](./node_modules/@robertoattanasio/tools/docs/release.md). Read them first. Below, only what is true in this package.
+
 ## Docs
 
 - [README.md](./README.md): install, links to the docs.
-- [docs/](./docs/): [theme.md](./docs/theme.md), [styling.md](./docs/styling.md), one file per component and per decorator, named after it in kebab-case (`docs/button.md`, `docs/border-glow.md`), plus [scripts.md](./docs/scripts.md) and [release.md](./docs/release.md).
+- [docs/](./docs/): [theme.md](./docs/theme.md), [styling.md](./docs/styling.md), one file per component and per decorator, named after it in kebab-case (`docs/button.md`, `docs/border-glow.md`).
 
 Read the component's doc before changing it. When a prop, a part, a state or a style contract changes, update its doc in the same change.
 
@@ -31,20 +35,20 @@ docs/
 
 ## Naming
 
-| What                | Convention                                                 | Example                         |
-| ------------------- | ---------------------------------------------------------- | ------------------------------- |
-| file                | kebab-case, then the role                                  | `progress-bar.type.ts`          |
-| component           | PascalCase                                                 | `ProgressBar`                   |
-| part                | `Component.Part`                                           | `Button.Label`                  |
-| own props type      | `<Component>OwnProps`                                      | `ChipOwnProps`                  |
-| props type          | `<Component>Props`                                         | `ChipProps`                     |
-| part props type     | `<Component><Part>Props`                                   | `ButtonLabelProps`              |
-| CSS class           | `margo-<component>`                                        | `margo-checkbox`                |
-| part CSS class      | `margo-<component>-<part>`                                 | `margo-button-label`            |
-| variant CSS class   | `margo-<component>--<variant>`                             | `margo-border-glow--ring`       |
-| CSS custom property | `--margo-<component>-<thing>`                              | `--margo-progress-bar-fill`     |
-| token               | `--margo-color-<role>`, `--margo-border`, `--margo-radius` | `--margo-color-primary`         |
-| data attribute      | `data-margo-<thing>`, only for a state rib-ui has not      | `data-margo-active`             |
+| What                | Convention                                                 | Example                     |
+| ------------------- | ---------------------------------------------------------- | --------------------------- |
+| file                | kebab-case, then the role                                  | `progress-bar.type.ts`      |
+| component           | PascalCase                                                 | `ProgressBar`               |
+| part                | `Component.Part`                                           | `Button.Label`              |
+| own props type      | `<Component>OwnProps`                                      | `ChipOwnProps`              |
+| props type          | `<Component>Props`                                         | `ChipProps`                 |
+| part props type     | `<Component><Part>Props`                                   | `ButtonLabelProps`          |
+| CSS class           | `margo-<component>`                                        | `margo-checkbox`            |
+| part CSS class      | `margo-<component>-<part>`                                 | `margo-button-label`        |
+| variant CSS class   | `margo-<component>--<variant>`                             | `margo-border-glow--ring`   |
+| CSS custom property | `--margo-<component>-<thing>`                              | `--margo-progress-bar-fill` |
+| token               | `--margo-color-<role>`, `--margo-border`, `--margo-radius` | `--margo-color-primary`     |
+| data attribute      | `data-margo-<thing>`, only for a state rib-ui has not      | `data-margo-active`         |
 
 Everything in code is in English.
 
@@ -87,10 +91,8 @@ Decorators (`border-glow`, `ripple`) clone their only child with `cloneElement`,
 
 ## Conventions
 
-- Relative imports end in `.js`, types are imported with `import type`.
 - Dependencies: `rib-ui` and `react-renderable` (only `r.show`, in Ripple). No icon library: the default arrows are rib-ui's `Chevron`. React and React DOM are peer dependencies.
 - `tsconfig.json` maps `react` to this package's `@types/react` with `paths`, so a linked rib-ui does not bring a second copy of the React types.
-- No comments in the code unless asked.
 
 ## Adding a component
 

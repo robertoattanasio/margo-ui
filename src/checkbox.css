@@ -29,7 +29,9 @@
     transition-timing-function: ease-out;
   }
 
-  :where(.margo-checkbox:has([data-checkbox-control]:checked, [data-checkbox-control]:indeterminate) .margo-checkbox-mark) {
+  :where(
+    .margo-checkbox:has([data-checkbox-control]:checked, [data-checkbox-control]:indeterminate) .margo-checkbox-mark
+  ) {
     scale: 1;
     opacity: 1;
   }
@@ -38,7 +40,10 @@
     clip-path: inset(44% 12% 44% 12% round 1px);
   }
 
-  :where(.margo-checkbox:has([data-checkbox-control]:checked, [data-checkbox-control]:indeterminate) .margo-checkbox-indicator) {
+  :where(
+    .margo-checkbox:has([data-checkbox-control]:checked, [data-checkbox-control]:indeterminate)
+      .margo-checkbox-indicator
+  ) {
     border-color: var(--margo-color-primary);
   }
 

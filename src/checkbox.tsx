@@ -1,8 +1,7 @@
 import { Checkbox as RibCheckbox } from "rib-ui";
 
-import { join } from "./join.helper.js";
-
 import type { CheckboxProps } from "./checkbox.type.js";
+import { join } from "./join.helper.js";
 
 export const Checkbox = ({ className, style, ...rest }: CheckboxProps) => {
   return (

@@ -42,12 +42,7 @@ export type { CheckboxProps } from "./src/checkbox.type.js";
 export type { ChipProps } from "./src/chip.type.js";
 export type { CodeOwnProps, CodeProps } from "./src/code.type.js";
 export type { DialogBodyProps, DialogFooterProps, DialogProps } from "./src/dialog.type.js";
-export type {
-  HeaderLeadingProps,
-  HeaderProps,
-  HeaderTitleProps,
-  HeaderTrailingProps,
-} from "./src/header.type.js";
+export type { HeaderLeadingProps, HeaderProps, HeaderTitleProps, HeaderTrailingProps } from "./src/header.type.js";
 export type { LabelOwnProps, LabelProps } from "./src/label.type.js";
 export type { LayerProps } from "./src/layer.type.js";
 export type { InputControlProps, InputIconProps, InputProps } from "./src/input.type.js";

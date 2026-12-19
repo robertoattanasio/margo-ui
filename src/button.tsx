@@ -1,9 +1,8 @@
 import { Button as RibButton } from "rib-ui";
 
-import { join } from "./join.helper.js";
 import { ButtonClient } from "./button.client.js";
-
 import type { ButtonIconProps, ButtonLabelProps, ButtonProps } from "./button.type.js";
+import { join } from "./join.helper.js";
 
 export const Button = (props: ButtonProps) => {
   return <ButtonClient {...props} />;

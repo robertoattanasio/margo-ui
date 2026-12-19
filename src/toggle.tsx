@@ -1,7 +1,6 @@
 import { Toggle as RibToggle } from "rib-ui";
 
 import { join } from "./join.helper.js";
-
 import type { ToggleProps } from "./toggle.type.js";
 
 export const Toggle = ({ className, style, ...rest }: ToggleProps) => {

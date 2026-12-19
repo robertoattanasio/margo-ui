@@ -2,10 +2,9 @@
 
 import { Button as RibButton } from "rib-ui";
 
-import { Ripple } from "./ripple.js";
-import { join } from "./join.helper.js";
-
 import type { ItemProps } from "./item.type.js";
+import { join } from "./join.helper.js";
+import { Ripple } from "./ripple.js";
 
 export const ItemClient = ({ clickable = true, disabled = false, active = false, className, ...rest }: ItemProps) => {
   return (

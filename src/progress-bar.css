@@ -11,7 +11,9 @@
     background: var(--margo-progress-bar-fill);
   }
 
-  :where(.margo-progress-bar:not([data-progress-indeterminate])[data-margo-animate="true"] > .margo-progress-bar-indicator) {
+  :where(
+    .margo-progress-bar:not([data-progress-indeterminate])[data-margo-animate="true"] > .margo-progress-bar-indicator
+  ) {
     transition: inline-size 300ms ease-out;
     transition-delay: var(--margo-progress-bar-delay, 0ms);
   }

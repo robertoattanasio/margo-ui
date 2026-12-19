@@ -1,12 +1,11 @@
 "use client";
 
 import { cloneElement } from "react";
-
-import { join } from "./join.helper.js";
-import { borderGlowPlacementClassName } from "./border-glow.constant.js";
-
 import type { PointerEvent } from "react";
+
+import { borderGlowPlacementClassName } from "./border-glow.constant.js";
 import type { BorderGlowProps } from "./border-glow.type.js";
+import { join } from "./join.helper.js";
 
 export const BorderGlow = ({ children, placement = "all", tolerance = 1 }: BorderGlowProps) => {
   const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
@@ -21,7 +20,7 @@ export const BorderGlow = ({ children, placement = "all", tolerance = 1 }: Borde
     event.currentTarget.style.setProperty("--margo-border-glow-x", `${placement === "right" ? bounds.width - x : x}px`);
     event.currentTarget.style.setProperty(
       "--margo-border-glow-y",
-      `${placement === "bottom" ? bounds.height - y : y}px`
+      `${placement === "bottom" ? bounds.height - y : y}px`,
     );
 
     children.props.onPointerMove?.(event);

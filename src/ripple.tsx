@@ -1,13 +1,11 @@
 "use client";
 
 import { cloneElement } from "react";
-
+import type { PointerEvent } from "react";
 import { r } from "react-renderable";
 
 import { join } from "./join.helper.js";
 import { useRipple } from "./ripple.hook.js";
-
-import type { PointerEvent } from "react";
 import type { RippleProps } from "./ripple.type.js";
 
 export const Ripple = ({ children, disabled = false, rippleClassName }: RippleProps) => {

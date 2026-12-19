@@ -1,7 +1,6 @@
 import { Chevron, Select as RibSelect } from "rib-ui";
 
 import { join } from "./join.helper.js";
-
 import type { SelectControlProps, SelectIconProps, SelectProps } from "./select.type.js";
 
 export const Select = ({ active = false, className, ...rest }: SelectProps) => {

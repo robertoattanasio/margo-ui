@@ -1,7 +1,6 @@
 import { renderElement } from "rib-ui";
 
 import { join } from "./join.helper.js";
-
 import type { SpinnerProps } from "./spinner.type.js";
 
 export const Spinner = ({ render, label = "Loading", className, ...rest }: SpinnerProps) =>
