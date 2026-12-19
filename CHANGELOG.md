@@ -1,5 +1,11 @@
 # margo-ui
 
+## 10.0.1
+
+### Patch Changes
+
+- df0b401: Shared tooling: the scripts, the Prettier and ESLint configs and the release workflow now come from `@robertoattanasio/tools`.
+
 ## 10.0.0
 
 ### Major Changes
