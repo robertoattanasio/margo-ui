@@ -75,6 +75,10 @@ Along with the components, Margo UI includes decorators that add effects to othe
 - [BorderGlow](./docs/border-glow.md): a glow on the child's border, or one of its edges, that follows the mouse
 - [Ripple](./docs/ripple.md): a ripple from the point where the pointer is released
 
+## Contributing
+
+See the [contributing guide](https://github.com/robertoattanasio/.github/blob/master/CONTRIBUTING.md): how to report a bug, write an issue and submit a pull request.
+
 ## License
 
 [MIT](./LICENSE)
