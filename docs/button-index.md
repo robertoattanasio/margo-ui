@@ -17,16 +17,25 @@ ButtonIndex(props: ButtonIndexProps): JSX.Element
 
 ## Parts
 
-| Part                 | Element | Class                       |                         |
-| -------------------- | ------- | --------------------------- | ----------------------- |
-| `ButtonIndex.Marker` | `span`  | `margo-button-index-marker` | the line, `aria-hidden` |
-| `ButtonIndex.Label`  | `span`  | `margo-button-index-label`  | the text                |
+| Part                 | Element | Class                       | Built on |                         |
+| -------------------- | ------- | --------------------------- | -------- | ----------------------- |
+| `ButtonIndex.Marker` | `span`  | `margo-button-index-marker` |          | the line, `aria-hidden` |
+| `ButtonIndex.Label`  | `span`  | `margo-button-index-label`  |          | the text                |
 
-| Part                 | Prop        | Type        | Required | Default |                              |
-| -------------------- | ----------- | ----------- | -------- | ------- | ---------------------------- |
-| `ButtonIndex.Marker` | `className` | `string`    |          |         | added next to the part class |
-| `ButtonIndex.Label`  | `children`  | `ReactNode` | yes      |         | the text                     |
-| `ButtonIndex.Label`  | `className` | `string`    |          |         | added next to the part class |
+`ButtonIndex.Marker` takes:
+
+| Prop      | Type                     | Required | Default    |                                    |
+| --------- | ------------------------ | -------- | ---------- | ---------------------------------- |
+| `render`  | `ReactElement`           |          | `<span />` | the element to render in its place |
+| `...rest` | `ComponentProps<"span">` |          |            | spread on the element              |
+
+`ButtonIndex.Label` takes:
+
+| Prop       | Type                     | Required | Default    |                                    |
+| ---------- | ------------------------ | -------- | ---------- | ---------------------------------- |
+| `children` | `ReactNode`              |          |            | the text                           |
+| `render`   | `ReactElement`           |          | `<span />` | the element to render in its place |
+| `...rest`  | `ComponentProps<"span">` |          |            | spread on the element              |
 
 The label keeps the full line height, unlike `Button.Label`, which trims it to the cap height: in a list, the lines of text keep their natural rhythm. The side of the line is the order of the parts: `Marker` before `Label` puts it on the left, after it on the right. No context and no state: the parts are plain elements, and the line reads the root's state through the cascade.
 

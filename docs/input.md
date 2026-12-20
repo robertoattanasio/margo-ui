@@ -20,18 +20,20 @@ Input(props: InputProps): JSX.Element
 | `Input.Icon`    | `span`  | `margo-input-icon`    | `Input.Icon` of rib    | an icon          |
 | `Input.Control` | `input` | `margo-input-control` | `Input.Control` of rib | the native input |
 
-`Input.Icon` takes only these props:
+`Input.Icon` takes:
 
-| Prop        | Type        | Required | Default |                              |
-| ----------- | ----------- | -------- | ------- | ---------------------------- |
-| `children`  | `ReactNode` |          |         | the icon                     |
-| `className` | `string`    |          |         | added next to the part class |
+| Prop        | Type                     | Required | Default    |                                                          |
+| ----------- | ------------------------ | -------- | ---------- | -------------------------------------------------------- |
+| `children`  | `ReactNode`              |          |            | the icon                                                 |
+| `render`    | `ReactElement`           |          | `<span />` | the element to render in its place                       |
+| `clickable` | `boolean`                |          | `true`     | `false` makes it non-interactive, without pointer events |
+| `...rest`   | `ComponentProps<"span">` |          |            | spread on the element                                    |
 
 `Input.Control` takes:
 
 | Prop        | Type                      | Required | Default     |                                                           |
 | ----------- | ------------------------- | -------- | ----------- | --------------------------------------------------------- |
-| `render`    | `ReactElement`            |          | `<input />` | the element to render in place of the input               |
+| `render`    | `ReactElement`            |          | `<input />` | the element to render in its place                        |
 | `clickable` | `boolean`                 |          | `true`      | `false` makes it non-interactive and out of the tab order |
 | `...rest`   | `ComponentProps<"input">` |          |             | spread on the native input                                |
 

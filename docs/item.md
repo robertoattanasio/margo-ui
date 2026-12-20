@@ -17,17 +17,27 @@ Item(props: ItemProps): JSX.Element
 
 ## Parts
 
-| Part         | Element | Class              |                                                                 |
-| ------------ | ------- | ------------------ | --------------------------------------------------------------- |
-| `Item.Icon`  | `span`  | `margo-item-icon`  | rib-ui's `Button.Icon`: an icon                                 |
-| `Item.Label` | `span`  | `margo-item-label` | rib-ui's `Button.Label` in a span that ends it with an ellipsis |
+| Part         | Element | Class              | Built on              |                                                    |
+| ------------ | ------- | ------------------ | --------------------- | -------------------------------------------------- |
+| `Item.Icon`  | `span`  | `margo-item-icon`  | `Button.Icon` of rib  | an icon                                            |
+| `Item.Label` | `span`  | `margo-item-label` | `Button.Label` of rib | the label, in a span that ends it with an ellipsis |
 
-| Part         | Prop        | Type        | Required | Default                                   |                              |
-| ------------ | ----------- | ----------- | -------- | ----------------------------------------- | ---------------------------- |
-| `Item.Icon`  | `children`  | `ReactNode` |          | rib-ui's `Chevron`, turned to point right | the icon                     |
-| `Item.Icon`  | `className` | `string`    |          |                                           | added next to the part class |
-| `Item.Label` | `children`  | `ReactNode` | yes      |                                           | the text                     |
-| `Item.Label` | `className` | `string`    |          |                                           | added next to the part class |
+`Item.Icon` takes:
+
+| Prop        | Type                     | Required | Default                                   |                                                          |
+| ----------- | ------------------------ | -------- | ----------------------------------------- | -------------------------------------------------------- |
+| `children`  | `ReactNode`              |          | rib-ui's `Chevron`, turned to point right | the icon                                                 |
+| `render`    | `ReactElement`           |          | `<span />`                                | the element to render in its place                       |
+| `clickable` | `boolean`                |          | `true`                                    | `false` makes it non-interactive, without pointer events |
+| `...rest`   | `ComponentProps<"span">` |          |                                           | spread on the element                                    |
+
+`Item.Label` takes:
+
+| Prop       | Type                     | Required | Default    |                                          |
+| ---------- | ------------------------ | -------- | ---------- | ---------------------------------------- |
+| `children` | `ReactNode`              |          |            | the text, inside rib-ui's `Button.Label` |
+| `render`   | `ReactElement`           |          | `<span />` | the element to render in its place       |
+| `...rest`  | `ComponentProps<"span">` |          |            | spread on the outer span                 |
 
 ## Data attributes
 

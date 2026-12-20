@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import type { ButtonProps as RibButtonProps } from "rib-ui";
+import type { ComponentProps } from "react";
+import type { ButtonIconProps as RibButtonIconProps, ButtonProps as RibButtonProps, RibProps } from "rib-ui";
 
 export type ItemOwnProps = {
   active?: boolean;
@@ -7,12 +7,6 @@ export type ItemOwnProps = {
 
 export type ItemProps = RibButtonProps & ItemOwnProps;
 
-export type ItemIconProps = {
-  children?: ReactNode;
-  className?: string;
-};
+export type ItemIconProps = RibButtonIconProps;
 
-export type ItemLabelProps = {
-  children: ReactNode;
-  className?: string;
-};
+export type ItemLabelProps = ComponentProps<"span"> & Pick<RibProps, "render">;

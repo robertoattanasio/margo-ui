@@ -13,11 +13,11 @@ Callout(props: CalloutProps): JSX.Element
 
 ## Parts
 
-| Part            | Element | Class                 |           |
-| --------------- | ------- | --------------------- | --------- |
-| `Callout.Title` | `span`  | `margo-callout-title` | the title |
+| Part            | Element | Class                 | Built on |           |
+| --------------- | ------- | --------------------- | -------- | --------- |
+| `Callout.Title` | `span`  | `margo-callout-title` |          | the title |
 
-`Callout.Title` takes the same props as the root, on a `span`:
+`Callout.Title` takes:
 
 | Prop      | Type                     | Required | Default    |                                    |
 | --------- | ------------------------ | -------- | ---------- | ---------------------------------- |

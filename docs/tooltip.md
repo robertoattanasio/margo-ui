@@ -15,9 +15,9 @@ Tooltip(props: TooltipProps): JSX.Element
 
 ## Parts
 
-| Part              | Element | Class                   |                              |
-| ----------------- | ------- | ----------------------- | ---------------------------- |
-| `Tooltip.Content` | `span`  | `margo-tooltip-content` | the bubble, `role="tooltip"` |
+| Part              | Element | Class                   | Built on                 |                              |
+| ----------------- | ------- | ----------------------- | ------------------------ | ---------------------------- |
+| `Tooltip.Content` | `span`  | `margo-tooltip-content` | `Tooltip.Content` of rib | the bubble, `role="tooltip"` |
 
 `Tooltip.Content` takes:
 

@@ -16,12 +16,17 @@ Type: `SheetPlacement`.
 
 ## Parts
 
-| Part           | Element | Class                |                             |
-| -------------- | ------- | -------------------- | --------------------------- |
-| `Sheet.Body`   | `div`   | `margo-sheet-body`   | the scrolling content       |
-| `Sheet.Footer` | `div`   | `margo-sheet-footer` | actions, aligned to the end |
+| Part           | Element | Class                | Built on |                             |
+| -------------- | ------- | -------------------- | -------- | --------------------------- |
+| `Sheet.Body`   | `div`   | `margo-sheet-body`   |          | the scrolling content       |
+| `Sheet.Footer` | `div`   | `margo-sheet-footer` |          | actions, aligned to the end |
 
-Both parts take `render`, default `<div />`, and the props of `<div>`.
+Both parts take:
+
+| Prop      | Type                    | Required | Default   |                                    |
+| --------- | ----------------------- | -------- | --------- | ---------------------------------- |
+| `render`  | `ReactElement`          |          | `<div />` | the element to render in its place |
+| `...rest` | `ComponentProps<"div">` |          |           | spread on the element              |
 
 ## Data attributes
 

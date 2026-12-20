@@ -18,7 +18,7 @@ ButtonGroup(props: ButtonGroupProps): JSX.Element
 | ------------------ | -------- | ------------------------- | ------------------------- | ------------------ |
 | `ButtonGroup.Item` | `button` | `margo-button-group-item` | `ButtonGroup.Item` of rib | one of the buttons |
 
-`ButtonGroup.Item` takes every prop of rib-ui's `Button` (`render`, `clickable`, `disabled`, `type`, `onClick`, `children`, `className`, the props of `<button>`) and:
+`ButtonGroup.Item` takes every prop of rib-ui's `Button` (`render`, `clickable`, `disabled`, `type`, `onClick`, `children`, `className`, the props of `<button>`). It also takes:
 
 | Prop      | Type      | Required | Default |                                                                          |
 | --------- | --------- | -------- | ------- | ------------------------------------------------------------------------ |

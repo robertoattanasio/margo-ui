@@ -22,12 +22,14 @@ Button(props: ButtonProps): JSX.Element
 | `Button.Icon`  | `span`  | `margo-button-icon`  | `Button.Icon` of rib  | an icon |
 | `Button.Label` | `span`  | `margo-button-label` | `Button.Label` of rib | a label |
 
-Both parts take only these props:
+Both parts take:
 
-| Prop        | Type        | Required | Default |                              |
-| ----------- | ----------- | -------- | ------- | ---------------------------- |
-| `children`  | `ReactNode` | yes      |         | the icon or the text         |
-| `className` | `string`    |          |         | added next to the part class |
+| Prop        | Type                     | Required | Default    |                                                          |
+| ----------- | ------------------------ | -------- | ---------- | -------------------------------------------------------- |
+| `children`  | `ReactNode`              |          |            | the icon or the text                                     |
+| `render`    | `ReactElement`           |          | `<span />` | the element to render in its place                       |
+| `clickable` | `boolean`                |          | `true`     | `false` makes it non-interactive, without pointer events |
+| `...rest`   | `ComponentProps<"span">` |          |            | spread on the element                                    |
 
 ## Data attributes
 

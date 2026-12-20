@@ -21,13 +21,21 @@ Types: `PopoverPlacement`, `PopoverAlign`.
 
 ## Parts
 
-| Part              | Element  | Class                   |                                                               |
-| ----------------- | -------- | ----------------------- | ------------------------------------------------------------- |
-| `Popover.Anchor`  | `div`    | `margo-popover-anchor`  | wraps the trigger and the popover: the positioning box        |
-| `Popover.Trigger` | `button` | `margo-button`          | rib-ui's `Popover.Trigger` dressed as a [Button](./button.md) |
-| `Popover.Content` | `div`    | `margo-popover-content` | the scrolling content, `16rem` wide, `14rem` high at most     |
+| Part              | Element  | Class                   | Built on                 |                                                           |
+| ----------------- | -------- | ----------------------- | ------------------------ | --------------------------------------------------------- |
+| `Popover.Anchor`  | `div`    | `margo-popover-anchor`  | `Popover.Anchor` of rib  | wraps the trigger and the popover: the positioning box    |
+| `Popover.Trigger` | `button` | `margo-button`          | `Popover.Trigger` of rib | dressed as a [Button](./button.md)                        |
+| `Popover.Content` | `div`    | `margo-popover-content` | `Popover.Content` of rib | the scrolling content, `16rem` wide, `14rem` high at most |
 
-`Popover.Anchor` and `Popover.Content` take `render`, default `<div />`, `clickable`, default `true`, and the props of `<div>`. `Popover.Trigger` takes the props of [Button](./button.md), `render` included: the element you pass becomes the trigger, with the look of the button and its attributes. It also takes:
+`Popover.Anchor` and `Popover.Content` take:
+
+| Prop        | Type                    | Required | Default   |                                                          |
+| ----------- | ----------------------- | -------- | --------- | -------------------------------------------------------- |
+| `render`    | `ReactElement`          |          | `<div />` | the element to render in its place                       |
+| `clickable` | `boolean`               |          | `true`    | `false` makes it non-interactive, without pointer events |
+| `...rest`   | `ComponentProps<"div">` |          |           | spread on the element                                    |
+
+`Popover.Trigger` takes every prop of [Button](./button.md), `render` included: the element you pass becomes the trigger, with the look of the button and its attributes. It also takes:
 
 | Prop       | Type      | Required | Default |                                                                     |
 | ---------- | --------- | -------- | ------- | ------------------------------------------------------------------- |
