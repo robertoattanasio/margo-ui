@@ -24,7 +24,7 @@ TextArea(props: TextAreaProps): JSX.Element
 | Prop        | Type                         | Required | Default        |                                                           |
 | ----------- | ---------------------------- | -------- | -------------- | --------------------------------------------------------- |
 | `rows`      | `number`                     |          | `4`            | the native `rows`: its height                             |
-| `render`    | `ReactElement`               |          | `<textarea />` | the element to render in place of the textarea            |
+| `render`    | `ReactElement`               |          | `<textarea />` | the element to render in its place                        |
 | `clickable` | `boolean`                    |          | `true`         | `false` makes it non-interactive and out of the tab order |
 | `...rest`   | `ComponentProps<"textarea">` |          |                | spread on the native textarea                             |
 

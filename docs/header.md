@@ -13,13 +13,20 @@ Header(props: HeaderProps): JSX.Element
 
 ## Parts
 
-| Part              | Element | Class                   |                                         |
-| ----------------- | ------- | ----------------------- | --------------------------------------- |
-| `Header.Leading`  | `span`  | `margo-header-leading`  | before the title, such as a back button |
-| `Header.Title`    | `span`  | `margo-header-title`    | the title                               |
-| `Header.Trailing` | `span`  | `margo-header-trailing` | after the title, such as a close button |
+| Part              | Element | Class                   | Built on |                                         |
+| ----------------- | ------- | ----------------------- | -------- | --------------------------------------- |
+| `Header.Leading`  | `span`  | `margo-header-leading`  |          | before the title, such as a back button |
+| `Header.Title`    | `span`  | `margo-header-title`    |          | the title                               |
+| `Header.Trailing` | `span`  | `margo-header-trailing` |          | after the title, such as a close button |
 
-Every part takes `render`, default `<span />`, and the props of `<span>`: give the title an `id` to name a dialog with `aria-labelledby`.
+Every part takes:
+
+| Prop      | Type                     | Required | Default    |                                    |
+| --------- | ------------------------ | -------- | ---------- | ---------------------------------- |
+| `render`  | `ReactElement`           |          | `<span />` | the element to render in its place |
+| `...rest` | `ComponentProps<"span">` |          |            | spread on the element              |
+
+Give the title an `id` to name a dialog with `aria-labelledby`.
 
 ## Data attributes
 

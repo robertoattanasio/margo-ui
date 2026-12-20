@@ -13,15 +13,20 @@ Table(props: TableProps): JSX.Element
 
 ## Parts
 
-| Part             | Element | Class                   |                    |
-| ---------------- | ------- | ----------------------- | ------------------ |
-| `Table.Head`     | `thead` | `margo-table-head`      | the head           |
-| `Table.Body`     | `tbody` | `margo-table-body`      | the body           |
-| `Table.Row`      | `tr`    | `margo-table-row`       | a row              |
-| `Table.HeadCell` | `th`    | `margo-table-head-cell` | a cell of the head |
-| `Table.Cell`     | `td`    | `margo-table-cell`      | a cell of the body |
+| Part             | Element | Class                   | Built on |                    |
+| ---------------- | ------- | ----------------------- | -------- | ------------------ |
+| `Table.Head`     | `thead` | `margo-table-head`      |          | the head           |
+| `Table.Body`     | `tbody` | `margo-table-body`      |          | the body           |
+| `Table.Row`      | `tr`    | `margo-table-row`       |          | a row              |
+| `Table.HeadCell` | `th`    | `margo-table-head-cell` |          | a cell of the head |
+| `Table.Cell`     | `td`    | `margo-table-cell`      |          | a cell of the body |
 
-Every part takes `render`, default its own element, and the props of that element.
+Every part takes:
+
+| Prop      | Type                            | Required | Default         |                                    |
+| --------- | ------------------------------- | -------- | --------------- | ---------------------------------- |
+| `render`  | `ReactElement`                  |          | its own element | the element to render in its place |
+| `...rest` | `ComponentProps` of its element |          |                 | spread on the element              |
 
 ## Behavior
 

@@ -11,6 +11,10 @@ Select.Control = ({ className, ...rest }: SelectControlProps) => {
   return <RibSelect.Control {...rest} className={join("margo-select-control", className)} />;
 };
 
-Select.Icon = ({ children = <Chevron className="margo-select-arrow" />, className }: SelectIconProps) => {
-  return <RibSelect.Icon className={join("margo-select-icon", className)}>{children}</RibSelect.Icon>;
+Select.Icon = ({ children = <Chevron className="margo-select-arrow" />, className, ...rest }: SelectIconProps) => {
+  return (
+    <RibSelect.Icon {...rest} className={join("margo-select-icon", className)}>
+      {children}
+    </RibSelect.Icon>
+  );
 };

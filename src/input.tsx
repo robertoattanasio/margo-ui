@@ -7,8 +7,8 @@ export const Input = ({ active = false, className, ...rest }: InputProps) => {
   return <RibInput {...rest} data-margo-active={active} className={join("margo-input", className)} />;
 };
 
-Input.Icon = ({ children, className }: InputIconProps) => {
-  return <RibInput.Icon className={join("margo-input-icon", className)}>{children}</RibInput.Icon>;
+Input.Icon = ({ className, ...rest }: InputIconProps) => {
+  return <RibInput.Icon {...rest} className={join("margo-input-icon", className)} />;
 };
 
 Input.Control = ({ className, ...rest }: InputControlProps) => {

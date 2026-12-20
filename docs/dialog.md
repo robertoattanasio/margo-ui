@@ -13,12 +13,17 @@ Dialog(props: DialogProps): JSX.Element
 
 ## Parts
 
-| Part            | Element | Class                 |                             |
-| --------------- | ------- | --------------------- | --------------------------- |
-| `Dialog.Body`   | `div`   | `margo-dialog-body`   | the scrolling content       |
-| `Dialog.Footer` | `div`   | `margo-dialog-footer` | actions, aligned to the end |
+| Part            | Element | Class                 | Built on |                             |
+| --------------- | ------- | --------------------- | -------- | --------------------------- |
+| `Dialog.Body`   | `div`   | `margo-dialog-body`   |          | the scrolling content       |
+| `Dialog.Footer` | `div`   | `margo-dialog-footer` |          | actions, aligned to the end |
 
-Both parts take the same props as the root: `render`, default `<div />`, and the props of `<div>`.
+Both parts take:
+
+| Prop      | Type                    | Required | Default   |                                    |
+| --------- | ----------------------- | -------- | --------- | ---------------------------------- |
+| `render`  | `ReactElement`          |          | `<div />` | the element to render in its place |
+| `...rest` | `ComponentProps<"div">` |          |           | spread on the element              |
 
 ## Behavior
 

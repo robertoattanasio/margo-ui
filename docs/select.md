@@ -25,16 +25,18 @@ Select(props: SelectProps): JSX.Element
 | Prop        | Type                       | Required | Default      |                                                           |
 | ----------- | -------------------------- | -------- | ------------ | --------------------------------------------------------- |
 | `children`  | `ReactNode`                |          |              | the `<option>`s                                           |
-| `render`    | `ReactElement`             |          | `<select />` | the element to render in place of the select              |
+| `render`    | `ReactElement`             |          | `<select />` | the element to render in its place                        |
 | `clickable` | `boolean`                  |          | `true`       | `false` makes it non-interactive and out of the tab order |
 | `...rest`   | `ComponentProps<"select">` |          |              | spread on the native select                               |
 
-`Select.Icon` takes only these props:
+`Select.Icon` takes:
 
-| Prop        | Type        | Required | Default            |                              |
-| ----------- | ----------- | -------- | ------------------ | ---------------------------- |
-| `children`  | `ReactNode` |          | rib-ui's `Chevron` | the icon                     |
-| `className` | `string`    |          |                    | added next to the part class |
+| Prop        | Type                     | Required | Default            |                                                          |
+| ----------- | ------------------------ | -------- | ------------------ | -------------------------------------------------------- |
+| `children`  | `ReactNode`              |          | rib-ui's `Chevron` | the icon                                                 |
+| `render`    | `ReactElement`           |          | `<span />`         | the element to render in its place                       |
+| `clickable` | `boolean`                |          | `true`             | `false` makes it non-interactive, without pointer events |
+| `...rest`   | `ComponentProps<"span">` |          |                    | spread on the element                                    |
 
 ## Data attributes
 

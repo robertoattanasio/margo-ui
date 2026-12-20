@@ -8,10 +8,10 @@ export const Button = (props: ButtonProps) => {
   return <ButtonClient {...props} />;
 };
 
-Button.Icon = ({ children, className }: ButtonIconProps) => {
-  return <RibButton.Icon className={join("margo-button-icon", className)}>{children}</RibButton.Icon>;
+Button.Icon = ({ className, ...rest }: ButtonIconProps) => {
+  return <RibButton.Icon {...rest} className={join("margo-button-icon", className)} />;
 };
 
-Button.Label = ({ children, className }: ButtonLabelProps) => {
-  return <RibButton.Label className={join("margo-button-label", className)}>{children}</RibButton.Label>;
+Button.Label = ({ className, ...rest }: ButtonLabelProps) => {
+  return <RibButton.Label {...rest} className={join("margo-button-label", className)} />;
 };
