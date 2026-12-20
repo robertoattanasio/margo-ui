@@ -54,6 +54,7 @@ Item(props: ItemProps): JSX.Element
 - Active, a primary border and `on-main` text. On hover, unless active, an `on-main` border and text. On keyboard focus, a primary border and a `1px` `on-main` outline.
 - Scales down to 99% while pressed.
 - The icon is a `1rem` square. The default chevron is `1.125rem` and has the class `margo-item-chevron`.
+- The label clips only sideways, `overflow-x: clip`, and ends with an ellipsis. It is trimmed to its cap height and baseline, `text-box: trim-both cap alphabetic`, so the text sits on the center of the row.
 - Dimmed to 40% opacity and without pointer events when disabled: a native `:disabled` element, or a `div` or a link with `aria-disabled="true"`.
 - Parts work from Server Components: only the root is a client component.
 

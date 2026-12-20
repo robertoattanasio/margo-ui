@@ -2,19 +2,21 @@
 
 @layer components.margo {
   :where(.margo-chip) {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    padding: 0.125rem 0.75rem;
+    display: block;
+    overflow-x: clip;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.25rem 0.75rem;
     border-radius: var(--margo-radius-sm);
     background-color: color-mix(in oklab, var(--margo-color-on-main) 8%, transparent);
     box-shadow: 0 1px 3px -1px rgb(0 0 0 / 0.6);
     font-size: 0.625rem;
     line-height: 1;
+    text-align: center;
+    text-overflow: ellipsis;
     text-transform: lowercase;
     white-space: nowrap;
-    text-box: trim-start cap alphabetic;
+    text-box: trim-both cap alphabetic;
   }
 
   :where(.dark .margo-chip) {

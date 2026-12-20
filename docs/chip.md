@@ -21,6 +21,8 @@ Chip(props: ChipProps): JSX.Element
 ## Behavior
 
 - Small lowercase text on one line, on a light `on-main` tint with the small radius and a soft shadow, with a second shadow in dark mode.
+- Never wider than its container: when there is no room, it shrinks and its text ends with an ellipsis. It clips only sideways, `overflow-x: clip`.
+- The text is trimmed to its cap height and baseline, `text-box: trim-both cap alphabetic`, so it sits on the center of the chip.
 - Active, the colors swap: an `on-main` background and `main` text.
 - On keyboard focus, a `1px` `on-main` outline.
 - Only a look: to make it clickable, render a button, `render={<button />}`.

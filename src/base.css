@@ -9,12 +9,31 @@
     list-style: none;
   }
 
+  blockquote,
+  p {
+    margin: 0;
+  }
+
   svg {
     outline: none !important;
     flex: none;
   }
 
+  button,
+  input,
+  select,
+  optgroup,
+  textarea {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+
   button {
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+    background-color: transparent;
     text-align: left;
   }
 
