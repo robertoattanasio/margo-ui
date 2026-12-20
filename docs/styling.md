@@ -43,7 +43,9 @@ A state is read from the native attributes first (`:disabled`, `:checked`, `[ope
 
 - `box-sizing: border-box` on everything.
 - No list style on `li`.
-- `text-align: left` on `button`, `cursor: pointer` on enabled buttons and `[role="button"]`.
+- No margin on `blockquote` and `p`.
+- Form controls (`button`, `input`, `select`, `optgroup`, `textarea`) inherit the font, the letter spacing and the color of the page.
+- `button` has no margin, no padding, no border and no background, and aligns its text to the left; enabled buttons and `[role="button"]` get `cursor: pointer`.
 - No native appearance on `select`, `option`, number spinners and the date picker icon.
 - Autofilled inputs keep `--margo-color-on-main` as their text color.
 - `svg` never shows an outline and never shrinks or grows in a flex row.

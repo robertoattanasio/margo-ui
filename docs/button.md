@@ -43,10 +43,10 @@ Both parts take:
 
 - Everything rib-ui's `Button` does: a `div` given to `render` behaves as a button (role, tab stop, Enter and Space), a link loses its `href` when disabled.
 - Rendered as a link, it has no underline: it looks the same as the button.
-- A `border` token wide border in the `border` color, `main` background, `2rem` high, as wide as its content.
+- A `border` token wide border in the `border` color, `main` background, `2rem` high, as wide as its content and never wider than its container.
 - Primary border when active. On hover, an `on-main` border. On keyboard focus, a primary border and a `1px` `on-main` outline.
 - Scales down to 97% while pressed, and ripples from the point where the pointer is released, see [Ripple](./ripple.md).
-- The icon is a `1rem` square. The label is `0.875rem`, lowercase and never wraps.
+- The icon is a `1rem` square. The label is `0.875rem`, lowercase and never wraps: when there is no room it ends with an ellipsis, clipping only sideways, `overflow-x: clip`. It is a block trimmed to its cap height and baseline, `text-box: trim-both cap alphabetic`, so the text sits on the center of the button.
 - Dimmed to 40% opacity and without pointer events when disabled.
 - Parts work from Server Components: only the root is a client component.
 

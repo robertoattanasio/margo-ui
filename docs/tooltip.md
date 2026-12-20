@@ -40,7 +40,7 @@ From rib-ui: `data-tooltip-placement` on `Tooltip.Content`.
 - `Tooltip.Content` must be a direct child of the root.
 - Shows on hover after 400ms, and at once while anything inside the root has a visible focus (keyboard, not a click): rib-ui does it, in CSS. It hides at once.
 - Positioned absolutely around the trigger, centered on its side, `0.375rem` above or below it, `0.5rem` to its left or right, at `z-index: 10`: it doesn't flip or avoid the viewport edges.
-- The colors are inverted: an `on-main` bubble with `main` text. The text is `0.75rem`, lowercase and on one line, and fades in and out in 250ms.
+- The colors are inverted: an `on-main` bubble with `main` text. The text is `0.75rem`, lowercase and on one line, and fades in and out in 250ms. It is trimmed to its cap height and baseline, `text-box: trim-both cap alphabetic`, with `0.25rem` of padding above and below, so it sits on the center of the bubble with any font.
 - Never takes the pointer.
 - Removed in 8.0: `as`, `content`, `label` and `id` on the root. The content is `Tooltip.Content`.
 

@@ -73,13 +73,7 @@
     min-width: 0;
     text-overflow: ellipsis;
     white-space: nowrap;
-    transition-property: transform, translate, scale, rotate;
-    transition-duration: 160ms;
-    transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
-  }
-
-  :where(.margo-button-group-item:active) > * {
-    scale: 0.95;
+    text-box: trim-both cap alphabetic;
   }
 
   :where(.margo-button-group-item:disabled),

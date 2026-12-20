@@ -5,13 +5,14 @@
 @layer components.margo {
   :where(.margo-tooltip-content) {
     z-index: 10;
-    padding: 0.125rem 0.5rem;
+    padding: 0.25rem 0.5rem;
     border-radius: var(--margo-radius-xs);
     background-color: var(--margo-color-on-main);
     color: var(--margo-color-main);
     font-size: 0.75rem;
     text-transform: lowercase;
     white-space: nowrap;
+    text-box: trim-both cap alphabetic;
     transition-property: opacity;
     transition-duration: 250ms;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);

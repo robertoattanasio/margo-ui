@@ -84,6 +84,7 @@
     "dev": "tsc --watch --preserveWatchOutput",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "playground": "vite playground",
     "prettier": "prettier --write .",
     "prettier:check": "prettier --check .",
     "ts:check": "tsc --noEmit"
@@ -99,6 +100,11 @@
   },
   "devDependencies": {
     "@robertoattanasio/tools": "^0.4.0",
-    "@types/react": "^19.2.14"
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.4"
   }
 }
