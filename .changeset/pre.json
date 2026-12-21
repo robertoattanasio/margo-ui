@@ -4,5 +4,7 @@
   "initialVersions": {
     "margo-ui": "10.0.2"
   },
-  "changesets": []
+  "changesets": [
+    "base-ui"
+  ]
 }
