@@ -1,3 +1,8 @@
-import type { ToggleControlProps } from "rib-ui";
+import type { Switch as BaseSwitch } from "@base-ui/react/switch";
 
-export type ToggleProps = Omit<ToggleControlProps, "type" | "role">;
+import type { MargoBusyProps } from "./base.type.js";
+
+export type ToggleProps = Omit<BaseSwitch.Root.Props, "className" | "render" | "nativeButton"> &
+  MargoBusyProps & {
+    className?: string;
+  };

@@ -63,6 +63,16 @@ export const ButtonGroupDemo = () => {
           </ButtonGroup>
         </Narrow>
       </Case>
+      <Case title="Busy" description="Busy items look the same and keep the focus, but ignore clicks.">
+        <ButtonGroup aria-label="Busy">
+          <ButtonGroup.Item id="busy-group-item" pressed busy>
+            <span>on</span>
+          </ButtonGroup.Item>
+          <ButtonGroup.Item busy>
+            <span>off</span>
+          </ButtonGroup.Item>
+        </ButtonGroup>
+      </Case>
     </Section>
   );
 };

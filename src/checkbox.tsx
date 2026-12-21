@@ -1,15 +1,21 @@
-import { Checkbox as RibCheckbox } from "rib-ui";
+import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 
 import type { CheckboxProps } from "./checkbox.type.js";
 import { join } from "./join.helper.js";
 
-export const Checkbox = ({ className, style, ...rest }: CheckboxProps) => {
+export const Checkbox = ({ busy = false, readOnly = false, className, ...rest }: CheckboxProps) => {
   return (
-    <RibCheckbox className={join("margo-checkbox", className)} style={style}>
-      <RibCheckbox.Control {...rest} />
-      <RibCheckbox.Indicator className="margo-checkbox-indicator">
-        <span className="margo-checkbox-mark" />
-      </RibCheckbox.Indicator>
-    </RibCheckbox>
+    <BaseCheckbox.Root
+      {...rest}
+      readOnly={readOnly || busy}
+      aria-busy={busy || undefined}
+      nativeButton
+      render={<button />}
+      className={join("margo-checkbox", className)}
+    >
+      <span className="margo-checkbox-indicator">
+        <BaseCheckbox.Indicator keepMounted className="margo-checkbox-mark" />
+      </span>
+    </BaseCheckbox.Root>
   );
 };

@@ -14,7 +14,7 @@ Card(props: CardProps): JSX.Element
 ## Behavior
 
 - A `main` background, a `border` token wide border in the `border` color, the radius, `1.25rem` of padding and a soft shadow, with a second shadow in dark mode.
-- When it takes keyboard focus, such as a card rendered as a link, the border turns primary and a `1px` `on-main` outline appears.
+- When it takes keyboard focus, such as a card rendered as a link, a `1px` `on-main` outline appears, `1px` away.
 - No client code: it works from Server Components.
 
 Class: `margo-card`.

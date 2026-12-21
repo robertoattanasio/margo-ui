@@ -5,33 +5,50 @@ import { Section } from "./section.js";
 
 export const SelectDemo = () => {
   return (
-    <Section title="Select" description="A native select in a box, with an arrow. It fills its container.">
+    <Section
+      title="Select"
+      description="A select in a box, with an arrow and a list of options. It fills its container."
+    >
       <Case title="Placeholder and value" description="The placeholder is muted; a chosen option is not.">
         <div style={{ width: "100%" }}>
           <Label spaced htmlFor="select-placeholder">
             placeholder
           </Label>
-          <Select>
-            <Select.Control id="select-placeholder" defaultValue="">
-              <option value="" disabled hidden>
-                Choose a country
-              </option>
-              <option value="it">Italy</option>
-              <option value="es">Spain</option>
+          <Select
+            items={[
+              { value: "it", label: "Italy" },
+              { value: "es", label: "Spain" },
+            ]}
+          >
+            <Select.Control id="select-placeholder">
+              <Select.Value placeholder="Choose a country" />
+              <Select.Icon />
             </Select.Control>
-            <Select.Icon />
+            <Select.Content>
+              <Select.Item value="it">Italy</Select.Item>
+              <Select.Item value="es">Spain</Select.Item>
+            </Select.Content>
           </Select>
         </div>
         <div style={{ width: "100%" }}>
           <Label spaced htmlFor="select-value">
             value
           </Label>
-          <Select>
-            <Select.Control id="select-value" defaultValue="it">
-              <option value="it">Italy</option>
-              <option value="es">Spain</option>
+          <Select
+            defaultValue="it"
+            items={[
+              { value: "it", label: "Italy" },
+              { value: "es", label: "Spain" },
+            ]}
+          >
+            <Select.Control id="select-value">
+              <Select.Value />
+              <Select.Icon />
             </Select.Control>
-            <Select.Icon />
+            <Select.Content>
+              <Select.Item value="it">Italy</Select.Item>
+              <Select.Item value="es">Spain</Select.Item>
+            </Select.Content>
           </Select>
         </div>
       </Case>
@@ -40,22 +57,28 @@ export const SelectDemo = () => {
           <Label spaced htmlFor="select-active">
             active
           </Label>
-          <Select active>
-            <Select.Control id="select-active" defaultValue="it">
-              <option value="it">Italy</option>
+          <Select defaultValue="it" items={[{ value: "it", label: "Italy" }]}>
+            <Select.Control id="select-active" active>
+              <Select.Value />
+              <Select.Icon />
             </Select.Control>
-            <Select.Icon />
+            <Select.Content>
+              <Select.Item value="it">Italy</Select.Item>
+            </Select.Content>
           </Select>
         </div>
         <div style={{ width: "100%" }}>
           <Label spaced disabled htmlFor="select-disabled">
             disabled
           </Label>
-          <Select>
-            <Select.Control id="select-disabled" defaultValue="it" disabled>
-              <option value="it">Italy</option>
+          <Select defaultValue="it" disabled items={[{ value: "it", label: "Italy" }]}>
+            <Select.Control id="select-disabled">
+              <Select.Value />
+              <Select.Icon />
             </Select.Control>
-            <Select.Icon />
+            <Select.Content>
+              <Select.Item value="it">Italy</Select.Item>
+            </Select.Content>
           </Select>
         </div>
       </Case>
@@ -64,13 +87,30 @@ export const SelectDemo = () => {
           <Label spaced htmlFor="select-long">
             long option
           </Label>
-          <Select>
-            <Select.Control id="select-long" defaultValue="long">
-              <option value="long">a text much longer than the box that holds it</option>
+          <Select
+            defaultValue="long"
+            items={[{ value: "long", label: "a text much longer than the box that holds it" }]}
+          >
+            <Select.Control id="select-long">
+              <Select.Value />
+              <Select.Icon />
             </Select.Control>
-            <Select.Icon />
+            <Select.Content>
+              <Select.Item value="long">a text much longer than the box that holds it</Select.Item>
+            </Select.Content>
           </Select>
         </Narrow>
+      </Case>
+      <Case title="Busy" description="It looks the same and keeps the focus, but its value cannot change.">
+        <Select defaultValue="it" busy items={[{ value: "it", label: "Italy" }]}>
+          <Select.Control id="busy-select" aria-label="Busy">
+            <Select.Value />
+            <Select.Icon />
+          </Select.Control>
+          <Select.Content>
+            <Select.Item value="it">Italy</Select.Item>
+          </Select.Content>
+        </Select>
       </Case>
     </Section>
   );

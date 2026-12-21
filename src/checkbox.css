@@ -1,6 +1,35 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
-@import "rib-ui/checkbox.css";
+@layer components.core {
+  :where(.margo-checkbox) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    outline-style: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(.margo-checkbox-indicator) {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  :where(.margo-checkbox:is([data-disabled], [aria-busy="true"])) {
+    pointer-events: none;
+  }
+}
 
 @layer components.margo {
   :where(.margo-checkbox-indicator) {
@@ -24,26 +53,21 @@
     clip-path: polygon(14% 44%, 0 60%, 39% 100%, 100% 16%, 85% 0, 39% 69%);
     scale: 0.6;
     opacity: 0;
-    transition-property: scale, opacity, visibility;
+    transition-property: scale, opacity;
     transition-duration: 160ms;
     transition-timing-function: ease-out;
   }
 
-  :where(
-    .margo-checkbox:has([data-checkbox-control]:checked, [data-checkbox-control]:indeterminate) .margo-checkbox-mark
-  ) {
+  :where(.margo-checkbox:is([data-checked], [data-indeterminate]) .margo-checkbox-mark) {
     scale: 1;
     opacity: 1;
   }
 
-  :where(.margo-checkbox:has([data-checkbox-control]:indeterminate) .margo-checkbox-mark) {
+  :where(.margo-checkbox[data-indeterminate] .margo-checkbox-mark) {
     clip-path: inset(44% 12% 44% 12% round 1px);
   }
 
-  :where(
-    .margo-checkbox:has([data-checkbox-control]:checked, [data-checkbox-control]:indeterminate)
-      .margo-checkbox-indicator
-  ) {
+  :where(.margo-checkbox:is([data-checked], [data-indeterminate]) .margo-checkbox-indicator) {
     border-color: var(--margo-color-primary);
   }
 
@@ -53,17 +77,16 @@
     }
   }
 
-  :where(.margo-checkbox:has([data-checkbox-control]:focus-visible) .margo-checkbox-indicator) {
-    border-color: var(--margo-color-primary);
+  :where(.margo-checkbox:focus-visible .margo-checkbox-indicator) {
     outline: 1px solid var(--margo-color-on-main);
     outline-offset: 1px;
   }
 
-  :where(.margo-checkbox:active .margo-checkbox-indicator) {
+  :where(.margo-checkbox:active:not([aria-busy="true"]) .margo-checkbox-indicator) {
     scale: 0.92;
   }
 
-  :where(.margo-checkbox:has([data-checkbox-control]:disabled)) {
+  :where(.margo-checkbox[data-disabled]) {
     opacity: 0.4;
   }
 

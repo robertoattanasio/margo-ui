@@ -1,4 +1,4 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
 @layer components.margo {
   :where(.margo-code) {

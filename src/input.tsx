@@ -1,16 +1,29 @@
-import { Input as RibInput } from "rib-ui";
+import { Input as BaseInput } from "@base-ui/react/input";
 
+import { InputClient } from "./input.client.js";
 import type { InputControlProps, InputIconProps, InputProps } from "./input.type.js";
 import { join } from "./join.helper.js";
+import { renderElement } from "./render.helper.js";
 
-export const Input = ({ active = false, className, ...rest }: InputProps) => {
-  return <RibInput {...rest} data-margo-active={active} className={join("margo-input", className)} />;
+export const Input = (props: InputProps) => {
+  return <InputClient {...props} />;
 };
 
-Input.Icon = ({ className, ...rest }: InputIconProps) => {
-  return <RibInput.Icon {...rest} className={join("margo-input-icon", className)} />;
+Input.Icon = ({ render, className, ...rest }: InputIconProps) => {
+  return renderElement({
+    render,
+    fallback: <span />,
+    props: { className: join("margo-input-icon", className), ...rest },
+  });
 };
 
-Input.Control = ({ className, ...rest }: InputControlProps) => {
-  return <RibInput.Control {...rest} className={join("margo-input-control", className)} />;
+Input.Control = ({ busy = false, readOnly = false, className, ...rest }: InputControlProps) => {
+  return (
+    <BaseInput
+      {...rest}
+      readOnly={readOnly || busy}
+      aria-busy={busy || undefined}
+      className={join("margo-input-control", className)}
+    />
+  );
 };

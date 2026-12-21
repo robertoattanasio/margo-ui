@@ -2,7 +2,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import "../margo.css";
-import { Playground } from "./playground.js";
+import "./css/playground.css";
+import { Playground } from "./screens/playground.js";
 
 import.meta.glob("../src/*.css", { eager: true });
 

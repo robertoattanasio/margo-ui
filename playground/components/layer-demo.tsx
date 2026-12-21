@@ -10,10 +10,16 @@ export const LayerDemo = () => {
       title="Layer"
       description="A full-screen modal with a backdrop. It holds a Dialog, a Sheet or anything else."
     >
-      <Case title="Dismissible" description="The default: Escape or a click on the backdrop closes it.">
+      <Case
+        title="Dismissible"
+        description="Not controlled: the trigger opens it, Escape or a click on the backdrop closes it."
+      >
         <Dismissible />
       </Case>
-      <Case title="Not dismissible" description="Escape and the backdrop do nothing: only the button inside closes it.">
+      <Case
+        title="Not dismissible"
+        description="Controlled: Escape and the backdrop do nothing, only the button inside closes it."
+      >
         <Locked />
       </Case>
     </Section>
@@ -21,17 +27,15 @@ export const LayerDemo = () => {
 };
 
 const Dismissible = () => {
-  const [open, setOpen] = useState(false);
-
   return (
-    <>
-      <Button onClick={() => setOpen(true)}>
+    <Layer>
+      <Layer.Trigger id="layer-open">
         <Button.Label>open</Button.Label>
-      </Button>
-      <Layer open={open} onClose={() => setOpen(false)}>
-        <Card>Escape or the backdrop closes it.</Card>
-      </Layer>
-    </>
+      </Layer.Trigger>
+      <Layer.Content>
+        <Layer.Popup render={<Card />}>Escape or the backdrop closes it.</Layer.Popup>
+      </Layer.Content>
+    </Layer>
   );
 };
 
@@ -39,18 +43,24 @@ const Locked = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <>
-      <Button onClick={() => setOpen(true)}>
+    <Layer
+      open={open}
+      disablePointerDismissal
+      onOpenChange={(nextOpen, eventDetails) => {
+        if (eventDetails.reason !== "escape-key") setOpen(nextOpen);
+      }}
+    >
+      <Layer.Trigger id="layer-locked">
         <Button.Label>open</Button.Label>
-      </Button>
-      <Layer open={open} onClose={() => setOpen(false)} dismissible={false}>
-        <Card style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+      </Layer.Trigger>
+      <Layer.Content>
+        <Layer.Popup render={<Card style={{ display: "flex", flexDirection: "column", gap: "1rem" }} />}>
           <p>Only this button closes it.</p>
-          <Button onClick={() => setOpen(false)}>
+          <Layer.Close>
             <Button.Label>close</Button.Label>
-          </Button>
-        </Card>
-      </Layer>
-    </>
+          </Layer.Close>
+        </Layer.Popup>
+      </Layer.Content>
+    </Layer>
   );
 };

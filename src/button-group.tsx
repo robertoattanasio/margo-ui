@@ -1,12 +1,28 @@
-import { ButtonGroup as RibButtonGroup } from "rib-ui";
+import { Toggle } from "@base-ui/react/toggle";
+import { Toolbar } from "@base-ui/react/toolbar";
 
 import type { ButtonGroupItemProps, ButtonGroupProps } from "./button-group.type.js";
 import { join } from "./join.helper.js";
 
 export const ButtonGroup = ({ className, ...rest }: ButtonGroupProps) => {
-  return <RibButtonGroup {...rest} className={join("margo-button-group", className)} />;
+  return <Toolbar.Root {...rest} className={join("margo-button-group", className)} />;
 };
 
-ButtonGroup.Item = ({ className, ...rest }: ButtonGroupItemProps) => {
-  return <RibButtonGroup.Item {...rest} className={join("margo-button-group-item", className)} />;
+ButtonGroup.Item = ({
+  pressed = false,
+  disabled = false,
+  busy = false,
+  render,
+  className,
+  ...rest
+}: ButtonGroupItemProps) => {
+  return (
+    <Toolbar.Button
+      {...rest}
+      disabled={disabled || busy}
+      aria-busy={busy || undefined}
+      render={<Toggle pressed={pressed} render={render} />}
+      className={join("margo-press margo-button-group-item", className)}
+    />
+  );
 };

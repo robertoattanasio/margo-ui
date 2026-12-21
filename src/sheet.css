@@ -1,4 +1,4 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
 @layer components.margo {
   :where(.margo-sheet) {
@@ -49,24 +49,20 @@
     border-top-width: var(--margo-border);
   }
 
-  :where([data-layer] .margo-sheet[data-margo-placement="left"]) {
+  :where(.margo-sheet[data-margo-placement="left"]:is([data-starting-style], [data-ending-style])) {
     translate: -100% 0;
   }
 
-  :where([data-layer] .margo-sheet[data-margo-placement="right"]) {
+  :where(.margo-sheet[data-margo-placement="right"]:is([data-starting-style], [data-ending-style])) {
     translate: 100% 0;
   }
 
-  :where([data-layer] .margo-sheet[data-margo-placement="top"]) {
+  :where(.margo-sheet[data-margo-placement="top"]:is([data-starting-style], [data-ending-style])) {
     translate: 0 -100%;
   }
 
-  :where([data-layer] .margo-sheet[data-margo-placement="bottom"]) {
+  :where(.margo-sheet[data-margo-placement="bottom"]:is([data-starting-style], [data-ending-style])) {
     translate: 0 100%;
-  }
-
-  :where([data-layer-open] .margo-sheet) {
-    translate: 0 0;
   }
 
   :where(.margo-sheet-body) {

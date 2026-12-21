@@ -1,63 +1,63 @@
 # Button
 
-A button with a ripple, and parts for an icon and a label. Built on rib-ui's `Button`.
+A button with a ripple, and parts for an icon and a label. Built on Base UI's `Button`.
 
 ```ts
 Button(props: ButtonProps): JSX.Element
 ```
 
-| Prop        | Type                              | Required | Default      |                                                                                       |
-| ----------- | --------------------------------- | -------- | ------------ | ------------------------------------------------------------------------------------- |
-| `render`    | `ReactElement`                    |          | `<button />` | the element to render in its place, `render={<a href="…" />}`                         |
-| `clickable` | `boolean`                         |          | `true`       | `false` makes it non-interactive and out of the tab order, and turns the ripple off   |
-| `disabled`  | `boolean`                         |          | `false`      | native `disabled`; a `div` or a link rendered as a button gets `aria-disabled`        |
-| `type`      | `"button" \| "submit" \| "reset"` |          | `"button"`   | the native `type`, set only on a `<button>`                                           |
-| `active`    | `boolean`                         |          | `false`      | a selected state                                                                      |
-| `...rest`   | `ComponentProps<"button">`        |          |              | spread on the element; with `render`, the props of the element it renders are allowed |
+| Prop       | Type                              | Required | Default      |                                                                                                                                              |
+| ---------- | --------------------------------- | -------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `render`   | `ReactElement`                    |          | `<button />` | the element to render in its place: a link, `render={<a href="…" />}` or a router's `Link`, stays a link; any other tag makes it only a look |
+| `disabled` | `boolean`                         |          | `false`      | dimmed, not interactive and out of the tab order, and without a ripple                                                                       |
+| `busy`     | `boolean`                         |          | `false`      | looks the same and keeps its place in the tab order, but can't be pressed, and without a ripple                                              |
+| `type`     | `"button" \| "submit" \| "reset"` |          | `"button"`   | the native `type`, on a `<button>`                                                                                                           |
+| `active`   | `boolean`                         |          | `false`      | a selected state: a `primary` border                                                                                                         |
+| `...rest`  | `ComponentProps<"button">`        |          |              | spread on the element; with `render`, the props of the element it renders are allowed                                                        |
 
 ## Parts
 
-| Part           | Element | Class                | Built on              |         |
-| -------------- | ------- | -------------------- | --------------------- | ------- |
-| `Button.Icon`  | `span`  | `margo-button-icon`  | `Button.Icon` of rib  | an icon |
-| `Button.Label` | `span`  | `margo-button-label` | `Button.Label` of rib | a label |
+| Part           | Element | Class                | Built on |         |
+| -------------- | ------- | -------------------- | -------- | ------- |
+| `Button.Icon`  | `span`  | `margo-button-icon`  |          | an icon |
+| `Button.Label` | `span`  | `margo-button-label` |          | a label |
 
 Both parts take:
 
-| Prop        | Type                     | Required | Default    |                                                          |
-| ----------- | ------------------------ | -------- | ---------- | -------------------------------------------------------- |
-| `children`  | `ReactNode`              |          |            | the icon or the text                                     |
-| `render`    | `ReactElement`           |          | `<span />` | the element to render in its place                       |
-| `clickable` | `boolean`                |          | `true`     | `false` makes it non-interactive, without pointer events |
-| `...rest`   | `ComponentProps<"span">` |          |            | spread on the element                                    |
+| Prop       | Type                     | Required | Default    |                                    |
+| ---------- | ------------------------ | -------- | ---------- | ---------------------------------- |
+| `children` | `ReactNode`              |          |            | the icon or the text               |
+| `render`   | `ReactElement`           |          | `<span />` | the element to render in its place |
+| `...rest`  | `ComponentProps<"span">` |          |            | spread on the element              |
+
+Icon and label sit in the order they are written, with `0.75rem` between them: `Icon` before `Label` puts it on the left, after it on the right. An icon alone makes a square button: give it an `aria-label`.
 
 ## Data attributes
 
-| Attribute           |                                             |
-| ------------------- | ------------------------------------------- |
-| `data-margo-active` | `active`, always set: `"true"` or `"false"` |
+| Attribute           |                                                                     |
+| ------------------- | ------------------------------------------------------------------- |
+| `data-margo-active` | `active`, always set: `"true"` or `"false"`                         |
+| `data-margo-static` | present when it is rendered as a tag that is not a button or a link |
 
-`disabled` is read from `:disabled` and `[aria-disabled="true"]`, `clickable` from `[data-clickable="false"]`: both come from rib-ui. `Button.Icon` has `aria-hidden` and `data-button-icon`, `Button.Label` has `data-button-label`, from rib-ui too.
+`disabled` is read from `:disabled` and `[aria-disabled="true"]`, `busy` from `[aria-busy="true"]`. `Button.Icon` has `aria-hidden`.
 
 ## Behavior
 
-- Everything rib-ui's `Button` does: a `div` given to `render` behaves as a button (role, tab stop, Enter and Space), a link loses its `href` when disabled.
-- Rendered as a link, it has no underline: it looks the same as the button.
-- A `border` token wide border in the `border` color, `main` background, `2rem` high, as wide as its content and never wider than its container.
-- Primary border when active. On hover, an `on-main` border. On keyboard focus, a primary border and a `1px` `on-main` outline.
-- Scales down to 97% while pressed, and ripples from the point where the pointer is released, see [Ripple](./ripple.md).
-- The icon is a `1rem` square. The label is `0.875rem`, lowercase and never wraps: when there is no room it ends with an ellipsis, clipping only sideways, `overflow-x: clip`. It is a block trimmed to its cap height and baseline, `text-box: trim-both cap alphabetic`, so the text sits on the center of the button.
+- Without `render`, or with a `<button>`, it is Base UI's `Button`: a native button, with `type="button"` unless you say otherwise.
+- With a link, `render={<a href="…" />}` or a component such as a router's `Link`, it stays a link: Base UI is not involved, the browser does the rest. Disabled, the link loses its `href` and gets `aria-disabled="true"` and `tabindex="-1"`.
+- With any other tag, such as `render={<div />}`, it is only a look: it gets `data-margo-static`, ignores the pointer, has no role and no tab stop. Use it to draw the component where nothing can be pressed.
+- `busy` sets `aria-busy="true"` and `aria-disabled="true"`: the element keeps its look and its focus, and a click or a key press does nothing. A link stays in the tab order too, and neither the pointer nor Enter follows it.
+- A `border` token wide border in the `border` color, a `main` background, `2rem` high, as wide as its content and never wider than its container.
+- A `primary` border when active. On hover, an `on-main` border. On keyboard focus, a `1px` `on-main` outline.
+- Scales down to 97% while pressed, and ripples from the point where the pointer is released, see [Ripple](./ripple.md). Neither happens while it is disabled, busy or only a look.
 - Dimmed to 40% opacity and without pointer events when disabled.
-- Parts work from Server Components: only the root is a client component.
+- The icon is a `1rem` square. The label is `0.875rem`, lowercase and never wraps: when there is no room it ends with an ellipsis, clipping only sideways, `overflow-x: clip`. It is a block trimmed to its cap height and baseline, `text-box: trim-both cap alphabetic`, so the text sits on the center of the button.
+- Rendered as a link, it has no underline: it looks the same as the button.
+- The root is a client component. The parts are plain elements: they work from Server Components.
 
 Class: `margo-button`.
 
-Stylesheet: `margo-ui/button.css`, which brings `rib-ui/button.css` and `margo-ui/ripple.css`.
-
-## Removed in 8.0
-
-- `as`: use `render`.
-- `open` and `Button.IconLabel`: the icon that revealed its label. Compose `Button.Icon` and `Button.Label`.
+Stylesheet: `margo-ui/button.css`, which brings `margo-ui/ripple.css`.
 
 ## Example
 
@@ -71,5 +71,9 @@ Stylesheet: `margo-ui/button.css`, which brings `rib-ui/button.css` and `margo-u
 
 <Button render={<a href="/docs" />}>
   <Button.Label>docs</Button.Label>
+</Button>
+
+<Button busy={saving} onClick={save}>
+  <Button.Label>save</Button.Label>
 </Button>
 ```

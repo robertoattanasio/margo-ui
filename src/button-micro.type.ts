@@ -1,7 +1,7 @@
-import type { ButtonProps as RibButtonProps } from "rib-ui";
+import type { PressProps } from "./press.type.js";
 
 export type ButtonMicroOwnProps = {
   active?: boolean;
 };
 
-export type ButtonMicroProps = RibButtonProps & ButtonMicroOwnProps;
+export type ButtonMicroProps = PressProps & ButtonMicroOwnProps;

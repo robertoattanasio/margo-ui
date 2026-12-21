@@ -1,0 +1,9 @@
+@layer base, components.core, components.margo;
+
+@import "./collapsible.css";
+
+@layer components.core {
+  :where(.margo-accordion-content) {
+    --margo-collapsible-height: var(--accordion-panel-height);
+  }
+}

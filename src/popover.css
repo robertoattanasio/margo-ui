@@ -1,7 +1,13 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
-@import "rib-ui/popover.css";
 @import "./button.css";
+
+@layer components.core {
+  :where(.margo-popover-positioner) {
+    z-index: 110;
+    width: max-content;
+  }
+}
 
 @layer components.margo {
   :where(.margo-popover) {
@@ -15,37 +21,19 @@
     box-shadow: 0 5px 5px -3px rgb(20 20 20 / 0.15);
     color: var(--margo-color-on-main);
     outline-style: none;
-    opacity: 0;
-    scale: 0.98;
+    transform-origin: var(--transform-origin);
     transition:
       opacity 450ms cubic-bezier(0.32, 0.72, 0, 1),
-      scale 450ms cubic-bezier(0.32, 0.72, 0, 1),
-      visibility 450ms cubic-bezier(0.32, 0.72, 0, 1);
+      scale 450ms cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   :where(.dark .margo-popover) {
     box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.5);
   }
 
-  :where(.margo-popover[data-popover-placement="top"]) {
-    transform-origin: bottom;
-  }
-
-  :where(.margo-popover[data-popover-placement="bottom"]) {
-    transform-origin: top;
-  }
-
-  :where(.margo-popover[data-popover-placement="left"]) {
-    transform-origin: right;
-  }
-
-  :where(.margo-popover[data-popover-placement="right"]) {
-    transform-origin: left;
-  }
-
-  :where(.margo-popover[data-popover-open]) {
-    opacity: 1;
-    scale: 1;
+  :where(.margo-popover:is([data-starting-style], [data-ending-style])) {
+    opacity: 0;
+    scale: 0.98;
   }
 
   :where(.margo-popover-content) {

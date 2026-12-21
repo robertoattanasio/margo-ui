@@ -19,7 +19,7 @@ Ripple(props: RippleProps): JSX.Element
 - The child must render its `children`: the ripple is passed to it as one of them.
 - The child gets `position: relative` and `overflow: hidden`. The ripple sits at `z-index: 0` and ignores the pointer.
 - The ripple is `--margo-color-primary-darken`, growing from the pointer and fading from 50% opacity in 500ms.
-- Already applied by Button and Item.
+- Already applied by [Button](./button.md) and [Item](./item.md), and by everything dressed as one: the triggers of Layer, Popover, Menu, Collapsible and Accordion.
 - A client component.
 
 Class: `margo-ripple-host` on the child, `margo-ripple` and `margo-animation-ripple` on the ripple.

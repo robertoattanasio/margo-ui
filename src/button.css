@@ -1,6 +1,6 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
-@import "rib-ui/button.css";
+@import "./press.css";
 @import "./ripple.css";
 
 @layer components.margo {
@@ -37,17 +37,16 @@
   }
 
   :where(.margo-button:focus-visible) {
-    border-color: var(--margo-color-primary);
     outline: 1px solid var(--margo-color-on-main);
     outline-offset: 1px;
   }
 
-  :where(.margo-button:active) {
+  :where(.margo-button:active:not([aria-busy="true"])) {
     scale: 0.97;
   }
 
   :where(.margo-button:disabled),
-  :where(.margo-button[aria-disabled="true"]) {
+  :where(.margo-button[aria-disabled="true"]:not([aria-busy="true"])) {
     opacity: 0.4;
     pointer-events: none;
   }

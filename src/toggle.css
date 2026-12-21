@@ -1,6 +1,48 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
-@import "rib-ui/toggle.css";
+@layer components.core {
+  :where(.margo-toggle) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    outline-style: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(.margo-toggle-track) {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    container-type: inline-size;
+  }
+
+  :where(.margo-toggle-thumb) {
+    transition-property: translate;
+    transition-duration: 0s;
+  }
+
+  :where(.margo-toggle[data-checked] .margo-toggle-thumb) {
+    translate: calc(100cqi - 100%) 0;
+  }
+
+  :where(.margo-toggle[data-checked] .margo-toggle-thumb:dir(rtl)) {
+    translate: calc(100% - 100cqi) 0;
+  }
+
+  :where(.margo-toggle:is([data-disabled], [aria-busy="true"])) {
+    pointer-events: none;
+  }
+}
 
 @layer components.margo {
   :where(.margo-toggle-track) {
@@ -26,7 +68,7 @@
     transition-timing-function: ease-out;
   }
 
-  :where(.margo-toggle:has([data-toggle-control]:checked) .margo-toggle-track) {
+  :where(.margo-toggle[data-checked] .margo-toggle-track) {
     border-color: var(--margo-color-primary);
     color: var(--margo-color-primary);
   }
@@ -37,17 +79,16 @@
     }
   }
 
-  :where(.margo-toggle:has([data-toggle-control]:focus-visible) .margo-toggle-track) {
-    border-color: var(--margo-color-primary);
+  :where(.margo-toggle:focus-visible .margo-toggle-track) {
     outline: 1px solid var(--margo-color-on-main);
     outline-offset: 1px;
   }
 
-  :where(.margo-toggle:active .margo-toggle-track) {
+  :where(.margo-toggle:active:not([aria-busy="true"]) .margo-toggle-track) {
     scale: 0.92;
   }
 
-  :where(.margo-toggle:has([data-toggle-control]:disabled)) {
+  :where(.margo-toggle[data-disabled]) {
     opacity: 0.4;
   }
 

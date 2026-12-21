@@ -1,0 +1,8 @@
+{
+  "mode": "pre",
+  "tag": "next",
+  "initialVersions": {
+    "margo-ui": "10.0.2"
+  },
+  "changesets": []
+}

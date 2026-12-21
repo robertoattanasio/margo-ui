@@ -1,17 +1,25 @@
-import { renderElement } from "rib-ui";
+import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 
 import type { DialogBodyProps, DialogFooterProps, DialogProps } from "./dialog.type.js";
 import { join } from "./join.helper.js";
+import { renderElement } from "./render.helper.js";
 
-export const Dialog = ({ render, className, ...rest }: DialogProps) =>
-  renderElement({
+export const Dialog = ({ className, ...rest }: DialogProps) => {
+  return <BaseDialog.Popup {...rest} className={join("margo-dialog", className)} />;
+};
+
+Dialog.Body = ({ render, className, ...rest }: DialogBodyProps) => {
+  return renderElement({
     render,
     fallback: <div />,
-    props: { "data-layer-exit": "", className: join("margo-dialog", className), ...rest },
+    props: { className: join("margo-dialog-body", className), ...rest },
   });
+};
 
-Dialog.Body = ({ render, className, ...rest }: DialogBodyProps) =>
-  renderElement({ render, fallback: <div />, props: { className: join("margo-dialog-body", className), ...rest } });
-
-Dialog.Footer = ({ render, className, ...rest }: DialogFooterProps) =>
-  renderElement({ render, fallback: <div />, props: { className: join("margo-dialog-footer", className), ...rest } });
+Dialog.Footer = ({ render, className, ...rest }: DialogFooterProps) => {
+  return renderElement({
+    render,
+    fallback: <div />,
+    props: { className: join("margo-dialog-footer", className), ...rest },
+  });
+};

@@ -1,15 +1,21 @@
-import { Toggle as RibToggle } from "rib-ui";
+import { Switch as BaseSwitch } from "@base-ui/react/switch";
 
 import { join } from "./join.helper.js";
 import type { ToggleProps } from "./toggle.type.js";
 
-export const Toggle = ({ className, style, ...rest }: ToggleProps) => {
+export const Toggle = ({ busy = false, readOnly = false, className, ...rest }: ToggleProps) => {
   return (
-    <RibToggle className={join("margo-toggle", className)} style={style}>
-      <RibToggle.Control {...rest} />
-      <RibToggle.Track className="margo-toggle-track">
-        <RibToggle.Thumb className="margo-toggle-thumb" />
-      </RibToggle.Track>
-    </RibToggle>
+    <BaseSwitch.Root
+      {...rest}
+      readOnly={readOnly || busy}
+      aria-busy={busy || undefined}
+      nativeButton
+      render={<button />}
+      className={join("margo-toggle", className)}
+    >
+      <span className="margo-toggle-track">
+        <BaseSwitch.Thumb className="margo-toggle-thumb" />
+      </span>
+    </BaseSwitch.Root>
   );
 };

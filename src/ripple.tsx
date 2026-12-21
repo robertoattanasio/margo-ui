@@ -1,27 +1,29 @@
 "use client";
 
 import { cloneElement } from "react";
-import type { PointerEvent } from "react";
+import type { PointerEvent, ReactElement } from "react";
 import { r } from "react-renderable";
 
 import { join } from "./join.helper.js";
+import { unwrapElement } from "./render.helper.js";
 import { useRipple } from "./ripple.hook.js";
-import type { RippleProps } from "./ripple.type.js";
+import type { RippleChildProps, RippleProps } from "./ripple.type.js";
 
 export const Ripple = ({ children, disabled = false, rippleClassName }: RippleProps) => {
   const { endRipple, ripple, startRipple } = useRipple();
+  const child = unwrapElement(children) as ReactElement<RippleChildProps>;
 
   const handlePointerUp = (event: PointerEvent<HTMLElement>) => {
     if (!disabled) startRipple(event);
-    children.props.onPointerUp?.(event);
+    child.props.onPointerUp?.(event);
   };
 
-  return cloneElement(children, {
-    className: join("margo-ripple-host", children.props.className),
+  return cloneElement(child, {
+    className: join("margo-ripple-host", child.props.className),
     onPointerUp: handlePointerUp,
     children: (
       <>
-        {children.props.children}
+        {child.props.children}
         <r.show when={ripple}>
           <span
             key={ripple?.id}

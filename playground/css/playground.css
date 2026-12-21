@@ -1,0 +1,41 @@
+@layer base, components, outgrid;
+
+@import "./outgrid.css";
+
+html,
+body {
+  min-width: 375px;
+  overflow-x: clip;
+  background-color: var(--margo-color-main);
+  color: var(--margo-color-on-main);
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.playground-tabs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  order: 1;
+}
+
+@media (width >= 768px) {
+  .playground-tabs {
+    order: 0;
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    max-height: 50vh;
+    margin-top: -3rem;
+    padding-block: 3rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to bottom, transparent, black 3rem, black calc(100% - 3rem), transparent);
+  }
+}

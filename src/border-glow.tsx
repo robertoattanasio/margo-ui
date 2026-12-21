@@ -1,15 +1,18 @@
 "use client";
 
 import { cloneElement } from "react";
-import type { PointerEvent } from "react";
+import type { PointerEvent, ReactElement } from "react";
 
 import { borderGlowPlacementClassName } from "./border-glow.constant.js";
-import type { BorderGlowProps } from "./border-glow.type.js";
+import type { BorderGlowChildProps, BorderGlowProps } from "./border-glow.type.js";
 import { join } from "./join.helper.js";
+import { unwrapElement } from "./render.helper.js";
 
 export const BorderGlow = ({ children, placement = "all", tolerance = 1 }: BorderGlowProps) => {
+  const child = unwrapElement(children) as ReactElement<BorderGlowChildProps>;
+
   const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
-    if (event.pointerType !== "mouse") return children.props.onPointerMove?.(event);
+    if (event.pointerType !== "mouse") return child.props.onPointerMove?.(event);
 
     const bounds = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - bounds.left;
@@ -23,11 +26,11 @@ export const BorderGlow = ({ children, placement = "all", tolerance = 1 }: Borde
       `${placement === "bottom" ? bounds.height - y : y}px`,
     );
 
-    children.props.onPointerMove?.(event);
+    child.props.onPointerMove?.(event);
   };
 
-  return cloneElement(children, {
-    className: join("margo-border-glow", borderGlowPlacementClassName[placement], children.props.className),
+  return cloneElement(child, {
+    className: join("margo-border-glow", borderGlowPlacementClassName[placement], child.props.className),
     onPointerMove: handlePointerMove,
   });
 };

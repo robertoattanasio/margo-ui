@@ -1,15 +1,13 @@
-import type {
-  InputControlProps as RibInputControlProps,
-  InputIconProps as RibInputIconProps,
-  InputProps as RibInputProps,
-} from "rib-ui";
+import type { ComponentProps } from "react";
+
+import type { MargoBusyProps, MargoProps } from "./base.type.js";
 
 export type InputOwnProps = {
   active?: boolean;
 };
 
-export type InputProps = RibInputProps & InputOwnProps;
+export type InputProps = ComponentProps<"div"> & MargoProps & InputOwnProps;
 
-export type InputIconProps = RibInputIconProps;
+export type InputIconProps = ComponentProps<"span"> & MargoProps;
 
-export type InputControlProps = RibInputControlProps;
+export type InputControlProps = ComponentProps<"input"> & MargoProps & MargoBusyProps;

@@ -1,6 +1,6 @@
 # Margo UI
 
-Margo UI is a set of React components styled with plain CSS, built on [rib-ui](https://github.com/robertoattanasio/rib-ui): the behaviour, the accessibility and the `render` prop come from there, Margo UI adds the look. Many components have smaller parts you can compose, and their state is exposed through native attributes and `data-*` attributes. The component styles have zero specificity, so your own classes can override them directly.
+Margo UI is a set of React components styled with plain CSS, built on [Base UI](https://base-ui.com): the behavior, the keyboard and the accessibility come from there, Margo UI adds the look and one way of writing every component. Many components have smaller parts you can compose, and their state is exposed through native attributes and `data-*` attributes. The component styles have zero specificity, so your own classes can override them directly.
 
 Package: [npmjs.com/package/margo-ui](https://www.npmjs.com/package/margo-ui)
 
@@ -12,9 +12,9 @@ Documentation: [dev.robertoattanasio.com/en/margo-ui](https://dev.robertoattanas
 npm install margo-ui
 ```
 
-React 19 and React DOM 19 are required as peer dependencies. `rib-ui` is a dependency and comes with the package.
+React 19 and React DOM 19 are required as peer dependencies. Base UI is a dependency and comes with the package: there is nothing else to install, and no CSS of its own to import.
 
-Import the tokens and base styles once, then the stylesheet of every component you use, as with rib-ui. In the main stylesheet:
+Import the tokens and base styles once, then the stylesheet of every component you use. In the main stylesheet:
 
 ```css
 @import "margo-ui/css";
@@ -22,16 +22,29 @@ Import the tokens and base styles once, then the stylesheet of every component y
 @import "margo-ui/popover.css";
 ```
 
-Each component stylesheet brings the rib-ui CSS it builds on, and the order of the imports doesn't matter: see [Styling](./docs/styling.md).
+Every component and every part can be written in a Server Component: the ones that need the browser are client components inside the package.
+
+Each component stylesheet brings the ones it builds on, and the order of the imports doesn't matter: see [Styling](./docs/styling.md).
 
 Then import and compose the components you need:
 
 ```tsx
-import { Button } from "margo-ui";
+import { Button, Item, Popover } from "margo-ui";
 
 <Button onClick={save}>
-  <Button.Label>Save</Button.Label>
-</Button>;
+  <Button.Label>save</Button.Label>
+</Button>
+
+<Popover>
+  <Popover.Trigger>
+    <Button.Label>sort</Button.Label>
+  </Popover.Trigger>
+  <Popover.Content>
+    <Item onClick={newest}>
+      <Item.Label>Newest</Item.Label>
+    </Item>
+  </Popover.Content>
+</Popover>;
 ```
 
 ## API
@@ -39,36 +52,41 @@ import { Button } from "margo-ui";
 Along with the components, Margo UI includes decorators that add effects to other elements and a theme defined with custom properties. Start with the guides to learn how the theme and styles work:
 
 - [Theme](./docs/theme.md): colors, border and radius tokens, dark mode
-- [Styling](./docs/styling.md): layers, classes, states, base styles
+- [Styling](./docs/styling.md): layers, classes, states, `render`, disabled and busy, base styles
+- [Migration from 10.x](./docs/migration.md): what changes in your code, component by component
 
 ### Components
 
+- [Accordion](./docs/accordion.md): a box of rows that open a panel each, one at a time or several
 - [Blockquote](./docs/blockquote.md): a quotation block
 - [Button](./docs/button.md): a button with a ripple, and parts for an icon and a label
-- [ButtonGroup](./docs/button-group.md): a row of joined buttons, one of them the current one
+- [ButtonGroup](./docs/button-group.md): a row of joined buttons, each one pressed or not
 - [ButtonIndex](./docs/button-index.md): a text link for lists, with a short line that stretches on hover and focus
 - [ButtonMicro](./docs/button-micro.md): a small, plain text button
 - [Callout](./docs/callout.md): a highlighted note, with an optional title
 - [Card](./docs/card.md): a surface with a border and a radius
-- [Checkbox](./docs/checkbox.md): a native checkbox, styled, with an indeterminate state
+- [Checkbox](./docs/checkbox.md): a checkbox, with an indeterminate state
 - [Chip](./docs/chip.md): a small rounded tag
 - [Code](./docs/code.md): inline code
+- [Collapsible](./docs/collapsible.md): a row that opens a panel under it, alone or joined with others in one box
 - [Dialog](./docs/dialog.md): the box of a modal dialog, with a body and a footer
 - [Header](./docs/header.md): a row with a leading slot, a title and a trailing slot
-- [Input](./docs/input.md): a box holding an optional icon and a native `<input>`
+- [Input](./docs/input.md): a box holding an optional icon and an `<input>`
 - [Item](./docs/item.md): a row of a list or a menu, with a ripple
 - [Label](./docs/label.md): a form label
-- [Layer](./docs/layer.md): a full-screen modal `<dialog>` with a backdrop
-- [Popover](./docs/popover.md): a floating panel placed next to an anchor
+- [Layer](./docs/layer.md): a full-screen modal layer with a backdrop, for a dialog or a sheet
+- [Menu](./docs/menu.md): a list of actions that opens from a button
+- [Popover](./docs/popover.md): a floating panel next to the button that opens it
 - [ProgressBar](./docs/progress-bar.md): a thin progress bar, determinate or indeterminate
-- [Select](./docs/select.md): a native `<select>` in a box, with an arrow icon
+- [Radio](./docs/radio.md): one choice among a few, in a group
+- [Select](./docs/select.md): a field that opens a list of options to choose one from
 - [Sheet](./docs/sheet.md): a panel that slides in from an edge, with a body and a footer
-- [Slider](./docs/slider.md): a native range input, with the filled part of the track drawn
+- [Slider](./docs/slider.md): a slider with one thumb, and the filled part of its track drawn
 - [Spinner](./docs/spinner.md): a spinning loader
 - [Table](./docs/table.md): a table in a horizontally scrolling wrapper, with parts for every element
-- [TextArea](./docs/text-area.md): a box holding a native `<textarea>`
-- [Toggle](./docs/toggle.md): a switch, a native checkbox with `role="switch"`
-- [Tooltip](./docs/tooltip.md): a bubble shown next to its trigger, on hover and on focus
+- [TextArea](./docs/text-area.md): a box holding a `<textarea>`
+- [Toggle](./docs/toggle.md): a switch, with a track and a thumb that slides
+- [Tooltip](./docs/tooltip.md): a small bubble shown next to its trigger, on hover and on keyboard focus
 
 ### Decorators
 

@@ -1,7 +1,6 @@
-import { renderElement } from "rib-ui";
-
 import { join } from "./join.helper.js";
 import type { LabelProps } from "./label.type.js";
+import { renderElement } from "./render.helper.js";
 
 export const Label = ({ render, disabled = false, spaced = false, className, ...rest }: LabelProps) =>
   renderElement({

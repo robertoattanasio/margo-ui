@@ -1,9 +1,11 @@
-import type { TextAreaControlProps as RibTextAreaControlProps, TextAreaProps as RibTextAreaProps } from "rib-ui";
+import type { ComponentProps } from "react";
+
+import type { MargoBusyProps, MargoProps } from "./base.type.js";
 
 export type TextAreaOwnProps = {
   active?: boolean;
 };
 
-export type TextAreaProps = RibTextAreaProps & TextAreaOwnProps;
+export type TextAreaProps = ComponentProps<"div"> & MargoProps & TextAreaOwnProps;
 
-export type TextAreaControlProps = RibTextAreaControlProps;
+export type TextAreaControlProps = ComponentProps<"textarea"> & MargoBusyProps;

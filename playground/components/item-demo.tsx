@@ -6,7 +6,10 @@ import { Section } from "./section.js";
 export const ItemDemo = () => {
   return (
     <Section title="Item" description="A row of a list or a menu, with a ripple. It fills its container.">
-      <Case title="States" description="Default, active with a primary border, disabled dimmed.">
+      <Case
+        title="States"
+        description="Default, active with a primary border, disabled dimmed. Busy looks the same and keeps the focus, but ignores clicks."
+      >
         <div style={{ display: "flex", width: "100%", flexDirection: "column", gap: "0.5rem" }}>
           <Item>
             <Item.Label>Settings</Item.Label>
@@ -18,6 +21,10 @@ export const ItemDemo = () => {
           </Item>
           <Item disabled>
             <Item.Label>Disabled</Item.Label>
+          </Item>
+          <Item busy>
+            <Item.Label>Busy</Item.Label>
+            <Item.Icon />
           </Item>
         </div>
       </Case>

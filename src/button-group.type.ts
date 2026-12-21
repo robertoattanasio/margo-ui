@@ -1,5 +1,7 @@
-import type { ButtonGroupItemProps as RibButtonGroupItemProps, ButtonGroupProps as RibButtonGroupProps } from "rib-ui";
+import type { ComponentProps } from "react";
 
-export type ButtonGroupProps = RibButtonGroupProps;
+import type { MargoBusyProps, MargoProps } from "./base.type.js";
 
-export type ButtonGroupItemProps = RibButtonGroupItemProps;
+export type ButtonGroupProps = ComponentProps<"div"> & MargoProps;
+
+export type ButtonGroupItemProps = ComponentProps<"button"> & MargoProps & MargoBusyProps & { pressed?: boolean };
