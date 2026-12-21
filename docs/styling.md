@@ -101,7 +101,7 @@ Two ways to switch a component off.
 | `busy`     | exactly the same | ignored | kept      | busy, and not editable     |
 
 - `disabled` is the native state: a `<button>` gets the `disabled` attribute, anything else `aria-disabled="true"`.
-- `busy` is for a moment that will pass, such as a form being sent: the component keeps its look, its value and its place in the tab order, and ignores every attempt to press or change it. It sets `aria-busy="true"`. What tells the user that something is happening, a [Spinner](./spinner.md) or a [ProgressBar](./progress-bar.md), is yours to show.
+- `busy` is for a moment that will pass, such as a form being sent: the component keeps its look, its value and its place in the tab order, and ignores every attempt to press or change it. It sets `aria-busy="true"`; a [Select](./select.md) sets `aria-readonly="true"` instead. What tells the user that something is happening, a [Spinner](./spinner.md) or a [ProgressBar](./progress-bar.md), is yours to show.
 - Every interactive component takes both: [Button](./button.md), [ButtonIndex](./button-index.md), [ButtonMicro](./button-micro.md), [Item](./item.md), [ButtonGroup](./button-group.md) on its items, [Checkbox](./checkbox.md), [Toggle](./toggle.md), [Radio](./radio.md), [Slider](./slider.md), [Select](./select.md), [Input](./input.md) and [TextArea](./text-area.md) on their control.
 - To show a button that is only a look, with no behavior at all, render it as a `div`: see [Button](./button.md#behavior).
 

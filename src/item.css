@@ -65,6 +65,7 @@
   :where(.margo-item-chevron) {
     font-size: 1.125rem;
     rotate: var(--margo-item-chevron-rotate, -90deg);
+    transition: rotate var(--margo-item-chevron-duration, 0s) cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   :where(.margo-item-label) {

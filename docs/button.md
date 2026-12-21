@@ -41,6 +41,16 @@ Icon and label sit in the order they are written, with `0.75rem` between them: `
 
 `disabled` is read from `:disabled` and `[aria-disabled="true"]`, `busy` from `[aria-busy="true"]`. `Button.Icon` has `aria-hidden`.
 
+## Custom properties
+
+Read by `Button.Label`, for a component that holds one and needs it plainer:
+
+| Property                         | Default     |                          |
+| -------------------------------- | ----------- | ------------------------ |
+| `--margo-button-label-padding`   | `0.125rem`  | the padding on its sides |
+| `--margo-button-label-size`      | `0.875rem`  | its font size            |
+| `--margo-button-label-transform` | `lowercase` | its `text-transform`     |
+
 ## Behavior
 
 - Without `render`, or with a `<button>`, it is Base UI's `Button`: a native button, with `type="button"` unless you say otherwise.

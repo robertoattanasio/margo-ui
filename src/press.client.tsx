@@ -28,7 +28,7 @@ export const PressClient = ({ render, disabled = false, busy = false, className,
       className: join("margo-press", className),
       ...pressLinkProps({ disabled, busy }),
       ...rest,
-      onClick: handleClick,
+      onClick: element ? undefined : handleClick,
     },
   });
 };

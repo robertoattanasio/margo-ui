@@ -17,6 +17,7 @@ Select(props: SelectProps): JSX.Element
 | `onOpenChange`         | `(open: boolean, eventDetails) => void`              |          |         | called when the list asks to open or close                                      |
 | `onOpenChangeComplete` | `(open: boolean) => void`                            |          |         | called when the list has finished opening or closing, transitions included      |
 | `disabled`             | `boolean`                                            |          | `false` | dimmed, not interactive and out of the tab order                                |
+| `readOnly`             | `boolean`                                            |          | `false` | the list doesn't open and the value can't change                                |
 | `busy`                 | `boolean`                                            |          | `false` | looks the same and keeps the focus, but the list doesn't open                   |
 | `required`             | `boolean`                                            |          | `false` | a value is needed before its form is sent                                       |
 | `name`                 | `string`                                             |          |         | the name the value is sent with in a form                                       |
@@ -110,7 +111,7 @@ Inside an item, the text is a `div.margo-select-item-label`. `Select` itself ren
 | `data-starting-style`, `data-ending-style` | the popup              | present while it enters, and while it leaves           |
 | `data-side`                                | the popup              | the side of the control it is on                       |
 
-A busy select has `aria-readonly="true"` on the control.
+A busy select has `aria-readonly="true"` on the control, the same as a `readOnly` one: Base UI gives the control no `aria-busy`.
 
 ## Behavior
 

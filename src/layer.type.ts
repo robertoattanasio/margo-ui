@@ -1,14 +1,14 @@
 import type { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
 
 import type { MargoProps } from "./base.type.js";
 import type { ButtonProps } from "./button.type.js";
 
-export type LayerProps = Omit<BaseDialog.Root.Props, "children"> & {
-  children?: ReactNode;
-};
+export type LayerProps = BaseDialog.Root.Props;
 
-export type LayerTriggerProps = ButtonProps & { handle?: BaseDialog.Handle<unknown>; payload?: unknown };
+export type LayerHandle = BaseDialog.Handle<unknown>;
+
+export type LayerTriggerProps = ButtonProps & { handle?: LayerHandle; payload?: unknown };
 
 export type LayerContentProps = ComponentProps<"div">;
 

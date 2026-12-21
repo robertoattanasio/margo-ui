@@ -23,6 +23,7 @@
   }
 
   :where(.margo-collapsible-trigger) {
+    --margo-item-chevron-duration: 300ms;
     --margo-collapsible-radius-top: calc(var(--margo-radius) - var(--margo-border));
     --margo-collapsible-radius-bottom: calc(var(--margo-radius) - var(--margo-border));
     --margo-item-chevron-rotate: 0deg;
@@ -35,10 +36,6 @@
   :where(.margo-collapsible-trigger[data-panel-open]) {
     --margo-collapsible-radius-bottom: 0px;
     --margo-item-chevron-rotate: 180deg;
-  }
-
-  :where(.margo-collapsible-trigger .margo-item-chevron) {
-    transition: rotate 300ms cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   :where(.margo-collapsible-group > .margo-collapsible) {
@@ -71,8 +68,12 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :where(.margo-collapsible-content, .margo-collapsible-trigger .margo-item-chevron) {
+    :where(.margo-collapsible-content) {
       transition-duration: 1ms;
+    }
+
+    :where(.margo-collapsible-trigger) {
+      --margo-item-chevron-duration: 1ms;
     }
   }
 }

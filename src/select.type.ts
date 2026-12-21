@@ -8,7 +8,7 @@ export type SelectOption = {
   label: ReactNode;
 };
 
-export type SelectProps = Omit<BaseSelect.Root.Props<string>, "multiple" | "readOnly" | "onValueChange"> &
+export type SelectProps = Omit<BaseSelect.Root.Props<string>, "multiple" | "onValueChange"> &
   MargoBusyProps & {
     onValueChange?: (value: string, eventDetails: BaseSelect.Root.ChangeEventDetails) => void;
   };

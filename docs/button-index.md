@@ -57,7 +57,7 @@ The side of the line is the order of the parts: `Marker` before `Label` puts it 
 - Muted `0.75rem` text with no border and no background, as wide as its content. It has `0.5rem` of padding above and below, so the area that takes the click is taller than the text: stacked in a list, the links touch each other with no gap to miss.
 - The line is `1px` high in the current color, `0.5rem` wide, `0.75rem` away from the text.
 - On hover and on keyboard focus the text turns `on-main` and the line stretches to `1.75rem`, in 280ms. Active, the text is `primary-darken` and the line stays stretched.
-- On keyboard focus, a `1px` `on-main` outline, `0.25rem` away.
+- On keyboard focus, a `1px` `on-main` outline, `1px` away.
 - The label is a block trimmed to its cap height and baseline, `text-box: trim-both cap alphabetic`, so its text sits on the center of the line, with any font.
 - Rendered as a link, it has no underline: it looks the same as the button.
 - Dimmed to 40% opacity when disabled.

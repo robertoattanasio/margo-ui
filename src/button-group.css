@@ -11,6 +11,10 @@
   }
 
   :where(.margo-button-group-item) {
+    --margo-button-label-padding: 0;
+    --margo-button-label-size: inherit;
+    --margo-button-label-transform: none;
+
     display: flex;
     min-width: 2rem;
     height: 1.75rem;
@@ -60,12 +64,6 @@
     outline-offset: 1px;
   }
 
-  :where(.margo-button-group-item .margo-button-label) {
-    padding-inline: 0;
-    font-size: inherit;
-    text-transform: none;
-  }
-
   :where(.margo-button-group-item) > * {
     overflow-x: clip;
     min-width: 0;
@@ -74,7 +72,7 @@
     text-box: trim-both cap alphabetic;
   }
 
-  :where(.margo-button-group-item:disabled),
+  :where(.margo-button-group-item:disabled:not([aria-busy="true"])),
   :where(.margo-button-group-item[aria-disabled="true"]:not([aria-busy="true"])) {
     opacity: 0.4;
     pointer-events: none;

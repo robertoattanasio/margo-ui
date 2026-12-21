@@ -16,7 +16,7 @@ Tooltip(props: TooltipProps): JSX.Element
 | `disableHoverablePopup` | `boolean`                               |          | `false`  | Base UI's: whether moving the pointer onto the bubble closes it. The kit's bubble never takes the pointer, so it makes no difference |
 | `trackCursorAxis`       | `"none" \| "x" \| "y" \| "both"`        |          | `"none"` | the bubble follows the pointer along an axis                                                                                         |
 | `actionsRef`            | `RefObject<{ close, unmount }>`         |          |          | Base UI's imperative actions: `close()` closes it from code                                                                          |
-| `handle`                | `Tooltip.Handle`                        |          |          | a handle made with `Tooltip.createHandle()`, to open it from a trigger written elsewhere                                             |
+| `handle`                | `TooltipHandle`                         |          |          | a handle made with `Tooltip.createHandle()`, to open it from a trigger written elsewhere                                             |
 | `triggerId`             | `string \| null`                        |          |          | the `id` of the trigger it belongs to, when controlled with several triggers                                                         |
 | `defaultTriggerId`      | `string \| null`                        |          |          | the same, next to `defaultOpen`                                                                                                      |
 | `children`              | `ReactNode`                             |          |          | the parts                                                                                                                            |
@@ -38,7 +38,7 @@ Type: `TooltipPlacement`.
 | --------- | -------------------------- | -------- | ------------ | -------------------------------------------------------------------------- |
 | `render`  | `ReactElement`             |          | `<button />` | the element to render in its place, usually a [Button](./button.md)        |
 | `delay`   | `number`                   |          | `400`        | the milliseconds of hover before it shows                                  |
-| `handle`  | `Tooltip.Handle`           |          |              | the handle of the tooltip it shows, when the trigger is written outside it |
+| `handle`  | `TooltipHandle`            |          |              | the handle of the tooltip it shows, when the trigger is written outside it |
 | `payload` | `unknown`                  |          |              | a value handed to the tooltip when this trigger shows it                   |
 | `...rest` | `ComponentProps<"button">` |          |              | spread on the element                                                      |
 
@@ -69,7 +69,7 @@ Type: `TooltipPlacement`.
 
 ## Behavior
 
-- `Tooltip.createHandle()` makes a handle: given to the root and to a `Tooltip.Trigger` written anywhere else in the page, it ties the two. Create it once, outside the component or in a state.
+- `Tooltip.createHandle()` makes a handle: given to the root and to a `Tooltip.Trigger` written anywhere else in the page, it ties the two. Create it once, outside the component or in a state. Its type is `TooltipHandle`. A `payload` given to the trigger reaches the tooltip through a function as its children: `{({ payload }) => …}`.
 - Without `render`, the trigger is a bare `<button>` with no look. Pass it the element the tooltip is for: `render={<Button>…</Button>}`.
 - A tooltip is only for the eyes: it is not read by a screen reader, and the trigger gets no `aria-describedby`. Give the trigger its own name, an `aria-label` that says what the tooltip says, whenever it holds only an icon.
 - Shows after `delay` of hover, and at once on keyboard focus. Leaving the trigger, `Escape` and a click on the trigger hide it.

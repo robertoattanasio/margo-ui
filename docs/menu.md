@@ -20,7 +20,7 @@ Menu(props: MenuProps): JSX.Element
 | `orientation`          | `"vertical" \| "horizontal"`                             |          | `"vertical"` | which arrows move between the items; the kit lays the items out in a column           |
 | `closeParentOnEsc`     | `boolean`                                                |          | `false`      | Base UI's, for a submenu: `Escape` closes the whole menu                              |
 | `actionsRef`           | `RefObject<{ close, unmount }>`                          |          |              | Base UI's imperative actions: `close()` closes it from code                           |
-| `handle`               | `Menu.Handle`                                            |          |              | a handle made with `Menu.createHandle()`, to open it from a trigger written elsewhere |
+| `handle`               | `MenuHandle`                                             |          |              | a handle made with `Menu.createHandle()`, to open it from a trigger written elsewhere |
 | `triggerId`            | `string \| null`                                         |          |              | the `id` of the trigger it belongs to, when controlled with several triggers          |
 | `defaultTriggerId`     | `string \| null`                                         |          |              | the same, next to `defaultOpen`                                                       |
 | `children`             | `ReactNode`                                              |          |              | the parts                                                                             |
@@ -40,10 +40,10 @@ Types: `MenuPlacement`, `MenuAlign`.
 
 `Menu.Trigger` takes every prop of [Button](./button.md), `render` included. It also takes:
 
-| Prop      | Type          | Required | Default |                                                                         |
-| --------- | ------------- | -------- | ------- | ----------------------------------------------------------------------- |
-| `handle`  | `Menu.Handle` |          |         | the handle of the menu it opens, when the trigger is written outside it |
-| `payload` | `unknown`     |          |         | a value handed to the menu when this trigger opens it                   |
+| Prop      | Type         | Required | Default |                                                                         |
+| --------- | ------------ | -------- | ------- | ----------------------------------------------------------------------- |
+| `handle`  | `MenuHandle` |          |         | the handle of the menu it opens, when the trigger is written outside it |
+| `payload` | `unknown`    |          |         | a value handed to the menu when this trigger opens it                   |
 
 `Menu.Content` takes:
 
@@ -93,7 +93,7 @@ The trigger also has `aria-haspopup="menu"`, `aria-expanded` and `aria-controls`
 
 ## Behavior
 
-- `Menu.createHandle()` makes a handle: given to the root and to a `Menu.Trigger` written anywhere else in the page, it ties the two. Create it once, outside the component or in a state.
+- `Menu.createHandle()` makes a handle: given to the root and to a `Menu.Trigger` written anywhere else in the page, it ties the two. Create it once, outside the component or in a state. Its type is `MenuHandle`. A `payload` given to the trigger reaches the menu through a function as its children: `{({ payload }) => …}`.
 - It opens on its own from the trigger; `open` and `onOpenChange` are there to control it.
 - A click, Enter, Space and the down arrow open it. The arrows move between the items, and from the last one back to the first; a disabled item is reached, but can't be run. Typing a letter jumps to the item that starts with it. Enter and Space run the item, `Escape` closes the menu, and the focus goes back to the trigger.
 - Running an item closes the menu, unless it has `closeOnClick={false}`.
@@ -136,9 +136,7 @@ const handle = Menu.createHandle();
 
 <Menu handle={handle}>
   <Menu.Content>
-    <Menu.Item onClick={rename}>
-      <Item.Label>Rename</Item.Label>
-    </Menu.Item>
+    <Menu.Item onClick={rename}>Rename</Menu.Item>
   </Menu.Content>
 </Menu>;
 ```

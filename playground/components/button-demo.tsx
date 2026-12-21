@@ -56,7 +56,13 @@ export const ButtonDemo = () => {
         title="Rendered as a link"
         description="With render, it is an anchor that looks the same as the button. Busy, it keeps the focus and Enter does not follow it."
       >
-        <Button render={<a href="#" />}>
+        <Button
+          id="button-link"
+          render={<a href="#button" />}
+          onClick={() =>
+            document.body.setAttribute("data-link-clicked", `${document.body.getAttribute("data-link-clicked") ?? ""}x`)
+          }
+        >
           <Button.Label>link</Button.Label>
         </Button>
         <Button busy id="button-busy-link" render={<a href="#followed" />}>

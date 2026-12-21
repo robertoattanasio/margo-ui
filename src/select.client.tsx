@@ -4,7 +4,7 @@ import { Select as BaseSelect } from "@base-ui/react/select";
 
 import type { SelectProps } from "./select.type.js";
 
-export const SelectClient = ({ busy = false, onOpenChange, onValueChange, ...rest }: SelectProps) => {
+export const SelectClient = ({ busy = false, readOnly = false, onOpenChange, onValueChange, ...rest }: SelectProps) => {
   const handleOpenChange = (open: boolean, eventDetails: BaseSelect.Root.OpenChangeEventDetails) => {
     if (busy && open) {
       eventDetails.cancel();
@@ -19,6 +19,11 @@ export const SelectClient = ({ busy = false, onOpenChange, onValueChange, ...res
   };
 
   return (
-    <BaseSelect.Root {...rest} readOnly={busy} onOpenChange={handleOpenChange} onValueChange={handleValueChange} />
+    <BaseSelect.Root
+      {...rest}
+      readOnly={readOnly || busy}
+      onOpenChange={handleOpenChange}
+      onValueChange={handleValueChange}
+    />
   );
 };

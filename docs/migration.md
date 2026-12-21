@@ -159,7 +159,7 @@ becomes
 ## ButtonGroup
 
 - The root is a toolbar, `role="toolbar"`: one stop in the tab order, with the arrows moving between the items. It was a `role="group"` with a tab stop on every item.
-- `pressed` defaults to `false`: `aria-pressed` is always set.
+- `aria-pressed` is always set. An item without `pressed` toggles on its own, from `defaultPressed`: pass `pressed`, `false` included, to keep it controlled.
 
 ## Button, ButtonIndex, ButtonMicro and Item
 

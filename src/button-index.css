@@ -53,7 +53,7 @@
 
   :where(.margo-button-index:focus-visible) {
     outline: 1px solid var(--margo-color-on-main);
-    outline-offset: 0.25rem;
+    outline-offset: 1px;
     color: var(--margo-color-on-main);
   }
 

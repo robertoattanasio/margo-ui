@@ -9,7 +9,9 @@ export const ButtonGroup = ({ className, ...rest }: ButtonGroupProps) => {
 };
 
 ButtonGroup.Item = ({
-  pressed = false,
+  pressed,
+  defaultPressed,
+  onPressedChange,
   disabled = false,
   busy = false,
   render,
@@ -21,7 +23,9 @@ ButtonGroup.Item = ({
       {...rest}
       disabled={disabled || busy}
       aria-busy={busy || undefined}
-      render={<Toggle pressed={pressed} render={render} />}
+      render={
+        <Toggle pressed={pressed} defaultPressed={defaultPressed} onPressedChange={onPressedChange} render={render} />
+      }
       className={join("margo-press margo-button-group-item", className)}
     />
   );

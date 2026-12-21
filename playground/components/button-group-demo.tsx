@@ -12,15 +12,25 @@ export const ButtonGroupDemo = () => {
       <Case title="Icons" description="Click an item: the pressed one has a primary border.">
         <Align />
       </Case>
+      <Case title="Not controlled" description="Without pressed, every item toggles on its own.">
+        <ButtonGroup aria-label="Format">
+          <ButtonGroup.Item id="group-free" defaultPressed>
+            <span>bold</span>
+          </ButtonGroup.Item>
+          <ButtonGroup.Item>
+            <span>italic</span>
+          </ButtonGroup.Item>
+        </ButtonGroup>
+      </Case>
       <Case title="Text" description="Every item is as wide as the widest one.">
         <ButtonGroup aria-label="Period">
           <ButtonGroup.Item pressed>
             <span>day</span>
           </ButtonGroup.Item>
-          <ButtonGroup.Item>
+          <ButtonGroup.Item pressed={false}>
             <span>week</span>
           </ButtonGroup.Item>
-          <ButtonGroup.Item>
+          <ButtonGroup.Item pressed={false}>
             <span>month</span>
           </ButtonGroup.Item>
         </ButtonGroup>
@@ -30,10 +40,10 @@ export const ButtonGroupDemo = () => {
           <ButtonGroup.Item pressed>
             <span style={{ textTransform: "uppercase" }}>day</span>
           </ButtonGroup.Item>
-          <ButtonGroup.Item>
+          <ButtonGroup.Item pressed={false}>
             <span style={{ textTransform: "uppercase" }}>week</span>
           </ButtonGroup.Item>
-          <ButtonGroup.Item>
+          <ButtonGroup.Item pressed={false}>
             <span style={{ textTransform: "uppercase" }}>month</span>
           </ButtonGroup.Item>
         </ButtonGroup>
@@ -43,7 +53,7 @@ export const ButtonGroupDemo = () => {
           <ButtonGroup.Item pressed disabled>
             <span>on</span>
           </ButtonGroup.Item>
-          <ButtonGroup.Item disabled>
+          <ButtonGroup.Item pressed={false} disabled>
             <span>off</span>
           </ButtonGroup.Item>
         </ButtonGroup>
@@ -57,7 +67,7 @@ export const ButtonGroupDemo = () => {
             <ButtonGroup.Item pressed>
               <span>a text much longer than the box that holds it</span>
             </ButtonGroup.Item>
-            <ButtonGroup.Item>
+            <ButtonGroup.Item pressed={false}>
               <span>short</span>
             </ButtonGroup.Item>
           </ButtonGroup>
@@ -68,7 +78,7 @@ export const ButtonGroupDemo = () => {
           <ButtonGroup.Item id="busy-group-item" pressed busy>
             <span>on</span>
           </ButtonGroup.Item>
-          <ButtonGroup.Item busy>
+          <ButtonGroup.Item pressed={false} busy>
             <span>off</span>
           </ButtonGroup.Item>
         </ButtonGroup>

@@ -62,6 +62,7 @@ export type {
   LayerCloseProps,
   LayerContentProps,
   LayerPopupProps,
+  LayerHandle,
   LayerProps,
   LayerTriggerProps,
 } from "./src/layer.type.js";
@@ -72,6 +73,7 @@ export type {
   PopoverCloseProps,
   PopoverContentProps,
   PopoverPlacement,
+  PopoverHandle,
   PopoverProps,
   PopoverTriggerProps,
 } from "./src/popover.type.js";
@@ -82,6 +84,7 @@ export type {
   MenuContentProps,
   MenuItemProps,
   MenuPlacement,
+  MenuHandle,
   MenuProps,
   MenuSeparatorProps,
   MenuTriggerProps,
@@ -109,7 +112,13 @@ export type { SliderProps } from "./src/slider.type.js";
 export type { SpinnerProps } from "./src/spinner.type.js";
 export type { TextAreaControlProps, TextAreaOwnProps, TextAreaProps } from "./src/text-area.type.js";
 export type { ToggleProps } from "./src/toggle.type.js";
-export type { TooltipContentProps, TooltipPlacement, TooltipProps, TooltipTriggerProps } from "./src/tooltip.type.js";
+export type {
+  TooltipContentProps,
+  TooltipHandle,
+  TooltipPlacement,
+  TooltipProps,
+  TooltipTriggerProps,
+} from "./src/tooltip.type.js";
 
 export type { BorderGlowPlacement, BorderGlowProps } from "./src/border-glow.type.js";
 export type { RippleProps } from "./src/ripple.type.js";

@@ -15,7 +15,7 @@ Layer(props: LayerProps): JSX.Element
 | `modal`                   | `boolean \| "trap-focus"`               |          | `true`  | `true`: focus is trapped, the page doesn't scroll and takes no pointer. `"trap-focus"`: only the focus is trapped. `false`: the page stays usable |
 | `disablePointerDismissal` | `boolean`                               |          | `false` | a click on the backdrop doesn't close it                                                                                                          |
 | `actionsRef`              | `RefObject<{ close, unmount }>`         |          |         | Base UI's imperative actions: `close()` closes it from code                                                                                       |
-| `handle`                  | `Layer.Handle`                          |          |         | a handle made with `Layer.createHandle()`, to open it from a trigger written elsewhere                                                            |
+| `handle`                  | `LayerHandle`                           |          |         | a handle made with `Layer.createHandle()`, to open it from a trigger written elsewhere                                                            |
 | `triggerId`               | `string \| null`                        |          |         | the `id` of the trigger it belongs to, when controlled with several triggers                                                                      |
 | `defaultTriggerId`        | `string \| null`                        |          |         | the same, next to `defaultOpen`                                                                                                                   |
 | `children`                | `ReactNode`                             |          |         | the parts                                                                                                                                         |
@@ -33,10 +33,10 @@ Layer(props: LayerProps): JSX.Element
 
 `Layer.Trigger` and `Layer.Close` take every prop of [Button](./button.md), `render` included. `Layer.Trigger` also takes:
 
-| Prop      | Type           | Required | Default |                                                                          |
-| --------- | -------------- | -------- | ------- | ------------------------------------------------------------------------ |
-| `handle`  | `Layer.Handle` |          |         | the handle of the layer it opens, when the trigger is written outside it |
-| `payload` | `unknown`      |          |         | a value handed to the layer when this trigger opens it                   |
+| Prop      | Type          | Required | Default |                                                                          |
+| --------- | ------------- | -------- | ------- | ------------------------------------------------------------------------ |
+| `handle`  | `LayerHandle` |          |         | the handle of the layer it opens, when the trigger is written outside it |
+| `payload` | `unknown`     |          |         | a value handed to the layer when this trigger opens it                   |
 
 `Layer.Content` takes:
 
@@ -74,7 +74,7 @@ The trigger also has `aria-haspopup="dialog"`, `aria-expanded` and `aria-control
 
 ## Behavior
 
-- `Layer.createHandle()` makes a handle: given to the root and to a `Layer.Trigger` written anywhere else in the page, it ties the two. Create it once, outside the component or in a state.
+- `Layer.createHandle()` makes a handle: given to the root and to a `Layer.Trigger` written anywhere else in the page, it ties the two. Create it once, outside the component or in a state. Its type is `LayerHandle`. A `payload` given to the trigger reaches the layer through a function as its children: `{({ payload }) => …}`.
 - Not controlled, `Layer.Trigger` opens it and `Layer.Close`, `Escape` or a click on the backdrop close it. Controlled, with `open` and `onOpenChange`, the same things ask and your state decides: any button of yours can open it too.
 - To keep it open until the user answers, set `disablePointerDismissal` and ignore `"escape-key"` in `onOpenChange`: see the second example.
 - Opening moves the focus inside, to the first element that can take it, and keeps it there. The page behind doesn't scroll and is hidden from assistive technology. Closing gives the focus back to the trigger.

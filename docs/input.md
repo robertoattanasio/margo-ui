@@ -57,7 +57,6 @@ It is on the box. `disabled` is read from `input:disabled` inside it, `busy` fro
 - The icon is a `1rem` square in the muted color, `on-main` while the box is hovered or the input focused.
 - Active, a `primary` border. On hover, an `on-main` border. With the input focused, a `1px` `on-main` outline around the box: on a text field the browser shows it after a click too.
 - Dimmed to 40% opacity and without pointer events when the input is disabled.
-- No client code of its own.
 
 Class: `margo-input`.
 

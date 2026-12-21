@@ -70,10 +70,10 @@
     display: block;
     overflow-x: clip;
     min-width: 0;
-    padding-inline: 0.125rem;
-    font-size: 0.875rem;
+    padding-inline: var(--margo-button-label-padding, 0.125rem);
+    font-size: var(--margo-button-label-size, 0.875rem);
     text-overflow: ellipsis;
-    text-transform: lowercase;
+    text-transform: var(--margo-button-label-transform, lowercase);
     white-space: nowrap;
     direction: ltr;
     text-box: trim-both cap alphabetic;

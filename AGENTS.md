@@ -84,7 +84,7 @@ Everything in code is in English.
 ### States
 
 - `disabled` is Base UI's: the `disabled` attribute on a native button, `aria-disabled` elsewhere, `data-disabled` on its own components.
-- `busy` is margo-ui's, on every interactive component: the same look, the same place in the tab order, no press and no change. It is `aria-busy="true"` plus what stops the change: `disabled` with `focusableWhenDisabled` on a button, `readOnly` on a control, a cancelled change where Base UI has neither. The CSS takes the pointer away and leaves the look alone.
+- `busy` is margo-ui's, on every interactive component: the same look, the same place in the tab order, no press and no change. It is `aria-busy="true"` plus what stops the change: `disabled` with `focusableWhenDisabled` on a button, `readOnly` on a control, a cancelled change where Base UI has neither. Select is the exception: Base UI gives its control no `aria-busy`, so a busy one is `aria-readonly`. The CSS takes the pointer away and leaves the look alone.
 - Every interactive component looks the same in the same state: hover is an `on-main` border, keyboard focus a `1px` `on-main` outline `1px` away and nothing else, active, checked and open a `primary` border, disabled 40% opacity.
 
 ## Styles

@@ -51,12 +51,13 @@ Icon and label sit in the order they are written. The label takes the space left
 
 ## Custom properties
 
-| Property                      | Default          |                                     |
-| ----------------------------- | ---------------- | ----------------------------------- |
-| `--margo-item-radius`         | `--margo-radius` | the radius of the row               |
-| `--margo-item-outline-offset` | `1px`            | the distance of the focus outline   |
-| `--margo-item-press-scale`    | `0.99`           | the scale while pressed             |
-| `--margo-item-chevron-rotate` | `-90deg`         | the rotation of the default chevron |
+| Property                        | Default          |                                      |
+| ------------------------------- | ---------------- | ------------------------------------ |
+| `--margo-item-radius`           | `--margo-radius` | the radius of the row                |
+| `--margo-item-outline-offset`   | `1px`            | the distance of the focus outline    |
+| `--margo-item-press-scale`      | `0.99`           | the scale while pressed              |
+| `--margo-item-chevron-rotate`   | `-90deg`         | the rotation of the default chevron  |
+| `--margo-item-chevron-duration` | `0s`             | the time the chevron takes to rotate |
 
 Set them on the item, or on a parent, to fit it into a container: [Collapsible](./collapsible.md) does it for its trigger.
 

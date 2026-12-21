@@ -14,7 +14,7 @@ Popover(props: PopoverProps): JSX.Element
 | `onOpenChangeComplete` | `(open: boolean) => void`               |          |         | called when the popover has finished opening or closing, transitions included                                                       |
 | `modal`                | `boolean \| "trap-focus"`               |          | `false` | `false`: the page stays usable. `true`: the page doesn't scroll and takes no pointer. `"trap-focus"`: only the focus is kept inside |
 | `actionsRef`           | `RefObject<{ close, unmount }>`         |          |         | Base UI's imperative actions: `close()` closes it from code                                                                         |
-| `handle`               | `Popover.Handle`                        |          |         | a handle made with `Popover.createHandle()`, to open it from a trigger written elsewhere                                            |
+| `handle`               | `PopoverHandle`                         |          |         | a handle made with `Popover.createHandle()`, to open it from a trigger written elsewhere                                            |
 | `triggerId`            | `string \| null`                        |          |         | the `id` of the trigger it belongs to, when controlled with several triggers                                                        |
 | `defaultTriggerId`     | `string \| null`                        |          |         | the same, next to `defaultOpen`                                                                                                     |
 | `children`             | `ReactNode`                             |          |         | the parts                                                                                                                           |
@@ -33,10 +33,10 @@ Types: `PopoverPlacement`, `PopoverAlign`.
 
 `Popover.Trigger` and `Popover.Close` take every prop of [Button](./button.md), `render` included. `Popover.Trigger` also takes:
 
-| Prop      | Type             | Required | Default |                                                                            |
-| --------- | ---------------- | -------- | ------- | -------------------------------------------------------------------------- |
-| `handle`  | `Popover.Handle` |          |         | the handle of the popover it opens, when the trigger is written outside it |
-| `payload` | `unknown`        |          |         | a value handed to the popover when this trigger opens it                   |
+| Prop      | Type            | Required | Default |                                                                            |
+| --------- | --------------- | -------- | ------- | -------------------------------------------------------------------------- |
+| `handle`  | `PopoverHandle` |          |         | the handle of the popover it opens, when the trigger is written outside it |
+| `payload` | `unknown`       |          |         | a value handed to the popover when this trigger opens it                   |
 
 `Popover.Content` takes:
 
@@ -69,7 +69,7 @@ The trigger also has `aria-haspopup="dialog"`, `aria-expanded` and `aria-control
 
 ## Behavior
 
-- `Popover.createHandle()` makes a handle: given to the root and to a `Popover.Trigger` written anywhere else in the page, it ties the two. Create it once, outside the component or in a state.
+- `Popover.createHandle()` makes a handle: given to the root and to a `Popover.Trigger` written anywhere else in the page, it ties the two. Create it once, outside the component or in a state. Its type is `PopoverHandle`. A `payload` given to the trigger reaches the popover through a function as its children: `{({ payload }) => …}`.
 - Not controlled, the trigger opens and closes it. Controlled, with `open` and `onOpenChange`, the same things ask and your state decides: any button of yours can open it too.
 - A click outside, `Escape`, a second click on the trigger, `Popover.Close` and the focus leaving it close it. To keep it open in one of those cases, ignore that `reason` in `onOpenChange`.
 - Opening moves the focus to the first element inside that can take it; closing gives it back to the trigger. The page stays usable while it is open.
