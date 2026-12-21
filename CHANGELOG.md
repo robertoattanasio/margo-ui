@@ -1,5 +1,23 @@
 # margo-ui
 
+## 10.0.2
+
+### Patch Changes
+
+- 752a02b: Docs: the rules for agents move to `AGENTS.md`, and the README links the contributing guide.
+- 85f31b6: Parts take the props of their rib-ui part and spread them on the element, as the roots do: `Button.Icon`, `Button.Label`, `Item.Icon`, `Input.Icon` and `Select.Icon` take `render`, `clickable` and every prop of their span; `Item.Label`, `ButtonIndex.Marker` and `ButtonIndex.Label` take `render` and every prop of their span. An `aria-label`, a `style`, a `title` or a `data-*` attribute written on a part now reaches the element.
+
+  The Parts section of every doc has the same shape: the table of the parts with a `Built on` column, then a table of props for each part or group of parts.
+
+- b1783c0: Select: the text starts at the same place as in Input. `base.css` no longer gives `select` a `text-indent` of 1px, left over from an old reset.
+- 78c7a02: The text-box trim is applied: `Button.Label`, `Item.Label`, the items of `ButtonGroup`, `Chip`, `ButtonIndex.Label` and `Tooltip.Content` are block boxes with `text-box: trim-both cap alphabetic`, so their text sits in the vertical center, lowercase or uppercase. A flex box ignored the trim.
+
+  Button and Chip never grow wider than their container: the label ends with an ellipsis. `Button.Label`, `Item.Label` and `Chip` clip with `overflow-x: clip`, so ascenders and descenders are no longer cut.
+
+  Chip has a `0.25rem` vertical padding, Tooltip a `0.25rem 0.5rem` padding. The items of ButtonGroup no longer scale down when pressed.
+
+  `base.css` removes the margin of `blockquote` and `p`, lets form controls inherit font, letter spacing and color, and resets the margin, padding, border and background of `button`.
+
 ## 10.0.1
 
 ### Patch Changes
