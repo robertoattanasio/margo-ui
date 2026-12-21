@@ -1,12 +1,24 @@
-import { Tooltip as RibTooltip } from "rib-ui";
+import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 
 import { join } from "./join.helper.js";
-import type { TooltipContentProps, TooltipProps } from "./tooltip.type.js";
+import type { TooltipContentProps, TooltipProps, TooltipTriggerProps } from "./tooltip.type.js";
 
-export const Tooltip = ({ className, ...rest }: TooltipProps) => {
-  return <RibTooltip {...rest} className={join("margo-tooltip", className)} />;
+export const Tooltip = (props: TooltipProps) => {
+  return <BaseTooltip.Root {...props} />;
 };
 
-Tooltip.Content = ({ className, ...rest }: TooltipContentProps) => {
-  return <RibTooltip.Content {...rest} className={join("margo-tooltip-content", className)} />;
+Tooltip.Trigger = ({ delay = 400, className, ...rest }: TooltipTriggerProps) => {
+  return <BaseTooltip.Trigger {...rest} delay={delay} className={join("margo-tooltip-trigger", className)} />;
+};
+
+Tooltip.createHandle = BaseTooltip.createHandle;
+
+Tooltip.Content = ({ placement = "top", className, ...rest }: TooltipContentProps) => {
+  return (
+    <BaseTooltip.Portal>
+      <BaseTooltip.Positioner side={placement} sideOffset={6} className="margo-tooltip">
+        <BaseTooltip.Popup {...rest} className={join("margo-tooltip-content", className)} />
+      </BaseTooltip.Positioner>
+    </BaseTooltip.Portal>
+  );
 };

@@ -1,6 +1,27 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
-@import "rib-ui/layer.css";
+@import "./button.css";
+
+@layer components.core {
+  :where(.margo-layer-backdrop) {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+  }
+
+  :where(.margo-layer) {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    overflow: clip;
+    place-items: center;
+  }
+
+  :where(.margo-layer > *) {
+    outline-style: none;
+  }
+}
 
 @layer components.margo {
   :where(.margo-layer) {
@@ -8,33 +29,26 @@
   }
 
   :where(.margo-layer > *:not([data-margo-travel])) {
-    opacity: 0;
     transition: opacity 450ms cubic-bezier(0.32, 0.72, 0, 1);
   }
 
-  :where(.margo-layer[data-layer-open] > *:not([data-margo-travel])) {
-    opacity: 1;
+  :where(.margo-layer > *:not([data-margo-travel]):is([data-starting-style], [data-ending-style])) {
+    opacity: 0;
   }
 
-  :where(.margo-layer)::backdrop {
+  :where(.margo-layer-backdrop) {
     background-color: rgb(0 0 0 / 0.5);
-    opacity: 0;
     backdrop-filter: blur(4px);
     transition: opacity 450ms cubic-bezier(0.32, 0.72, 0, 1);
   }
 
-  :where(.margo-layer[data-layer-open])::backdrop {
-    opacity: 1;
+  :where(.margo-layer-backdrop:is([data-starting-style], [data-ending-style])) {
+    opacity: 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :where(.margo-layer, .margo-layer > *:not([data-margo-travel])),
-    :where(.margo-layer)::backdrop {
+    :where(.margo-layer > *:not([data-margo-travel]), .margo-layer-backdrop) {
       transition-duration: 1ms;
     }
   }
-}
-
-html:has(.margo-layer[data-layer-open]) {
-  overflow: clip;
 }

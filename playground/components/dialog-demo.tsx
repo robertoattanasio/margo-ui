@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { Button, Dialog, Header, Layer } from "../../index.js";
 import { Case } from "./case.js";
 import { Section } from "./section.js";
@@ -15,29 +13,27 @@ export const DialogDemo = () => {
 };
 
 const Confirm = () => {
-  const [open, setOpen] = useState(false);
-
   return (
-    <>
-      <Button onClick={() => setOpen(true)}>
+    <Layer>
+      <Layer.Trigger id="dialog-open">
         <Button.Label>open</Button.Label>
-      </Button>
-      <Layer open={open} onClose={() => setOpen(false)}>
-        <Dialog role="document" aria-labelledby="dialog-title">
+      </Layer.Trigger>
+      <Layer.Content>
+        <Dialog aria-labelledby="dialog-title">
           <Header>
             <Header.Title id="dialog-title">Delete project</Header.Title>
           </Header>
           <Dialog.Body>This can&apos;t be undone.</Dialog.Body>
           <Dialog.Footer>
-            <Button onClick={() => setOpen(false)}>
+            <Layer.Close>
               <Button.Label>cancel</Button.Label>
-            </Button>
-            <Button active onClick={() => setOpen(false)}>
+            </Layer.Close>
+            <Layer.Close active>
               <Button.Label>delete</Button.Label>
-            </Button>
+            </Layer.Close>
           </Dialog.Footer>
         </Dialog>
-      </Layer>
-    </>
+      </Layer.Content>
+    </Layer>
   );
 };

@@ -1,6 +1,35 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
-@import "rib-ui/input.css";
+@layer components.core {
+  :where(.margo-input) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    cursor: text;
+  }
+
+  :where(.margo-input-control) {
+    min-width: 0;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    outline-style: none;
+  }
+
+  :where(.margo-input-icon) {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  :where(.margo-input:has(input:disabled, input[aria-busy="true"])) {
+    cursor: default;
+    pointer-events: none;
+  }
+}
 
 @layer components.margo {
   :where(.margo-input) {
@@ -24,7 +53,6 @@
   }
 
   :where(.margo-input:focus-within) {
-    border-color: var(--margo-color-primary);
     color: var(--margo-color-on-main);
   }
 
@@ -33,6 +61,11 @@
       border-color: var(--margo-color-on-main);
       color: var(--margo-color-on-main);
     }
+  }
+
+  :where(.margo-input:has(:focus-visible)) {
+    outline: 1px solid var(--margo-color-on-main);
+    outline-offset: 1px;
   }
 
   :where(.margo-input:has(input:disabled)) {

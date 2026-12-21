@@ -1,15 +1,11 @@
-import type {
-  ButtonIconProps as RibButtonIconProps,
-  ButtonLabelProps as RibButtonLabelProps,
-  ButtonProps as RibButtonProps,
-} from "rib-ui";
+import type { PressIconProps, PressLabelProps, PressProps } from "./press.type.js";
 
 export type ButtonOwnProps = {
   active?: boolean;
 };
 
-export type ButtonProps = RibButtonProps & ButtonOwnProps;
+export type ButtonProps = PressProps & ButtonOwnProps;
 
-export type ButtonIconProps = RibButtonIconProps;
+export type ButtonIconProps = PressIconProps;
 
-export type ButtonLabelProps = RibButtonLabelProps;
+export type ButtonLabelProps = PressLabelProps;

@@ -1,5 +1,15 @@
-import type { ButtonGroupItemProps as RibButtonGroupItemProps, ButtonGroupProps as RibButtonGroupProps } from "rib-ui";
+import type { Toggle } from "@base-ui/react/toggle";
+import type { Toolbar } from "@base-ui/react/toolbar";
+import type { ComponentProps } from "react";
 
-export type ButtonGroupProps = RibButtonGroupProps;
+import type { MargoBusyProps, MargoProps } from "./base.type.js";
 
-export type ButtonGroupItemProps = RibButtonGroupItemProps;
+export type ButtonGroupProps = Omit<Toolbar.Root.Props, "className" | "render" | "orientation"> &
+  MargoProps & { className?: string };
+
+export type ButtonGroupItemProps = ComponentProps<"button"> &
+  MargoBusyProps & {
+    pressed?: boolean;
+    defaultPressed?: boolean;
+    onPressedChange?: (pressed: boolean, eventDetails: Toggle.ChangeEventDetails) => void;
+  };

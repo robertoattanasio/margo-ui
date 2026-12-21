@@ -4,7 +4,7 @@ import { Section } from "./section.js";
 
 export const CheckboxDemo = () => {
   return (
-    <Section title="Checkbox" description="A native checkbox, styled, with an indeterminate state.">
+    <Section title="Checkbox" description="A checkbox with an indeterminate state.">
       <Case title="Values" description="Unchecked, checked with a tick, indeterminate with a bar.">
         <Checkbox aria-label="Unchecked" />
         <Checkbox aria-label="Checked" defaultChecked />
@@ -13,6 +13,9 @@ export const CheckboxDemo = () => {
       <Case title="Disabled" description="Dimmed, in any value.">
         <Checkbox aria-label="Disabled" disabled />
         <Checkbox aria-label="Disabled checked" disabled defaultChecked />
+      </Case>
+      <Case title="Busy" description="It looks the same and keeps the focus, but its value cannot change.">
+        <Checkbox id="busy-checkbox" aria-label="Busy" busy defaultChecked />
       </Case>
       <Case
         title="With a label"

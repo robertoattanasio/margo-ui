@@ -1,6 +1,30 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
-@import "rib-ui/text-area.css";
+@layer components.core {
+  :where(.margo-text-area) {
+    display: inline-flex;
+    align-items: stretch;
+    cursor: text;
+  }
+
+  :where(.margo-text-area-control) {
+    min-width: 0;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    outline-style: none;
+    field-sizing: content;
+  }
+
+  :where(.margo-text-area:has(textarea:disabled, textarea[aria-busy="true"])) {
+    cursor: default;
+    pointer-events: none;
+  }
+}
 
 @layer components.margo {
   :where(.margo-text-area) {
@@ -20,7 +44,6 @@
   }
 
   :where(.margo-text-area:focus-within) {
-    border-color: var(--margo-color-primary);
     color: var(--margo-color-on-main);
   }
 
@@ -34,6 +57,11 @@
     :where(.dark .margo-text-area:hover) {
       box-shadow: 0 2px 3px -2px rgb(0 0 0 / 0.5);
     }
+  }
+
+  :where(.margo-text-area:has(:focus-visible)) {
+    outline: 1px solid var(--margo-color-on-main);
+    outline-offset: 1px;
   }
 
   :where(.margo-text-area:has(textarea:disabled)) {

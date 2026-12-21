@@ -1,11 +1,12 @@
 {
   "name": "margo-ui",
   "version": "10.0.2",
-  "description": "Margo UI is a React component kit in plain CSS, with compound components and styles your own classes always override.",
+  "description": "Margo UI is a React component kit in plain CSS, built on Base UI, with compound components and styles your own classes always override.",
   "keywords": [
     "react",
     "ui",
     "components",
+    "base-ui",
     "design-system",
     "typescript",
     "css"
@@ -46,6 +47,7 @@
       "default": "./dist/index.js"
     },
     "./css": "./margo.css",
+    "./accordion.css": "./src/accordion.css",
     "./blockquote.css": "./src/blockquote.css",
     "./button-group.css": "./src/button-group.css",
     "./button-index.css": "./src/button-index.css",
@@ -56,14 +58,17 @@
     "./checkbox.css": "./src/checkbox.css",
     "./chip.css": "./src/chip.css",
     "./code.css": "./src/code.css",
+    "./collapsible.css": "./src/collapsible.css",
     "./dialog.css": "./src/dialog.css",
     "./header.css": "./src/header.css",
     "./input.css": "./src/input.css",
     "./item.css": "./src/item.css",
     "./label.css": "./src/label.css",
     "./layer.css": "./src/layer.css",
+    "./menu.css": "./src/menu.css",
     "./popover.css": "./src/popover.css",
     "./progress-bar.css": "./src/progress-bar.css",
+    "./radio.css": "./src/radio.css",
     "./select.css": "./src/select.css",
     "./sheet.css": "./src/sheet.css",
     "./slider.css": "./src/slider.css",
@@ -91,8 +96,8 @@
   },
   "prettier": "@robertoattanasio/tools/prettier",
   "dependencies": {
-    "react-renderable": "^2.0.0",
-    "rib-ui": "^0.4.0"
+    "@base-ui/react": "^1.10.0",
+    "react-renderable": "^2.0.0"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -103,6 +108,7 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "outgrid": "^2.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "vite": "^8.4.4"

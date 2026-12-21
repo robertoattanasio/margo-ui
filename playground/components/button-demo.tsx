@@ -31,7 +31,7 @@ export const ButtonDemo = () => {
       </Case>
       <Case
         title="States"
-        description="Active has a primary border. Disabled is dimmed. Not clickable looks normal but ignores the pointer and the keyboard."
+        description="Active has a primary border. Disabled is dimmed. Busy looks the same and keeps the focus, but ignores clicks. Rendered as a div it is only a look: it ignores the pointer and the keyboard."
       >
         <Button active>
           <Button.Label>active</Button.Label>
@@ -39,13 +39,34 @@ export const ButtonDemo = () => {
         <Button disabled>
           <Button.Label>disabled</Button.Label>
         </Button>
-        <Button clickable={false}>
-          <Button.Label>not clickable</Button.Label>
+        <Button busy onClick={() => document.body.setAttribute("data-busy-clicked", "")}>
+          <Button.Label>busy</Button.Label>
+        </Button>
+        <Button busy active>
+          <Button.Label>busy active</Button.Label>
+        </Button>
+        <Button busy disabled>
+          <Button.Label>busy disabled</Button.Label>
+        </Button>
+        <Button render={<div />}>
+          <Button.Label>only a look</Button.Label>
         </Button>
       </Case>
-      <Case title="Rendered as a link" description="With render, it is an anchor that looks the same as the button.">
-        <Button render={<a href="#" />}>
+      <Case
+        title="Rendered as a link"
+        description="With render, it is an anchor that looks the same as the button. Busy, it keeps the focus and Enter does not follow it."
+      >
+        <Button
+          id="button-link"
+          render={<a href="#button" />}
+          onClick={() =>
+            document.body.setAttribute("data-link-clicked", `${document.body.getAttribute("data-link-clicked") ?? ""}x`)
+          }
+        >
           <Button.Label>link</Button.Label>
+        </Button>
+        <Button busy id="button-busy-link" render={<a href="#followed" />}>
+          <Button.Label>busy link</Button.Label>
         </Button>
       </Case>
       <Case title="Uppercase" description="The label forced to uppercase by the consumer: the text must stay centered.">

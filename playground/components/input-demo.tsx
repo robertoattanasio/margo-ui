@@ -59,6 +59,11 @@ export const InputDemo = () => {
           </Input>
         </Narrow>
       </Case>
+      <Case title="Busy" description="It looks the same and keeps the focus, but its value cannot change.">
+        <Input>
+          <Input.Control id="busy-input" aria-label="Busy" defaultValue="Busy" busy />
+        </Input>
+      </Case>
     </Section>
   );
 };

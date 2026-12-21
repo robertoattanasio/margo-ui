@@ -1,6 +1,14 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
-@import "rib-ui/progress.css";
+@layer components.core {
+  :where(.margo-progress-bar) {
+    overflow: clip;
+  }
+
+  :where(.margo-progress-bar-indicator) {
+    block-size: 100%;
+  }
+}
 
 @layer components.margo {
   :where(.margo-progress-bar) {
@@ -11,14 +19,12 @@
     background: var(--margo-progress-bar-fill);
   }
 
-  :where(
-    .margo-progress-bar:not([data-progress-indeterminate])[data-margo-animate="true"] > .margo-progress-bar-indicator
-  ) {
-    transition: inline-size 300ms ease-out;
+  :where(.margo-progress-bar:not([data-indeterminate])[data-margo-animate="true"] > .margo-progress-bar-indicator) {
+    transition: width 300ms ease-out;
     transition-delay: var(--margo-progress-bar-delay, 0ms);
   }
 
-  :where(.margo-progress-bar[data-progress-indeterminate] > .margo-progress-bar-indicator) {
+  :where(.margo-progress-bar[data-indeterminate] > .margo-progress-bar-indicator) {
     inline-size: 50%;
     animation: margo-progress-bar-indeterminate 800ms ease-in-out infinite;
     animation-delay: var(--margo-progress-bar-delay, 0ms);

@@ -1,10 +1,10 @@
-import { Button as RibButton, renderElement } from "rib-ui";
-
 import type { ButtonIndexLabelProps, ButtonIndexMarkerProps, ButtonIndexProps } from "./button-index.type.js";
 import { join } from "./join.helper.js";
+import { Press } from "./press.js";
+import { renderElement } from "./render.helper.js";
 
 export const ButtonIndex = ({ active = false, className, ...rest }: ButtonIndexProps) => {
-  return <RibButton {...rest} data-margo-active={active} className={join("margo-button-index", className)} />;
+  return <Press {...rest} data-margo-active={active} className={join("margo-button-index", className)} />;
 };
 
 ButtonIndex.Marker = ({ render, className, ...rest }: ButtonIndexMarkerProps) => {

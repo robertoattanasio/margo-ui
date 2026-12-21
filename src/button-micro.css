@@ -1,6 +1,6 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
-@import "rib-ui/button.css";
+@import "./press.css";
 
 @layer components.margo {
   :where(.margo-button-micro) {
@@ -26,11 +26,13 @@
   }
 
   :where(.margo-button-micro:focus-visible) {
+    outline: 1px solid var(--margo-color-on-main);
+    outline-offset: 1px;
     color: var(--margo-color-on-main);
   }
 
   :where(.margo-button-micro:disabled),
-  :where(.margo-button-micro[aria-disabled="true"]) {
+  :where(.margo-button-micro[aria-disabled="true"]:not([aria-busy="true"])) {
     opacity: 0.4;
   }
 }

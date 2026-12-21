@@ -24,6 +24,7 @@ Label(props: LabelProps): JSX.Element
 
 - Small muted uppercase text, spaced out, on one line that ends with an ellipsis.
 - Spaced, it gets `0.875rem` of indent on the left and `0.25rem` below.
+- Point it at a control with `htmlFor` and the control's `id`: an `Input.Control`, a `TextArea.Control`, a `Select.Control`, a [Checkbox](./checkbox.md), a [Toggle](./toggle.md) or a [Radio](./radio.md). A click on the label then focuses the field, or toggles the control.
 - Disabled, it is dimmed to 40% opacity. It's only a look: the field it names is disabled on its own.
 - No client code: it works from Server Components.
 

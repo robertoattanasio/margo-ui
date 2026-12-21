@@ -15,8 +15,6 @@ export const Section = ({
         display: "flex",
         flexDirection: "column",
         gap: "2rem",
-        paddingBlock: "2.5rem",
-        borderTop: "var(--margo-border) solid var(--margo-color-border)",
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: "0.375rem" }}>

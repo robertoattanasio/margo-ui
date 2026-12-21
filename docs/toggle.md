@@ -1,49 +1,74 @@
 # Toggle
 
-A switch: a native checkbox with `role="switch"`, a track and a thumb. Built on rib-ui's `Toggle`, with all its parts.
+A switch: a track and a thumb that slides. Built on Base UI's `Switch`.
 
 ```ts
 Toggle(props: ToggleProps): JSX.Element
 ```
 
-| Prop        | Type                                                 | Required | Default                                   |                                                           |
-| ----------- | ---------------------------------------------------- | -------- | ----------------------------------------- | --------------------------------------------------------- |
-| `clickable` | `boolean`                                            |          | `true`                                    | `false` makes it non-interactive and out of the tab order |
-| `render`    | `ReactElement`                                       |          | `<input type="checkbox" role="switch" />` | the element to render in place of the input               |
-| `className` | `string`                                             |          |                                           | on the root, next to `margo-toggle`                       |
-| `style`     | `CSSProperties`                                      |          |                                           | on the root                                               |
-| `...rest`   | `ComponentProps<"input">`, without `type` and `role` |          |                                           | spread on the native input, `ref` included                |
+| Prop              | Type                                        | Required | Default |                                                                |
+| ----------------- | ------------------------------------------- | -------- | ------- | -------------------------------------------------------------- |
+| `checked`         | `boolean`                                   |          |         | whether it is on, when controlled                              |
+| `defaultChecked`  | `boolean`                                   |          | `false` | whether it starts on, when not controlled                      |
+| `onCheckedChange` | `(checked: boolean, eventDetails) => void`  |          |         | called when it is switched on or off                           |
+| `disabled`        | `boolean`                                   |          | `false` | dimmed, not interactive and out of the tab order               |
+| `busy`            | `boolean`                                   |          | `false` | looks the same and keeps the focus, but its value can't change |
+| `readOnly`        | `boolean`                                   |          | `false` | its value can't change; `busy` sets it too                     |
+| `required`        | `boolean`                                   |          | `false` | must be on before its form is sent                             |
+| `name`            | `string`                                    |          |         | the name it is sent with in a form                             |
+| `value`           | `string`                                    |          |         | the value sent when on; the browser's default is `"on"`        |
+| `uncheckedValue`  | `string`                                    |          |         | the value sent when off; left out, nothing is sent             |
+| `form`            | `string`                                    |          |         | the `id` of the form that owns it, when it is rendered outside |
+| `id`              | `string`                                    |          |         | on the button: point a `Label` at it with `htmlFor`            |
+| `inputRef`        | `Ref<HTMLInputElement>`                     |          |         | a ref to the hidden input                                      |
+| `className`       | `string`                                    |          |         | on the root, next to `margo-toggle`                            |
+| `style`           | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state                      |
+| `...rest`         | `ComponentProps<"button">`                  |          |         | spread on the root, `aria-label` and `ref` included            |
+
+`eventDetails` is Base UI's: it carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change.
 
 ## Structure
 
-| Element                   | Class                | rib-ui part      |
-| ------------------------- | -------------------- | ---------------- |
-| `<label>`                 | `margo-toggle`       | `Toggle`         |
-| `<input type="checkbox">` |                      | `Toggle.Control` |
-| `<span>`, the track       | `margo-toggle-track` | `Toggle.Track`   |
-| `<span>`, the knob        | `margo-toggle-thumb` | `Toggle.Thumb`   |
+| Element                   | Class                | Base UI part       |
+| ------------------------- | -------------------- | ------------------ |
+| `<button role="switch">`  | `margo-toggle`       | `Switch.Root`      |
+| `<span>`, the track       | `margo-toggle-track` |                    |
+| `<span>`, the thumb       | `margo-toggle-thumb` | `Switch.Thumb`     |
+| `<input type="checkbox">` |                      | written by Base UI |
 
-The input is visually hidden but focusable, with `data-toggle-control`; the states are read on the root with `:has()`. The track has `aria-hidden`.
+The input comes right after the button, hidden and out of the tab order: it is there for forms.
+
+## Data attributes
+
+| Attribute        |                                |
+| ---------------- | ------------------------------ |
+| `data-checked`   | present when on                |
+| `data-unchecked` | present when off               |
+| `data-disabled`  | present when disabled          |
+| `data-readonly`  | present when read-only or busy |
+| `data-required`  | present when required          |
+
+They are on the root and on the thumb. The root also has `aria-checked`. `busy` is read from `[aria-busy="true"]`.
 
 ## Behavior
 
-- Controlled or uncontrolled like the native checkbox.
-- The track is `2.25rem` by `1.25rem`, round, with a `border` token wide border; the knob is a circle in `on-main`.
-- When checked, the border and the knob turn `--margo-color-primary`.
-- The knob slides in 160ms: rib-ui moves it with `translate`, Margo UI sets the duration.
-- On hover, an `on-main` border. On keyboard focus, a primary border and a `1px` `on-main` outline.
-- The track scales down to 92% while pressed, unless disabled.
-- Dimmed to 40% opacity when disabled; rib-ui takes away its pointer events, and those of `clickable={false}`.
+- Controlled with `checked` and `onCheckedChange`, or not controlled with `defaultChecked`.
+- A click, Space, Enter and a click on its `Label` switch it. It has no text of its own: name it with `aria-label`, or with a [Label](./label.md) pointing at its `id`.
+- `busy` leaves it in the tab order and takes away the pointer and the change: its value stays what it is.
+- The track is `2.25rem` by `1.25rem`, round, with a `border` token wide border; the thumb is a circle in `on-main`.
+- When on, the border and the thumb turn `primary`.
+- The thumb slides to the other end in 160ms. Its travel is computed from the width of the track, so a wider track needs nothing else, and it mirrors in a right-to-left page.
+- On hover, an `on-main` border. On keyboard focus, a `1px` `on-main` outline around the track.
+- The track scales down to 92% while pressed, unless busy.
+- Dimmed to 40% opacity and without pointer events when disabled.
 - Its transitions drop to `1ms` under `prefers-reduced-motion: reduce`.
-- The root is already a `<label>`: name it with `aria-label`, or point a `Label` at its input with `htmlFor` and `id`.
-- Removed in 9.0: `--margo-toggle-travel`. rib-ui computes the travel from the width of the track.
 
 Class: `margo-toggle`.
 
-Stylesheet: `margo-ui/toggle.css`, which brings `rib-ui/toggle.css`.
+Stylesheet: `margo-ui/toggle.css`, which imports no other stylesheet.
 
 ## Example
 
 ```tsx
-<Toggle checked={dark} onChange={(event) => setDark(event.target.checked)} aria-label="Dark mode" />
+<Toggle checked={dark} onCheckedChange={setDark} aria-label="Dark mode" />
 ```

@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
-import type { RibProps } from "rib-ui";
 
-export type CardProps = ComponentProps<"div"> & Pick<RibProps, "render">;
+import type { MargoProps } from "./base.type.js";
+
+export type CardProps = ComponentProps<"div"> & MargoProps;

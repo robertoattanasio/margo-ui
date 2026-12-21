@@ -1,6 +1,6 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
-@import "rib-ui/button.css";
+@import "./press.css";
 
 @layer components.margo {
   :where(.margo-button-index) {
@@ -12,7 +12,8 @@
     font-size: 0.75rem;
     outline-style: none;
     text-decoration-line: none;
-    padding: 0;
+    padding-block: 0.5rem;
+    padding-inline: 0;
     border-style: none;
     background-color: transparent;
   }
@@ -51,6 +52,8 @@
   }
 
   :where(.margo-button-index:focus-visible) {
+    outline: 1px solid var(--margo-color-on-main);
+    outline-offset: 1px;
     color: var(--margo-color-on-main);
   }
 
@@ -59,7 +62,7 @@
   }
 
   :where(.margo-button-index:disabled),
-  :where(.margo-button-index[aria-disabled="true"]) {
+  :where(.margo-button-index[aria-disabled="true"]:not([aria-busy="true"])) {
     opacity: 0.4;
   }
 }

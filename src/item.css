@@ -1,6 +1,6 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
-@import "rib-ui/button.css";
+@import "./press.css";
 @import "./ripple.css";
 
 @layer components.margo {
@@ -13,7 +13,7 @@
     gap: 0.25rem;
     padding-inline: 0.75rem;
     border: var(--margo-border) solid transparent;
-    border-radius: var(--margo-radius);
+    border-radius: var(--margo-item-radius, var(--margo-radius));
     background-color: var(--margo-color-surface);
     color: var(--margo-color-muted);
     font-size: 0.875rem;
@@ -39,17 +39,16 @@
   }
 
   :where(.margo-item:focus-visible) {
-    border-color: var(--margo-color-primary);
     outline: 1px solid var(--margo-color-on-main);
-    outline-offset: 1px;
+    outline-offset: var(--margo-item-outline-offset, 1px);
   }
 
-  :where(.margo-item:active) {
-    scale: 0.99;
+  :where(.margo-item:active:not([aria-busy="true"])) {
+    scale: var(--margo-item-press-scale, 0.99);
   }
 
   :where(.margo-item:disabled),
-  :where(.margo-item[aria-disabled="true"]) {
+  :where(.margo-item[aria-disabled="true"]:not([aria-busy="true"])) {
     opacity: 0.4;
     pointer-events: none;
   }
@@ -65,7 +64,8 @@
 
   :where(.margo-item-chevron) {
     font-size: 1.125rem;
-    rotate: -90deg;
+    rotate: var(--margo-item-chevron-rotate, -90deg);
+    transition: rotate var(--margo-item-chevron-duration, 0s) cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   :where(.margo-item-label) {

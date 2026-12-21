@@ -1,4 +1,4 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
 @layer components.margo {
   :where(.margo-card) {
@@ -15,7 +15,6 @@
   }
 
   :where(.margo-card:focus-visible) {
-    border-color: var(--margo-color-primary);
     outline: 1px solid var(--margo-color-on-main);
     outline-offset: 1px;
   }

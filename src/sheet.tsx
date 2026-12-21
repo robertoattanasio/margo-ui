@@ -1,23 +1,32 @@
-import { renderElement } from "rib-ui";
+import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 
 import { join } from "./join.helper.js";
+import { renderElement } from "./render.helper.js";
 import type { SheetBodyProps, SheetFooterProps, SheetProps } from "./sheet.type.js";
 
-export const Sheet = ({ render, placement = "right", className, ...rest }: SheetProps) =>
-  renderElement({
+export const Sheet = ({ placement = "right", className, ...rest }: SheetProps) => {
+  return (
+    <BaseDialog.Popup
+      {...rest}
+      data-margo-placement={placement}
+      data-margo-travel
+      className={join("margo-sheet", className)}
+    />
+  );
+};
+
+Sheet.Body = ({ render, className, ...rest }: SheetBodyProps) => {
+  return renderElement({
     render,
     fallback: <div />,
-    props: {
-      "data-margo-placement": placement,
-      "data-margo-travel": true,
-      "data-layer-exit": "",
-      className: join("margo-sheet", className),
-      ...rest,
-    },
+    props: { className: join("margo-sheet-body", className), ...rest },
   });
+};
 
-Sheet.Body = ({ render, className, ...rest }: SheetBodyProps) =>
-  renderElement({ render, fallback: <div />, props: { className: join("margo-sheet-body", className), ...rest } });
-
-Sheet.Footer = ({ render, className, ...rest }: SheetFooterProps) =>
-  renderElement({ render, fallback: <div />, props: { className: join("margo-sheet-footer", className), ...rest } });
+Sheet.Footer = ({ render, className, ...rest }: SheetFooterProps) => {
+  return renderElement({
+    render,
+    fallback: <div />,
+    props: { className: join("margo-sheet-footer", className), ...rest },
+  });
+};

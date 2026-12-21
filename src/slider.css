@@ -1,6 +1,26 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
-@import "rib-ui/slider.css";
+@layer components.core {
+  :where(.margo-slider-control) {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(.margo-slider-track) {
+    position: relative;
+    flex: 1;
+  }
+
+  :where(.margo-slider:is([data-disabled], [aria-busy="true"]) .margo-slider-control) {
+    cursor: auto;
+    pointer-events: none;
+  }
+}
 
 @layer components.margo {
   :where(.margo-slider) {
@@ -11,54 +31,34 @@
     --margo-slider-thumb-shadow: 0 2px 3px -1px rgb(220 220 220 / 0.6);
     --margo-slider-thumb-size: 1rem;
     --margo-slider-track-size: 0.25rem;
-
     width: 100%;
-    height: 1.25rem;
     flex: none;
-    background-color: transparent;
     color: var(--margo-color-on-main);
-    cursor: pointer;
-    outline-style: none;
-    user-select: none;
-    appearance: none;
   }
 
   :where(.dark .margo-slider) {
     --margo-slider-thumb-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.5);
   }
 
-  :where(.margo-slider:disabled) {
-    opacity: 0.4;
-    cursor: auto;
+  :where(.margo-slider-control) {
+    height: 1.25rem;
+    padding-inline: calc(var(--margo-slider-thumb-size) / 2);
   }
 
-  :where(.margo-slider)::-webkit-slider-runnable-track {
-    block-size: var(--margo-slider-track-size);
-    border-radius: 9999px;
-    background: linear-gradient(
-      to right,
-      var(--margo-slider-fill) var(--rib-slider-value),
-      var(--margo-slider-track) var(--rib-slider-value)
-    );
-  }
-
-  :where(.margo-slider)::-moz-range-track {
-    block-size: var(--margo-slider-track-size);
+  :where(.margo-slider-track) {
+    height: var(--margo-slider-track-size);
     border-radius: 9999px;
     background: var(--margo-slider-track);
   }
 
-  :where(.margo-slider)::-moz-range-progress {
-    block-size: var(--margo-slider-track-size);
+  :where(.margo-slider-indicator) {
     border-radius: 9999px;
     background: var(--margo-slider-fill);
   }
 
-  :where(.margo-slider)::-webkit-slider-thumb {
-    appearance: none;
-    inline-size: var(--margo-slider-thumb-size);
-    block-size: var(--margo-slider-thumb-size);
-    margin-block-start: calc((var(--margo-slider-track-size) - var(--margo-slider-thumb-size)) / 2);
+  :where(.margo-slider-thumb) {
+    width: var(--margo-slider-thumb-size);
+    height: var(--margo-slider-thumb-size);
     border: var(--margo-border) solid var(--margo-slider-thumb-border);
     border-radius: 9999px;
     background-color: var(--margo-slider-thumb);
@@ -66,32 +66,22 @@
     transition: scale 120ms ease-out;
   }
 
-  :where(.margo-slider)::-moz-range-thumb {
-    inline-size: var(--margo-slider-thumb-size);
-    block-size: var(--margo-slider-thumb-size);
-    box-sizing: border-box;
-    border: var(--margo-border) solid var(--margo-slider-thumb-border);
-    border-radius: 9999px;
-    background-color: var(--margo-slider-thumb);
-    box-shadow: var(--margo-slider-thumb-shadow);
-    transition: scale 120ms ease-out;
+  @media (hover: hover) {
+    :where(.margo-slider-control:hover .margo-slider-thumb) {
+      border-color: var(--margo-color-on-main);
+    }
   }
 
-  :where(.margo-slider:enabled:active)::-webkit-slider-thumb {
-    scale: 0.92;
-  }
-
-  :where(.margo-slider:enabled:active)::-moz-range-thumb {
-    scale: 0.92;
-  }
-
-  :where(.margo-slider:focus-visible)::-webkit-slider-thumb {
-    outline: var(--margo-border) solid var(--margo-color-on-main);
+  :where(.margo-slider-thumb:has(:focus-visible)) {
+    outline: 1px solid var(--margo-color-on-main);
     outline-offset: 1px;
   }
 
-  :where(.margo-slider:focus-visible)::-moz-range-thumb {
-    outline: var(--margo-border) solid var(--margo-color-on-main);
-    outline-offset: 1px;
+  :where(.margo-slider[data-dragging] .margo-slider-thumb) {
+    scale: 0.92;
+  }
+
+  :where(.margo-slider[data-disabled]) {
+    opacity: 0.4;
   }
 }

@@ -1,3 +1,8 @@
-import type { SliderProps as RibSliderProps } from "rib-ui";
+import type { Slider as BaseSlider } from "@base-ui/react/slider";
 
-export type SliderProps = Omit<RibSliderProps, "type">;
+import type { MargoBusyProps } from "./base.type.js";
+
+export type SliderProps = Omit<BaseSlider.Root.Props<number>, "className" | "render" | "children"> &
+  MargoBusyProps & {
+    className?: string;
+  };

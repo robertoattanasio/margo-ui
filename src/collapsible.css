@@ -1,0 +1,79 @@
+@layer base, components.core, components.margo;
+
+@import "./item.css";
+
+@layer components.core {
+  :where(.margo-collapsible-content) {
+    overflow: hidden;
+    height: var(--margo-collapsible-height, var(--collapsible-panel-height));
+  }
+
+  :where(.margo-collapsible-content:is([data-starting-style], [data-ending-style])) {
+    height: 0;
+  }
+}
+
+@layer components.margo {
+  :where(.margo-collapsible, .margo-collapsible-group) {
+    display: flex;
+    overflow: clip;
+    flex-direction: column;
+    border: var(--margo-border) solid var(--margo-color-border);
+    border-radius: var(--margo-radius);
+  }
+
+  :where(.margo-collapsible-trigger) {
+    --margo-item-chevron-duration: 300ms;
+    --margo-collapsible-radius-top: calc(var(--margo-radius) - var(--margo-border));
+    --margo-collapsible-radius-bottom: calc(var(--margo-radius) - var(--margo-border));
+    --margo-item-chevron-rotate: 0deg;
+    --margo-item-radius: var(--margo-collapsible-radius-top) var(--margo-collapsible-radius-top)
+      var(--margo-collapsible-radius-bottom) var(--margo-collapsible-radius-bottom);
+    --margo-item-outline-offset: -2px;
+    --margo-item-press-scale: 1;
+  }
+
+  :where(.margo-collapsible-trigger[data-panel-open]) {
+    --margo-collapsible-radius-bottom: 0px;
+    --margo-item-chevron-rotate: 180deg;
+  }
+
+  :where(.margo-collapsible-group > .margo-collapsible) {
+    border-width: 0;
+    border-radius: 0;
+  }
+
+  :where(.margo-collapsible-group > .margo-collapsible + .margo-collapsible) {
+    border-top-width: var(--margo-border);
+    border-top-style: solid;
+    border-color: var(--margo-color-border);
+  }
+
+  :where(.margo-collapsible-group .margo-collapsible-trigger) {
+    --margo-collapsible-radius-top: 0px;
+    --margo-collapsible-radius-bottom: 0px;
+  }
+
+  :where(.margo-collapsible-group > .margo-collapsible:first-child .margo-collapsible-trigger) {
+    --margo-collapsible-radius-top: calc(var(--margo-radius) - var(--margo-border));
+  }
+
+  :where(.margo-collapsible-group > .margo-collapsible:last-child .margo-collapsible-trigger:not([data-panel-open])) {
+    --margo-collapsible-radius-bottom: calc(var(--margo-radius) - var(--margo-border));
+  }
+
+  :where(.margo-collapsible-content) {
+    font-size: 0.875rem;
+    transition: height 300ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(.margo-collapsible-content) {
+      transition-duration: 1ms;
+    }
+
+    :where(.margo-collapsible-trigger) {
+      --margo-item-chevron-duration: 1ms;
+    }
+  }
+}

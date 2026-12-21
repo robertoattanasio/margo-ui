@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
-import type { RibProps } from "rib-ui";
 
-export type CalloutProps = ComponentProps<"aside"> & Pick<RibProps, "render">;
+import type { MargoProps } from "./base.type.js";
 
-export type CalloutTitleProps = ComponentProps<"span"> & Pick<RibProps, "render">;
+export type CalloutProps = ComponentProps<"aside"> & MargoProps;
+
+export type CalloutTitleProps = ComponentProps<"span"> & MargoProps;

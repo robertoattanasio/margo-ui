@@ -1,11 +1,12 @@
+import { Progress } from "@base-ui/react/progress";
 import type { CSSProperties } from "react";
-import { Progress } from "rib-ui";
 
 import { join } from "./join.helper.js";
 import { progressBarDefaultFill } from "./progress-bar.constant.js";
 import type { ProgressBarProps } from "./progress-bar.type.js";
 
 export const ProgressBar = ({
+  value,
   animate = true,
   delay,
   fill = progressBarDefaultFill,
@@ -14,8 +15,9 @@ export const ProgressBar = ({
   ...rest
 }: ProgressBarProps) => {
   return (
-    <Progress
+    <Progress.Root
       {...rest}
+      value={value ?? null}
       data-margo-animate={animate}
       style={
         {
@@ -29,6 +31,6 @@ export const ProgressBar = ({
       className={join("margo-progress-bar", className)}
     >
       <Progress.Indicator className="margo-progress-bar-indicator" />
-    </Progress>
+    </Progress.Root>
   );
 };

@@ -1,8 +1,5 @@
-import type {
-  PopoverAnchorProps as RibPopoverAnchorProps,
-  PopoverContentProps as RibPopoverContentProps,
-  PopoverProps as RibPopoverProps,
-} from "rib-ui";
+import type { Popover as BasePopover } from "@base-ui/react/popover";
+import type { ComponentProps } from "react";
 
 import type { ButtonProps } from "./button.type.js";
 
@@ -10,10 +7,17 @@ export type PopoverPlacement = "top" | "right" | "bottom" | "left";
 
 export type PopoverAlign = "start" | "center" | "end";
 
-export type PopoverProps = RibPopoverProps;
+export type PopoverProps = BasePopover.Root.Props;
 
-export type PopoverAnchorProps = RibPopoverAnchorProps;
+export type PopoverHandle = BasePopover.Handle<unknown>;
 
-export type PopoverTriggerProps = ButtonProps & { expanded?: boolean };
+export type PopoverTriggerProps = Omit<ButtonProps, "render"> & { handle?: PopoverHandle; payload?: unknown };
 
-export type PopoverContentProps = RibPopoverContentProps;
+export type PopoverCloseProps = Omit<ButtonProps, "render">;
+
+export type PopoverContentOwnProps = {
+  placement?: PopoverPlacement;
+  align?: PopoverAlign;
+};
+
+export type PopoverContentProps = ComponentProps<"div"> & PopoverContentOwnProps;

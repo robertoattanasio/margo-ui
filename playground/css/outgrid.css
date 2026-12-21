@@ -1,0 +1,556 @@
+@layer outgrid {
+  :root {
+    --og-columns: 12;
+    --og-max-width: 90rem;
+    --og-padding: 1.5rem;
+    --og-gutter-x: clamp(0.5rem, 2.2vw, 2rem);
+    --og-gutter-y: clamp(0.5rem, 2.2vw, 2rem);
+    --og-frame-gap: max(var(--og-padding), calc((100vw - var(--og-max-width)) / 2));
+  }
+
+  :where([data-og~="grid"]) > * {
+    grid-column-start: frame-start;
+    grid-column-end: frame-end;
+  }
+
+  @media (width >= 480px) {
+    :where([data-og~="480:grid"]) > * {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+    }
+  }
+
+  @media (width >= 640px) {
+    :where([data-og~="640:grid"]) > * {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+    }
+  }
+
+  @media (width >= 768px) {
+    :where([data-og~="768:grid"]) > * {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+    }
+  }
+
+  @media (width >= 1080px) {
+    :where([data-og~="1080:grid"]) > * {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+    }
+  }
+
+  :where([data-og~="grid"]) {
+    --og-frame-gap: max(var(--og-padding), calc((100vw - var(--og-max-width)) / 2));
+    width: 100%;
+    max-width: calc(var(--og-max-width) + var(--og-padding) * 2);
+    margin-inline: auto;
+    padding-inline: var(--og-padding);
+    display: grid;
+    column-gap: var(--og-gutter-x);
+    row-gap: var(--og-gutter-y);
+    grid-template-columns: [frame-start] repeat(var(--og-columns), [col-start] minmax(0, 1fr) [col-end]) [frame-end];
+  }
+
+  :where([data-og~="subgrid"]) {
+    grid-column-start: frame-start;
+    grid-column-end: frame-end;
+    width: revert-layer;
+    max-width: revert-layer;
+    margin-inline: revert-layer;
+    padding-inline: revert-layer;
+    display: grid;
+    column-gap: revert-layer;
+    row-gap: var(--og-gutter-y);
+    grid-template-columns: subgrid;
+  }
+
+  :where([data-og~="container"]) {
+    width: 100%;
+    max-width: calc(var(--og-max-width) + var(--og-padding) * 2);
+    margin-inline: auto;
+    padding-inline: var(--og-padding);
+    display: revert-layer;
+    column-gap: revert-layer;
+    row-gap: revert-layer;
+    grid-template-columns: revert-layer;
+  }
+
+  :where([data-og~="none"]) {
+    width: revert-layer;
+    max-width: revert-layer;
+    margin-inline: revert-layer;
+    padding-inline: revert-layer;
+    display: revert-layer;
+    column-gap: revert-layer;
+    row-gap: revert-layer;
+    grid-template-columns: revert-layer;
+  }
+
+  @media (width >= 480px) {
+    :where([data-og~="480:grid"]) {
+      --og-frame-gap: max(var(--og-padding), calc((100vw - var(--og-max-width)) / 2));
+      width: 100%;
+      max-width: calc(var(--og-max-width) + var(--og-padding) * 2);
+      margin-inline: auto;
+      padding-inline: var(--og-padding);
+      display: grid;
+      column-gap: var(--og-gutter-x);
+      row-gap: var(--og-gutter-y);
+      grid-template-columns: [frame-start] repeat(var(--og-columns), [col-start] minmax(0, 1fr) [col-end]) [frame-end];
+    }
+
+    :where([data-og~="480:subgrid"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      width: revert-layer;
+      max-width: revert-layer;
+      margin-inline: revert-layer;
+      padding-inline: revert-layer;
+      display: grid;
+      column-gap: revert-layer;
+      row-gap: var(--og-gutter-y);
+      grid-template-columns: subgrid;
+    }
+
+    :where([data-og~="480:container"]) {
+      width: 100%;
+      max-width: calc(var(--og-max-width) + var(--og-padding) * 2);
+      margin-inline: auto;
+      padding-inline: var(--og-padding);
+      display: revert-layer;
+      column-gap: revert-layer;
+      row-gap: revert-layer;
+      grid-template-columns: revert-layer;
+    }
+
+    :where([data-og~="480:none"]) {
+      width: revert-layer;
+      max-width: revert-layer;
+      margin-inline: revert-layer;
+      padding-inline: revert-layer;
+      display: revert-layer;
+      column-gap: revert-layer;
+      row-gap: revert-layer;
+      grid-template-columns: revert-layer;
+    }
+  }
+
+  @media (width >= 640px) {
+    :where([data-og~="640:grid"]) {
+      --og-frame-gap: max(var(--og-padding), calc((100vw - var(--og-max-width)) / 2));
+      width: 100%;
+      max-width: calc(var(--og-max-width) + var(--og-padding) * 2);
+      margin-inline: auto;
+      padding-inline: var(--og-padding);
+      display: grid;
+      column-gap: var(--og-gutter-x);
+      row-gap: var(--og-gutter-y);
+      grid-template-columns: [frame-start] repeat(var(--og-columns), [col-start] minmax(0, 1fr) [col-end]) [frame-end];
+    }
+
+    :where([data-og~="640:subgrid"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      width: revert-layer;
+      max-width: revert-layer;
+      margin-inline: revert-layer;
+      padding-inline: revert-layer;
+      display: grid;
+      column-gap: revert-layer;
+      row-gap: var(--og-gutter-y);
+      grid-template-columns: subgrid;
+    }
+
+    :where([data-og~="640:container"]) {
+      width: 100%;
+      max-width: calc(var(--og-max-width) + var(--og-padding) * 2);
+      margin-inline: auto;
+      padding-inline: var(--og-padding);
+      display: revert-layer;
+      column-gap: revert-layer;
+      row-gap: revert-layer;
+      grid-template-columns: revert-layer;
+    }
+
+    :where([data-og~="640:none"]) {
+      width: revert-layer;
+      max-width: revert-layer;
+      margin-inline: revert-layer;
+      padding-inline: revert-layer;
+      display: revert-layer;
+      column-gap: revert-layer;
+      row-gap: revert-layer;
+      grid-template-columns: revert-layer;
+    }
+  }
+
+  @media (width >= 768px) {
+    :where([data-og~="768:grid"]) {
+      --og-frame-gap: max(var(--og-padding), calc((100vw - var(--og-max-width)) / 2));
+      width: 100%;
+      max-width: calc(var(--og-max-width) + var(--og-padding) * 2);
+      margin-inline: auto;
+      padding-inline: var(--og-padding);
+      display: grid;
+      column-gap: var(--og-gutter-x);
+      row-gap: var(--og-gutter-y);
+      grid-template-columns: [frame-start] repeat(var(--og-columns), [col-start] minmax(0, 1fr) [col-end]) [frame-end];
+    }
+
+    :where([data-og~="768:subgrid"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      width: revert-layer;
+      max-width: revert-layer;
+      margin-inline: revert-layer;
+      padding-inline: revert-layer;
+      display: grid;
+      column-gap: revert-layer;
+      row-gap: var(--og-gutter-y);
+      grid-template-columns: subgrid;
+    }
+
+    :where([data-og~="768:container"]) {
+      width: 100%;
+      max-width: calc(var(--og-max-width) + var(--og-padding) * 2);
+      margin-inline: auto;
+      padding-inline: var(--og-padding);
+      display: revert-layer;
+      column-gap: revert-layer;
+      row-gap: revert-layer;
+      grid-template-columns: revert-layer;
+    }
+
+    :where([data-og~="768:none"]) {
+      width: revert-layer;
+      max-width: revert-layer;
+      margin-inline: revert-layer;
+      padding-inline: revert-layer;
+      display: revert-layer;
+      column-gap: revert-layer;
+      row-gap: revert-layer;
+      grid-template-columns: revert-layer;
+    }
+  }
+
+  @media (width >= 1080px) {
+    :where([data-og~="1080:grid"]) {
+      --og-frame-gap: max(var(--og-padding), calc((100vw - var(--og-max-width)) / 2));
+      width: 100%;
+      max-width: calc(var(--og-max-width) + var(--og-padding) * 2);
+      margin-inline: auto;
+      padding-inline: var(--og-padding);
+      display: grid;
+      column-gap: var(--og-gutter-x);
+      row-gap: var(--og-gutter-y);
+      grid-template-columns: [frame-start] repeat(var(--og-columns), [col-start] minmax(0, 1fr) [col-end]) [frame-end];
+    }
+
+    :where([data-og~="1080:subgrid"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      width: revert-layer;
+      max-width: revert-layer;
+      margin-inline: revert-layer;
+      padding-inline: revert-layer;
+      display: grid;
+      column-gap: revert-layer;
+      row-gap: var(--og-gutter-y);
+      grid-template-columns: subgrid;
+    }
+
+    :where([data-og~="1080:container"]) {
+      width: 100%;
+      max-width: calc(var(--og-max-width) + var(--og-padding) * 2);
+      margin-inline: auto;
+      padding-inline: var(--og-padding);
+      display: revert-layer;
+      column-gap: revert-layer;
+      row-gap: revert-layer;
+      grid-template-columns: revert-layer;
+    }
+
+    :where([data-og~="1080:none"]) {
+      width: revert-layer;
+      max-width: revert-layer;
+      margin-inline: revert-layer;
+      padding-inline: revert-layer;
+      display: revert-layer;
+      column-gap: revert-layer;
+      row-gap: revert-layer;
+      grid-template-columns: revert-layer;
+    }
+  }
+
+  :where([data-og-break~="view"]) {
+    grid-column-start: frame-start;
+    grid-column-end: frame-end;
+    margin-inline-start: calc(var(--og-frame-gap) * -1);
+    margin-inline-end: calc(var(--og-frame-gap) * -1);
+  }
+
+  :where([data-og-break~="view-start"]) {
+    grid-column-start: frame-start;
+    grid-column-end: frame-end;
+    margin-inline-start: calc(var(--og-frame-gap) * -1);
+    margin-inline-end: revert-layer;
+  }
+
+  :where([data-og-break~="view-end"]) {
+    grid-column-start: frame-start;
+    grid-column-end: frame-end;
+    margin-inline-start: revert-layer;
+    margin-inline-end: calc(var(--og-frame-gap) * -1);
+  }
+
+  :where([data-og-break~="frame"]) {
+    grid-column-start: frame-start;
+    grid-column-end: frame-end;
+    margin-inline-start: revert-layer;
+    margin-inline-end: revert-layer;
+  }
+
+  @media (width >= 480px) {
+    :where([data-og-break~="480:view"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: calc(var(--og-frame-gap) * -1);
+      margin-inline-end: calc(var(--og-frame-gap) * -1);
+    }
+
+    :where([data-og-break~="480:view-start"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: calc(var(--og-frame-gap) * -1);
+      margin-inline-end: revert-layer;
+    }
+
+    :where([data-og-break~="480:view-end"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: revert-layer;
+      margin-inline-end: calc(var(--og-frame-gap) * -1);
+    }
+
+    :where([data-og-break~="480:frame"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: revert-layer;
+      margin-inline-end: revert-layer;
+    }
+  }
+
+  @media (width >= 640px) {
+    :where([data-og-break~="640:view"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: calc(var(--og-frame-gap) * -1);
+      margin-inline-end: calc(var(--og-frame-gap) * -1);
+    }
+
+    :where([data-og-break~="640:view-start"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: calc(var(--og-frame-gap) * -1);
+      margin-inline-end: revert-layer;
+    }
+
+    :where([data-og-break~="640:view-end"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: revert-layer;
+      margin-inline-end: calc(var(--og-frame-gap) * -1);
+    }
+
+    :where([data-og-break~="640:frame"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: revert-layer;
+      margin-inline-end: revert-layer;
+    }
+  }
+
+  @media (width >= 768px) {
+    :where([data-og-break~="768:view"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: calc(var(--og-frame-gap) * -1);
+      margin-inline-end: calc(var(--og-frame-gap) * -1);
+    }
+
+    :where([data-og-break~="768:view-start"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: calc(var(--og-frame-gap) * -1);
+      margin-inline-end: revert-layer;
+    }
+
+    :where([data-og-break~="768:view-end"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: revert-layer;
+      margin-inline-end: calc(var(--og-frame-gap) * -1);
+    }
+
+    :where([data-og-break~="768:frame"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: revert-layer;
+      margin-inline-end: revert-layer;
+    }
+  }
+
+  @media (width >= 1080px) {
+    :where([data-og-break~="1080:view"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: calc(var(--og-frame-gap) * -1);
+      margin-inline-end: calc(var(--og-frame-gap) * -1);
+    }
+
+    :where([data-og-break~="1080:view-start"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: calc(var(--og-frame-gap) * -1);
+      margin-inline-end: revert-layer;
+    }
+
+    :where([data-og-break~="1080:view-end"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: revert-layer;
+      margin-inline-end: calc(var(--og-frame-gap) * -1);
+    }
+
+    :where([data-og-break~="1080:frame"]) {
+      grid-column-start: frame-start;
+      grid-column-end: frame-end;
+      margin-inline-start: revert-layer;
+      margin-inline-end: revert-layer;
+    }
+  }
+
+  :where([data-og-pad~="frame"]) {
+    padding-inline-start: var(--og-frame-gap);
+    padding-inline-end: var(--og-frame-gap);
+  }
+
+  :where([data-og-pad~="frame-start"]) {
+    padding-inline-start: var(--og-frame-gap);
+    padding-inline-end: revert-layer;
+  }
+
+  :where([data-og-pad~="frame-end"]) {
+    padding-inline-start: revert-layer;
+    padding-inline-end: var(--og-frame-gap);
+  }
+
+  :where([data-og-pad~="none"]) {
+    padding-inline-start: revert-layer;
+    padding-inline-end: revert-layer;
+  }
+
+  @media (width >= 480px) {
+    :where([data-og-pad~="480:frame"]) {
+      padding-inline-start: var(--og-frame-gap);
+      padding-inline-end: var(--og-frame-gap);
+    }
+
+    :where([data-og-pad~="480:frame-start"]) {
+      padding-inline-start: var(--og-frame-gap);
+      padding-inline-end: revert-layer;
+    }
+
+    :where([data-og-pad~="480:frame-end"]) {
+      padding-inline-start: revert-layer;
+      padding-inline-end: var(--og-frame-gap);
+    }
+
+    :where([data-og-pad~="480:none"]) {
+      padding-inline-start: revert-layer;
+      padding-inline-end: revert-layer;
+    }
+  }
+
+  @media (width >= 640px) {
+    :where([data-og-pad~="640:frame"]) {
+      padding-inline-start: var(--og-frame-gap);
+      padding-inline-end: var(--og-frame-gap);
+    }
+
+    :where([data-og-pad~="640:frame-start"]) {
+      padding-inline-start: var(--og-frame-gap);
+      padding-inline-end: revert-layer;
+    }
+
+    :where([data-og-pad~="640:frame-end"]) {
+      padding-inline-start: revert-layer;
+      padding-inline-end: var(--og-frame-gap);
+    }
+
+    :where([data-og-pad~="640:none"]) {
+      padding-inline-start: revert-layer;
+      padding-inline-end: revert-layer;
+    }
+  }
+
+  @media (width >= 768px) {
+    :where([data-og-pad~="768:frame"]) {
+      padding-inline-start: var(--og-frame-gap);
+      padding-inline-end: var(--og-frame-gap);
+    }
+
+    :where([data-og-pad~="768:frame-start"]) {
+      padding-inline-start: var(--og-frame-gap);
+      padding-inline-end: revert-layer;
+    }
+
+    :where([data-og-pad~="768:frame-end"]) {
+      padding-inline-start: revert-layer;
+      padding-inline-end: var(--og-frame-gap);
+    }
+
+    :where([data-og-pad~="768:none"]) {
+      padding-inline-start: revert-layer;
+      padding-inline-end: revert-layer;
+    }
+  }
+
+  @media (width >= 1080px) {
+    :where([data-og-pad~="1080:frame"]) {
+      padding-inline-start: var(--og-frame-gap);
+      padding-inline-end: var(--og-frame-gap);
+    }
+
+    :where([data-og-pad~="1080:frame-start"]) {
+      padding-inline-start: var(--og-frame-gap);
+      padding-inline-end: revert-layer;
+    }
+
+    :where([data-og-pad~="1080:frame-end"]) {
+      padding-inline-start: revert-layer;
+      padding-inline-end: var(--og-frame-gap);
+    }
+
+    :where([data-og-pad~="1080:none"]) {
+      padding-inline-start: revert-layer;
+      padding-inline-end: revert-layer;
+    }
+  }
+
+  :where([data-og-col~="1/13"]) {
+    grid-column: 1 / 13;
+  }
+
+  @media (width >= 768px) {
+    :where([data-og-col~="768:1/4"]) {
+      grid-column: 1 / 4;
+    }
+
+    :where([data-og-col~="768:4/13"]) {
+      grid-column: 4 / 13;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+@layer base, components.core, components.margo;
+
+@layer components.core {
+  :where(.margo-press) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(.margo-press:disabled),
+  :where(.margo-press[aria-disabled="true"]),
+  :where(.margo-press[data-margo-static]) {
+    pointer-events: none;
+  }
+
+  :where(.margo-press .margo-press-icon) {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  :where(.margo-press .margo-press-label) {
+    min-width: 0;
+    text-box: trim-both cap alphabetic;
+  }
+}

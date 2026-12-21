@@ -1,10 +1,11 @@
 import type { ComponentProps } from "react";
-import type { RibProps } from "rib-ui";
 
-export type HeaderProps = ComponentProps<"header"> & Pick<RibProps, "render">;
+import type { MargoProps } from "./base.type.js";
 
-export type HeaderLeadingProps = ComponentProps<"span"> & Pick<RibProps, "render">;
+export type HeaderProps = ComponentProps<"header"> & MargoProps;
 
-export type HeaderTitleProps = ComponentProps<"span"> & Pick<RibProps, "render">;
+export type HeaderLeadingProps = ComponentProps<"span"> & MargoProps;
 
-export type HeaderTrailingProps = ComponentProps<"span"> & Pick<RibProps, "render">;
+export type HeaderTitleProps = ComponentProps<"span"> & MargoProps;
+
+export type HeaderTrailingProps = ComponentProps<"span"> & MargoProps;

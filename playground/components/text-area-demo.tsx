@@ -41,6 +41,11 @@ export const TextAreaDemo = () => {
           </TextArea>
         </div>
       </Case>
+      <Case title="Busy" description="It looks the same and keeps the focus, but its value cannot change.">
+        <TextArea>
+          <TextArea.Control id="busy-text-area" aria-label="Busy" defaultValue="Busy" busy />
+        </TextArea>
+      </Case>
     </Section>
   );
 };

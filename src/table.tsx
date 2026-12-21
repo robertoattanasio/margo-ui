@@ -1,6 +1,5 @@
-import { renderElement } from "rib-ui";
-
 import { join } from "./join.helper.js";
+import { renderElement } from "./render.helper.js";
 import type {
   TableBodyProps,
   TableCellProps,

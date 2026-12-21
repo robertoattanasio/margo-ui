@@ -1,27 +1,31 @@
-import { Popover as RibPopover } from "rib-ui";
+import { Popover as BasePopover } from "@base-ui/react/popover";
 
 import { Button } from "./button.js";
 import { join } from "./join.helper.js";
-import type { PopoverAnchorProps, PopoverContentProps, PopoverProps, PopoverTriggerProps } from "./popover.type.js";
+import type { PopoverCloseProps, PopoverContentProps, PopoverProps, PopoverTriggerProps } from "./popover.type.js";
 
-export const Popover = ({ className, ...rest }: PopoverProps) => {
-  return <RibPopover {...rest} className={join("margo-popover", className)} />;
+export const Popover = (props: PopoverProps) => {
+  return <BasePopover.Root {...props} />;
 };
 
-Popover.Anchor = ({ className, ...rest }: PopoverAnchorProps) => {
-  return <RibPopover.Anchor {...rest} className={join("margo-popover-anchor", className)} />;
+Popover.Trigger = ({ handle, payload, ...rest }: PopoverTriggerProps) => {
+  return <BasePopover.Trigger handle={handle} payload={payload} render={<Button {...rest} />} />;
 };
 
-Popover.Trigger = ({ expanded = false, render, type, disabled, ...rest }: PopoverTriggerProps) => {
+Popover.createHandle = BasePopover.createHandle;
+
+Popover.Content = ({ placement = "bottom", align = "center", className, ...rest }: PopoverContentProps) => {
   return (
-    <Button
-      {...rest}
-      disabled={disabled}
-      render={<RibPopover.Trigger expanded={expanded} render={render} type={type} disabled={disabled} />}
-    />
+    <BasePopover.Portal>
+      <BasePopover.Positioner side={placement} align={align} sideOffset={4} className="margo-popover-positioner">
+        <BasePopover.Popup className="margo-popover">
+          <div {...rest} className={join("margo-popover-content", className)} />
+        </BasePopover.Popup>
+      </BasePopover.Positioner>
+    </BasePopover.Portal>
   );
 };
 
-Popover.Content = ({ className, ...rest }: PopoverContentProps) => {
-  return <RibPopover.Content {...rest} className={join("margo-popover-content", className)} />;
+Popover.Close = (props: PopoverCloseProps) => {
+  return <BasePopover.Close render={<Button {...props} />} />;
 };

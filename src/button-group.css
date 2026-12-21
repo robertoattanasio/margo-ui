@@ -1,7 +1,6 @@
-@layer components.rib, components.margo;
+@layer base, components.core, components.margo;
 
-@import "rib-ui/button-group.css";
-@import "rib-ui/button.css";
+@import "./press.css";
 
 @layer components.margo {
   :where(.margo-button-group) {
@@ -12,6 +11,10 @@
   }
 
   :where(.margo-button-group-item) {
+    --margo-button-label-padding: 0;
+    --margo-button-label-size: inherit;
+    --margo-button-label-transform: none;
+
     display: flex;
     min-width: 2rem;
     height: 1.75rem;
@@ -57,15 +60,8 @@
 
   :where(.margo-button-group-item:focus-visible) {
     z-index: 3;
-    border-color: var(--margo-color-primary);
     outline: 1px solid var(--margo-color-on-main);
     outline-offset: 1px;
-  }
-
-  :where(.margo-button-group-item .margo-button-label) {
-    padding-inline: 0;
-    font-size: inherit;
-    text-transform: none;
   }
 
   :where(.margo-button-group-item) > * {
@@ -76,8 +72,8 @@
     text-box: trim-both cap alphabetic;
   }
 
-  :where(.margo-button-group-item:disabled),
-  :where(.margo-button-group-item[aria-disabled="true"]) {
+  :where(.margo-button-group-item:disabled:not([aria-busy="true"])),
+  :where(.margo-button-group-item[aria-disabled="true"]:not([aria-busy="true"])) {
     opacity: 0.4;
     pointer-events: none;
   }

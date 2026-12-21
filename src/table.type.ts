@@ -1,14 +1,15 @@
 import type { ComponentProps } from "react";
-import type { RibProps } from "rib-ui";
 
-export type TableProps = ComponentProps<"table"> & Pick<RibProps, "render">;
+import type { MargoProps } from "./base.type.js";
 
-export type TableHeadProps = ComponentProps<"thead"> & Pick<RibProps, "render">;
+export type TableProps = ComponentProps<"table"> & MargoProps;
 
-export type TableBodyProps = ComponentProps<"tbody"> & Pick<RibProps, "render">;
+export type TableHeadProps = ComponentProps<"thead"> & MargoProps;
 
-export type TableRowProps = ComponentProps<"tr"> & Pick<RibProps, "render">;
+export type TableBodyProps = ComponentProps<"tbody"> & MargoProps;
 
-export type TableHeadCellProps = ComponentProps<"th"> & Pick<RibProps, "render">;
+export type TableRowProps = ComponentProps<"tr"> & MargoProps;
 
-export type TableCellProps = ComponentProps<"td"> & Pick<RibProps, "render">;
+export type TableHeadCellProps = ComponentProps<"th"> & MargoProps;
+
+export type TableCellProps = ComponentProps<"td"> & MargoProps;

@@ -1,7 +1,6 @@
-import { renderElement } from "rib-ui";
-
 import type { ChipProps } from "./chip.type.js";
 import { join } from "./join.helper.js";
+import { renderElement } from "./render.helper.js";
 
 export const Chip = ({ render, active = false, className, ...rest }: ChipProps) =>
   renderElement({
