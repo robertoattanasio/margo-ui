@@ -11,7 +11,7 @@ export type MenuProps = BaseMenu.Root.Props;
 
 export type MenuHandle = BaseMenu.Handle<unknown>;
 
-export type MenuTriggerProps = ButtonProps & { handle?: MenuHandle; payload?: unknown };
+export type MenuTriggerProps = Omit<ButtonProps, "render"> & { handle?: MenuHandle; payload?: unknown };
 
 export type MenuContentOwnProps = {
   placement?: MenuPlacement;

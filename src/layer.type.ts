@@ -8,10 +8,10 @@ export type LayerProps = BaseDialog.Root.Props;
 
 export type LayerHandle = BaseDialog.Handle<unknown>;
 
-export type LayerTriggerProps = ButtonProps & { handle?: LayerHandle; payload?: unknown };
+export type LayerTriggerProps = Omit<ButtonProps, "render"> & { handle?: LayerHandle; payload?: unknown };
 
 export type LayerContentProps = ComponentProps<"div">;
 
 export type LayerPopupProps = ComponentProps<"div"> & MargoProps;
 
-export type LayerCloseProps = ButtonProps;
+export type LayerCloseProps = Omit<ButtonProps, "render">;

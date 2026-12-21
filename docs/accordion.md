@@ -6,17 +6,18 @@ A box of rows that open a panel each, one at a time or several. It is a group of
 Accordion(props: AccordionProps): JSX.Element
 ```
 
-| Prop               | Type                                      | Required | Default |                                                                          |
-| ------------------ | ----------------------------------------- | -------- | ------- | ------------------------------------------------------------------------ |
-| `value`            | `string[]`                                |          |         | the values of the open items, when controlled                            |
-| `defaultValue`     | `string[]`                                |          |         | the values of the items open at first, when not controlled               |
-| `onValueChange`    | `(value: string[], eventDetails) => void` |          |         | called when an item opens or closes                                      |
-| `multiple`         | `boolean`                                 |          | `false` | several items can be open together                                       |
-| `disabled`         | `boolean`                                 |          | `false` | every row is dimmed and none opens                                       |
-| `keepMounted`      | `boolean`                                 |          | `false` | keeps the closed panels in the page                                      |
-| `hiddenUntilFound` | `boolean`                                 |          | `false` | the browser's find-in-page finds the text of a closed panel and opens it |
-| `className`        | `string`                                  |          |         | on the root, next to `margo-accordion`                                   |
-| `...rest`          | `ComponentProps<"div">`                   |          |         | spread on the root                                                       |
+| Prop               | Type                                        | Required | Default |                                                                          |
+| ------------------ | ------------------------------------------- | -------- | ------- | ------------------------------------------------------------------------ |
+| `value`            | `string[]`                                  |          |         | the values of the open items, when controlled                            |
+| `defaultValue`     | `string[]`                                  |          |         | the values of the items open at first, when not controlled               |
+| `onValueChange`    | `(value: string[], eventDetails) => void`   |          |         | called when an item opens or closes                                      |
+| `multiple`         | `boolean`                                   |          | `false` | several items can be open together                                       |
+| `disabled`         | `boolean`                                   |          | `false` | every row is dimmed and none opens                                       |
+| `keepMounted`      | `boolean`                                   |          | `false` | keeps the closed panels in the page                                      |
+| `hiddenUntilFound` | `boolean`                                   |          | `false` | the browser's find-in-page finds the text of a closed panel and opens it |
+| `className`        | `string`                                    |          |         | on the root, next to `margo-accordion`                                   |
+| `style`            | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state                                |
+| `...rest`          | `ComponentProps<"div">`                     |          |         | spread on the root                                                       |
 
 `eventDetails` is Base UI's: it carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change. Base UI's `loopFocus` and `orientation` are accepted too, but deprecated: leave them out.
 
@@ -30,24 +31,26 @@ Accordion(props: AccordionProps): JSX.Element
 
 `Accordion.Item` takes:
 
-| Prop           | Type                                    | Required | Default |                                                                  |
-| -------------- | --------------------------------------- | -------- | ------- | ---------------------------------------------------------------- |
-| `value`        | `string`                                |          |         | its name in the accordion's `value`; left out, Base UI makes one |
-| `disabled`     | `boolean`                               |          | `false` | its row is dimmed and doesn't open                               |
-| `onOpenChange` | `(open: boolean, eventDetails) => void` |          |         | called when this item opens or closes                            |
-| `className`    | `string`                                |          |         | on the item, next to `margo-accordion-item`                      |
-| `...rest`      | `ComponentProps<"div">`                 |          |         | spread on the item                                               |
+| Prop           | Type                                        | Required | Default |                                                                  |
+| -------------- | ------------------------------------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `value`        | `string`                                    |          |         | its name in the accordion's `value`; left out, Base UI makes one |
+| `disabled`     | `boolean`                                   |          | `false` | its row is dimmed and doesn't open                               |
+| `onOpenChange` | `(open: boolean, eventDetails) => void`     |          |         | called when this item opens or closes                            |
+| `className`    | `string`                                    |          |         | on the item, next to `margo-accordion-item`                      |
+| `style`        | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state                        |
+| `...rest`      | `ComponentProps<"div">`                     |          |         | spread on the item                                               |
 
-`Accordion.Trigger` takes every prop of [Item](./item.md), `render`, `busy` and `active` included. Inside it go `Item.Label` and `Item.Icon`.
+`Accordion.Trigger` takes every prop of [Item](./item.md) except `render`, `busy` and `active` included: it is always a `<button>`. Inside it go `Item.Label` and `Item.Icon`.
 
 `Accordion.Content` takes:
 
-| Prop               | Type                    | Required | Default |                                                                     |
-| ------------------ | ----------------------- | -------- | ------- | ------------------------------------------------------------------- |
-| `keepMounted`      | `boolean`               |          | `false` | keeps this panel in the page while closed                           |
-| `hiddenUntilFound` | `boolean`               |          | `false` | the browser's find-in-page finds its text while closed and opens it |
-| `className`        | `string`                |          |         | on the panel, next to `margo-accordion-content`                     |
-| `...rest`          | `ComponentProps<"div">` |          |         | spread on the panel                                                 |
+| Prop               | Type                                        | Required | Default |                                                                     |
+| ------------------ | ------------------------------------------- | -------- | ------- | ------------------------------------------------------------------- |
+| `keepMounted`      | `boolean`                                   |          | `false` | keeps this panel in the page while closed                           |
+| `hiddenUntilFound` | `boolean`                                   |          | `false` | the browser's find-in-page finds its text while closed and opens it |
+| `className`        | `string`                                    |          |         | on the panel, next to `margo-accordion-content`                     |
+| `style`            | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state                           |
+| `...rest`          | `ComponentProps<"div">`                     |          |         | spread on the panel                                                 |
 
 Every part also carries the class of the [Collapsible](./collapsible.md) part it looks like: the root `margo-collapsible-group`, the item `margo-collapsible`, the trigger `margo-item margo-collapsible-trigger`, the panel `margo-collapsible-content`. A rule written for one styles the other.
 

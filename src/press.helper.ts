@@ -23,7 +23,7 @@ export const pressLinkFor = ({
   disabled: boolean;
   onClick: MouseEventHandler<HTMLButtonElement>;
 }) => {
-  if (disabled) return cloneElement(render, { href: undefined, onClick } as object);
+  if (disabled && render.type === "a") return cloneElement(render, { href: undefined, onClick } as object);
 
   return cloneElement(render, { onClick } as object);
 };

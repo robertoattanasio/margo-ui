@@ -6,23 +6,24 @@ A switch: a track and a thumb that slides. Built on Base UI's `Switch`.
 Toggle(props: ToggleProps): JSX.Element
 ```
 
-| Prop              | Type                                       | Required | Default |                                                                |
-| ----------------- | ------------------------------------------ | -------- | ------- | -------------------------------------------------------------- |
-| `checked`         | `boolean`                                  |          |         | whether it is on, when controlled                              |
-| `defaultChecked`  | `boolean`                                  |          | `false` | whether it starts on, when not controlled                      |
-| `onCheckedChange` | `(checked: boolean, eventDetails) => void` |          |         | called when it is switched on or off                           |
-| `disabled`        | `boolean`                                  |          | `false` | dimmed, not interactive and out of the tab order               |
-| `busy`            | `boolean`                                  |          | `false` | looks the same and keeps the focus, but its value can't change |
-| `readOnly`        | `boolean`                                  |          | `false` | its value can't change; `busy` sets it too                     |
-| `required`        | `boolean`                                  |          | `false` | must be on before its form is sent                             |
-| `name`            | `string`                                   |          |         | the name it is sent with in a form                             |
-| `value`           | `string`                                   |          |         | the value sent when on; the browser's default is `"on"`        |
-| `uncheckedValue`  | `string`                                   |          |         | the value sent when off; left out, nothing is sent             |
-| `form`            | `string`                                   |          |         | the `id` of the form that owns it, when it is rendered outside |
-| `id`              | `string`                                   |          |         | on the button: point a `Label` at it with `htmlFor`            |
-| `inputRef`        | `Ref<HTMLInputElement>`                    |          |         | a ref to the hidden input                                      |
-| `className`       | `string`                                   |          |         | on the root, next to `margo-toggle`                            |
-| `...rest`         | `ComponentProps<"button">`                 |          |         | spread on the root, `aria-label` and `ref` included            |
+| Prop              | Type                                        | Required | Default |                                                                |
+| ----------------- | ------------------------------------------- | -------- | ------- | -------------------------------------------------------------- |
+| `checked`         | `boolean`                                   |          |         | whether it is on, when controlled                              |
+| `defaultChecked`  | `boolean`                                   |          | `false` | whether it starts on, when not controlled                      |
+| `onCheckedChange` | `(checked: boolean, eventDetails) => void`  |          |         | called when it is switched on or off                           |
+| `disabled`        | `boolean`                                   |          | `false` | dimmed, not interactive and out of the tab order               |
+| `busy`            | `boolean`                                   |          | `false` | looks the same and keeps the focus, but its value can't change |
+| `readOnly`        | `boolean`                                   |          | `false` | its value can't change; `busy` sets it too                     |
+| `required`        | `boolean`                                   |          | `false` | must be on before its form is sent                             |
+| `name`            | `string`                                    |          |         | the name it is sent with in a form                             |
+| `value`           | `string`                                    |          |         | the value sent when on; the browser's default is `"on"`        |
+| `uncheckedValue`  | `string`                                    |          |         | the value sent when off; left out, nothing is sent             |
+| `form`            | `string`                                    |          |         | the `id` of the form that owns it, when it is rendered outside |
+| `id`              | `string`                                    |          |         | on the button: point a `Label` at it with `htmlFor`            |
+| `inputRef`        | `Ref<HTMLInputElement>`                     |          |         | a ref to the hidden input                                      |
+| `className`       | `string`                                    |          |         | on the root, next to `margo-toggle`                            |
+| `style`           | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state                      |
+| `...rest`         | `ComponentProps<"button">`                  |          |         | spread on the root, `aria-label` and `ref` included            |
 
 `eventDetails` is Base UI's: it carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change.
 

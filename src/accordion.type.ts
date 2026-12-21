@@ -11,7 +11,7 @@ export type AccordionItemProps = Omit<BaseAccordion.Item.Props, "className" | "r
   className?: string;
 };
 
-export type AccordionTriggerProps = ItemProps;
+export type AccordionTriggerProps = Omit<ItemProps, "render">;
 
 export type AccordionContentProps = Omit<BaseAccordion.Panel.Props, "className" | "render"> & {
   className?: string;

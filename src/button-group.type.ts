@@ -8,7 +8,6 @@ export type ButtonGroupProps = Omit<Toolbar.Root.Props, "className" | "render" |
   MargoProps & { className?: string };
 
 export type ButtonGroupItemProps = ComponentProps<"button"> &
-  MargoProps &
   MargoBusyProps & {
     pressed?: boolean;
     defaultPressed?: boolean;

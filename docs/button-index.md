@@ -13,7 +13,7 @@ ButtonIndex(props: ButtonIndexProps): JSX.Element
 | `busy`     | `boolean`                         |          | `false`      | looks the same and keeps its place in the tab order, but can't be pressed                                                                    |
 | `type`     | `"button" \| "submit" \| "reset"` |          | `"button"`   | the native `type`, on a `<button>`                                                                                                           |
 | `active`   | `boolean`                         |          | `false`      | a selected state: `primary-darken` text, and the line stays stretched                                                                        |
-| `...rest`  | `ComponentProps<"button">`        |          |              | spread on the element; with `render`, the props of the element it renders are allowed                                                        |
+| `...rest`  | `ComponentProps<"button">`        |          |              | spread on the element; the props of another element, such as `href`, go on the one given to `render`                                         |
 
 ## Parts
 
@@ -51,7 +51,7 @@ The side of the line is the order of the parts: `Marker` before `Label` puts it 
 ## Behavior
 
 - Without `render`, or with a `<button>`, it is Base UI's `Button`: a native button, with `type="button"` unless you say otherwise.
-- With a link, `render={<a href="…" />}` or a component such as a router's `Link`, it stays a link: Base UI is not involved, the browser does the rest. Disabled, the link loses its `href` and gets `aria-disabled="true"` and `tabindex="-1"`.
+- With a link, `render={<a href="…" />}` or a component such as a router's `Link`, it stays a link: Base UI is not involved, the browser does the rest. Disabled, it gets `aria-disabled="true"` and `tabindex="-1"` and follows no click; an `<a>` also loses its `href`.
 - With any other tag, such as `render={<div />}`, it is only a look: it gets `data-margo-static`, ignores the pointer, has no role and no tab stop. Use it to draw the component where nothing can be pressed.
 - `busy` sets `aria-busy="true"` and `aria-disabled="true"`: the element keeps its look and its focus, and a click or a key press does nothing. A link stays in the tab order too, and neither the pointer nor Enter follows it.
 - Muted `0.75rem` text with no border and no background, as wide as its content. It has `0.5rem` of padding above and below, so the area that takes the click is taller than the text: stacked in a list, the links touch each other with no gap to miss.

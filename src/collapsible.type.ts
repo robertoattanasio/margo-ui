@@ -8,7 +8,7 @@ export type CollapsibleProps = Omit<BaseCollapsible.Root.Props, "className" | "r
   className?: string;
 };
 
-export type CollapsibleTriggerProps = ItemProps;
+export type CollapsibleTriggerProps = Omit<ItemProps, "render">;
 
 export type CollapsibleContentProps = Omit<BaseCollapsible.Panel.Props, "className" | "render"> & {
   className?: string;

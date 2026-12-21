@@ -31,7 +31,7 @@ Types: `PopoverPlacement`, `PopoverAlign`.
 | `Popover.Content` | `div`    | `margo-popover-content` | `Popover.Portal`, `Positioner` and `Popup` of Base UI | the panel and its scrolling content           |
 | `Popover.Close`   | `button` | `margo-button`          | `Popover.Close` of Base UI                            | closes it; dressed as a [Button](./button.md) |
 
-`Popover.Trigger` and `Popover.Close` take every prop of [Button](./button.md), `render` included. `Popover.Trigger` also takes:
+`Popover.Trigger` and `Popover.Close` take every prop of [Button](./button.md) except `render`: they are always a `<button>`. `Popover.Trigger` also takes:
 
 | Prop      | Type            | Required | Default |                                                                            |
 | --------- | --------------- | -------- | ------- | -------------------------------------------------------------------------- |

@@ -14,7 +14,6 @@ ButtonGroup.Item = ({
   onPressedChange,
   disabled = false,
   busy = false,
-  render,
   className,
   ...rest
 }: ButtonGroupItemProps) => {
@@ -23,9 +22,7 @@ ButtonGroup.Item = ({
       {...rest}
       disabled={disabled || busy}
       aria-busy={busy || undefined}
-      render={
-        <Toggle pressed={pressed} defaultPressed={defaultPressed} onPressedChange={onPressedChange} render={render} />
-      }
+      render={<Toggle pressed={pressed} defaultPressed={defaultPressed} onPressedChange={onPressedChange} />}
       className={join("margo-press margo-button-group-item", className)}
     />
   );

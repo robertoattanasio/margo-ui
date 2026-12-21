@@ -6,29 +6,30 @@ A slider with one thumb, and the filled part of its track drawn. Built on Base U
 Slider(props: SliderProps): JSX.Element
 ```
 
-| Prop                     | Type                                       | Required | Default        |                                                                                     |
-| ------------------------ | ------------------------------------------ | -------- | -------------- | ----------------------------------------------------------------------------------- |
-| `value`                  | `number`                                   |          |                | the value, when controlled                                                          |
-| `defaultValue`           | `number`                                   |          |                | the value at first, when not controlled                                             |
-| `onValueChange`          | `(value: number, eventDetails) => void`    |          |                | called on every change, while dragging too                                          |
-| `onValueCommitted`       | `(value: number, eventDetails) => void`    |          |                | called when the change is done: the pointer is released, or a key is pressed        |
-| `min`                    | `number`                                   |          | `0`            | the lowest value                                                                    |
-| `max`                    | `number`                                   |          | `100`          | the highest value                                                                   |
-| `step`                   | `number`                                   |          | `1`            | the distance between two values                                                     |
-| `largeStep`              | `number`                                   |          | `10`           | the step of Page Up, Page Down and Shift with an arrow                              |
-| `thumbAlignment`         | `"center" \| "edge" \| "edge-client-only"` |          | `"center"`     | at the ends, whether the center of the thumb or its edge meets the end of the track |
-| `minStepsBetweenValues`  | `number`                                   |          | `0`            | Base UI's, for a slider with two thumbs: no effect here                             |
-| `thumbCollisionBehavior` | `"push" \| "swap" \| "none"`               |          | `"push"`       | Base UI's, for a slider with two thumbs: no effect here                             |
-| `disabled`               | `boolean`                                  |          | `false`        | dimmed, not interactive and out of the tab order                                    |
-| `busy`                   | `boolean`                                  |          | `false`        | looks the same and keeps the focus, but its value can't change                      |
-| `aria-label`             | `string`                                   |          |                | its name: it goes on the thumb's input, the element a screen reader reads           |
-| `name`                   | `string`                                   |          |                | the name it is sent with in a form                                                  |
-| `form`                   | `string`                                   |          |                | the `id` of the form that owns it, when it is rendered outside                      |
-| `format`                 | `Intl.NumberFormatOptions`                 |          |                | how the value is written for assistive technology                                   |
-| `locale`                 | `Intl.LocalesArgument`                     |          |                | the locale of that format; the user's, left out                                     |
-| `orientation`            | `"horizontal" \| "vertical"`               |          | `"horizontal"` | Base UI's; the kit only styles the horizontal one                                   |
-| `className`              | `string`                                   |          |                | on the root, next to `margo-slider`                                                 |
-| `...rest`                | `ComponentProps<"div">`                    |          |                | spread on the root                                                                  |
+| Prop                     | Type                                        | Required | Default        |                                                                                     |
+| ------------------------ | ------------------------------------------- | -------- | -------------- | ----------------------------------------------------------------------------------- |
+| `value`                  | `number`                                    |          |                | the value, when controlled                                                          |
+| `defaultValue`           | `number`                                    |          |                | the value at first, when not controlled                                             |
+| `onValueChange`          | `(value: number, eventDetails) => void`     |          |                | called on every change, while dragging too                                          |
+| `onValueCommitted`       | `(value: number, eventDetails) => void`     |          |                | called when the change is done: the pointer is released, or a key is pressed        |
+| `min`                    | `number`                                    |          | `0`            | the lowest value                                                                    |
+| `max`                    | `number`                                    |          | `100`          | the highest value                                                                   |
+| `step`                   | `number`                                    |          | `1`            | the distance between two values                                                     |
+| `largeStep`              | `number`                                    |          | `10`           | the step of Page Up, Page Down and Shift with an arrow                              |
+| `thumbAlignment`         | `"center" \| "edge" \| "edge-client-only"`  |          | `"center"`     | at the ends, whether the center of the thumb or its edge meets the end of the track |
+| `minStepsBetweenValues`  | `number`                                    |          | `0`            | Base UI's, for a slider with two thumbs: no effect here                             |
+| `thumbCollisionBehavior` | `"push" \| "swap" \| "none"`                |          | `"push"`       | Base UI's, for a slider with two thumbs: no effect here                             |
+| `disabled`               | `boolean`                                   |          | `false`        | dimmed, not interactive and out of the tab order                                    |
+| `busy`                   | `boolean`                                   |          | `false`        | looks the same and keeps the focus, but its value can't change                      |
+| `aria-label`             | `string`                                    |          |                | its name: it goes on the thumb's input, the element a screen reader reads           |
+| `name`                   | `string`                                    |          |                | the name it is sent with in a form                                                  |
+| `form`                   | `string`                                    |          |                | the `id` of the form that owns it, when it is rendered outside                      |
+| `format`                 | `Intl.NumberFormatOptions`                  |          |                | how the value is written for assistive technology                                   |
+| `locale`                 | `Intl.LocalesArgument`                      |          |                | the locale of that format; the user's, left out                                     |
+| `orientation`            | `"horizontal" \| "vertical"`                |          | `"horizontal"` | Base UI's; the kit only styles the horizontal one                                   |
+| `className`              | `string`                                    |          |                | on the root, next to `margo-slider`                                                 |
+| `style`                  | `CSSProperties \| (state) => CSSProperties` |          |                | inline styles, or a function of the state                                           |
+| `...rest`                | `ComponentProps<"div">`                     |          |                | spread on the root                                                                  |
 
 `eventDetails` is Base UI's: it carries the `reason` of the change and the native `event`. The value is one number: the kit draws one thumb, not Base UI's range slider.
 

@@ -38,7 +38,7 @@ Types: `MenuPlacement`, `MenuAlign`.
 | `Menu.Item`      | `div`    | `margo-menu-item`      | `Menu.Item` of Base UI                             | an action                                    |
 | `Menu.Separator` | `div`    | `margo-menu-separator` | `Menu.Separator` of Base UI                        | a line between two groups of items           |
 
-`Menu.Trigger` takes every prop of [Button](./button.md), `render` included. It also takes:
+`Menu.Trigger` takes every prop of [Button](./button.md) except `render`: it is always a `<button>`. It also takes:
 
 | Prop      | Type         | Required | Default |                                                                         |
 | --------- | ------------ | -------- | ------- | ----------------------------------------------------------------------- |

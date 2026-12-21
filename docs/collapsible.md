@@ -6,14 +6,15 @@ A row that opens a panel under it. Alone it is a box; several in a `Collapsible.
 Collapsible(props: CollapsibleProps): JSX.Element
 ```
 
-| Prop           | Type                                    | Required | Default |                                             |
-| -------------- | --------------------------------------- | -------- | ------- | ------------------------------------------- |
-| `open`         | `boolean`                               |          |         | whether it is open, when controlled         |
-| `defaultOpen`  | `boolean`                               |          | `false` | whether it starts open, when not controlled |
-| `onOpenChange` | `(open: boolean, eventDetails) => void` |          |         | called when the trigger is pressed          |
-| `disabled`     | `boolean`                               |          | `false` | the trigger is dimmed and doesn't open it   |
-| `className`    | `string`                                |          |         | on the root, next to `margo-collapsible`    |
-| `...rest`      | `ComponentProps<"div">`                 |          |         | spread on the root                          |
+| Prop           | Type                                        | Required | Default |                                             |
+| -------------- | ------------------------------------------- | -------- | ------- | ------------------------------------------- |
+| `open`         | `boolean`                                   |          |         | whether it is open, when controlled         |
+| `defaultOpen`  | `boolean`                                   |          | `false` | whether it starts open, when not controlled |
+| `onOpenChange` | `(open: boolean, eventDetails) => void`     |          |         | called when the trigger is pressed          |
+| `disabled`     | `boolean`                                   |          | `false` | the trigger is dimmed and doesn't open it   |
+| `className`    | `string`                                    |          |         | on the root, next to `margo-collapsible`    |
+| `style`        | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state   |
+| `...rest`      | `ComponentProps<"div">`                     |          |         | spread on the root                          |
 
 `eventDetails` is Base UI's: it carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change.
 
@@ -25,16 +26,17 @@ Collapsible(props: CollapsibleProps): JSX.Element
 | `Collapsible.Content` | `div`    | `margo-collapsible-content` | `Collapsible.Panel` of Base UI   | the panel                                |
 | `Collapsible.Group`   | `div`    | `margo-collapsible-group`   |                                  | joins several collapsibles in one box    |
 
-`Collapsible.Trigger` takes every prop of [Item](./item.md), `render`, `busy` and `active` included. Inside it go `Item.Label` and `Item.Icon`.
+`Collapsible.Trigger` takes every prop of [Item](./item.md) except `render`, `busy` and `active` included: it is always a `<button>`. Inside it go `Item.Label` and `Item.Icon`.
 
 `Collapsible.Content` takes:
 
-| Prop               | Type                    | Required | Default |                                                                                               |
-| ------------------ | ----------------------- | -------- | ------- | --------------------------------------------------------------------------------------------- |
-| `keepMounted`      | `boolean`               |          | `false` | keeps the panel in the page while closed                                                      |
-| `hiddenUntilFound` | `boolean`               |          | `false` | the browser's find-in-page finds the text of a closed panel and opens it; it keeps it mounted |
-| `className`        | `string`                |          |         | on the panel, next to `margo-collapsible-content`                                             |
-| `...rest`          | `ComponentProps<"div">` |          |         | spread on the panel                                                                           |
+| Prop               | Type                                        | Required | Default |                                                                                               |
+| ------------------ | ------------------------------------------- | -------- | ------- | --------------------------------------------------------------------------------------------- |
+| `keepMounted`      | `boolean`                                   |          | `false` | keeps the panel in the page while closed                                                      |
+| `hiddenUntilFound` | `boolean`                                   |          | `false` | the browser's find-in-page finds the text of a closed panel and opens it; it keeps it mounted |
+| `className`        | `string`                                    |          |         | on the panel, next to `margo-collapsible-content`                                             |
+| `style`            | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state                                                     |
+| `...rest`          | `ComponentProps<"div">`                     |          |         | spread on the panel                                                                           |
 
 `Collapsible.Group` takes:
 

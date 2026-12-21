@@ -4,6 +4,7 @@
   :where(.margo-select) {
     display: inline-flex;
     align-items: center;
+    gap: 0.5rem;
     margin: 0;
     padding: 0;
     font: inherit;
@@ -98,14 +99,6 @@
     height: 1rem;
     align-items: center;
     justify-content: center;
-  }
-
-  :where(.margo-select-icon:last-child) {
-    margin-inline-start: 0.5rem;
-  }
-
-  :where(.margo-select-icon:first-child) {
-    margin-inline-end: 0.5rem;
   }
 
   :where(.margo-select-arrow) {

@@ -11,6 +11,7 @@ ButtonGroup(props: ButtonGroupProps): JSX.Element
 | `disabled`  | `boolean`               |          | `false`   | every item is disabled                             |
 | `loopFocus` | `boolean`               |          | `true`    | the arrows go from the last item back to the first |
 | `render`    | `ReactElement`          |          | `<div />` | the element to render in its place                 |
+| `className` | `string`                |          |           | on the root, next to `margo-button-group`          |
 | `...rest`   | `ComponentProps<"div">` |          |           | spread on the element                              |
 
 ## Parts
@@ -21,15 +22,14 @@ ButtonGroup(props: ButtonGroupProps): JSX.Element
 
 `ButtonGroup.Item` takes:
 
-| Prop              | Type                                       | Required | Default      |                                                                         |
-| ----------------- | ------------------------------------------ | -------- | ------------ | ----------------------------------------------------------------------- |
-| `pressed`         | `boolean`                                  |          |              | whether it is pressed, when controlled: sets `aria-pressed`             |
-| `defaultPressed`  | `boolean`                                  |          | `false`      | whether it is pressed at first, when not controlled                     |
-| `onPressedChange` | `(pressed: boolean, eventDetails) => void` |          |              | called when a press changes it                                          |
-| `disabled`        | `boolean`                                  |          | `false`      | dimmed and not interactive                                              |
-| `busy`            | `boolean`                                  |          | `false`      | looks the same, but can't be pressed                                    |
-| `render`          | `ReactElement`                             |          | `<button />` | the element to render in its place                                      |
-| `...rest`         | `ComponentProps<"button">`                 |          |              | spread on the element: `onClick`, `aria-label`, `children` and the rest |
+| Prop              | Type                                       | Required | Default |                                                                         |
+| ----------------- | ------------------------------------------ | -------- | ------- | ----------------------------------------------------------------------- |
+| `pressed`         | `boolean`                                  |          |         | whether it is pressed, when controlled: sets `aria-pressed`             |
+| `defaultPressed`  | `boolean`                                  |          | `false` | whether it is pressed at first, when not controlled                     |
+| `onPressedChange` | `(pressed: boolean, eventDetails) => void` |          |         | called when a press changes it                                          |
+| `disabled`        | `boolean`                                  |          | `false` | dimmed and not interactive                                              |
+| `busy`            | `boolean`                                  |          | `false` | looks the same, but can't be pressed                                    |
+| `...rest`         | `ComponentProps<"button">`                 |          |         | spread on the element: `onClick`, `aria-label`, `children` and the rest |
 
 ## Data attributes
 

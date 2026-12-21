@@ -6,17 +6,18 @@ One choice among a few: a radio button, and the group that holds its value. Buil
 Radio(props: RadioProps): JSX.Element
 ```
 
-| Prop        | Type                       | Required | Default |                                                               |
-| ----------- | -------------------------- | -------- | ------- | ------------------------------------------------------------- |
-| `value`     | `string`                   | yes      |         | the value the group takes when this one is chosen             |
-| `disabled`  | `boolean`                  |          |         | dimmed and not interactive; the group's `disabled` reaches it |
-| `busy`      | `boolean`                  |          | `false` | looks the same and keeps the focus, but can't be chosen       |
-| `readOnly`  | `boolean`                  |          | `false` | can't be chosen; `busy` sets it too                           |
-| `required`  | `boolean`                  |          |         | a choice is needed before the form is sent                    |
-| `id`        | `string`                   |          |         | on the button: point a `Label` at it with `htmlFor`           |
-| `inputRef`  | `Ref<HTMLInputElement>`    |          |         | a ref to the hidden input                                     |
-| `className` | `string`                   |          |         | on the root, next to `margo-radio`                            |
-| `...rest`   | `ComponentProps<"button">` |          |         | spread on the root, `aria-label` and `ref` included           |
+| Prop        | Type                                        | Required | Default |                                                               |
+| ----------- | ------------------------------------------- | -------- | ------- | ------------------------------------------------------------- |
+| `value`     | `string`                                    | yes      |         | the value the group takes when this one is chosen             |
+| `disabled`  | `boolean`                                   |          |         | dimmed and not interactive; the group's `disabled` reaches it |
+| `busy`      | `boolean`                                   |          | `false` | looks the same and keeps the focus, but can't be chosen       |
+| `readOnly`  | `boolean`                                   |          | `false` | can't be chosen; `busy` sets it too                           |
+| `required`  | `boolean`                                   |          |         | a choice is needed before the form is sent                    |
+| `id`        | `string`                                    |          |         | on the button: point a `Label` at it with `htmlFor`           |
+| `inputRef`  | `Ref<HTMLInputElement>`                     |          |         | a ref to the hidden input                                     |
+| `className` | `string`                                    |          |         | on the root, next to `margo-radio`                            |
+| `style`     | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state                     |
+| `...rest`   | `ComponentProps<"button">`                  |          |         | spread on the root, `aria-label` and `ref` included           |
 
 ## Parts
 
@@ -26,20 +27,21 @@ Radio(props: RadioProps): JSX.Element
 
 `Radio.Group` takes:
 
-| Prop            | Type                                    | Required | Default |                                                                            |
-| --------------- | --------------------------------------- | -------- | ------- | -------------------------------------------------------------------------- |
-| `value`         | `string`                                |          |         | the chosen value, when controlled                                          |
-| `defaultValue`  | `string`                                |          |         | the value chosen at first, when not controlled                             |
-| `onValueChange` | `(value: string, eventDetails) => void` |          |         | called when another radio is chosen                                        |
-| `disabled`      | `boolean`                               |          | `false` | disables every radio in it                                                 |
-| `busy`          | `boolean`                               |          | `false` | every radio looks the same and keeps the focus, but the value can't change |
-| `readOnly`      | `boolean`                               |          | `false` | the value can't change; `busy` sets it too                                 |
-| `required`      | `boolean`                               |          | `false` | a choice is needed before the form is sent                                 |
-| `name`          | `string`                                |          |         | the name the value is sent with in a form                                  |
-| `form`          | `string`                                |          |         | the `id` of the form that owns it, when it is rendered outside             |
-| `inputRef`      | `Ref<HTMLInputElement>`                 |          |         | a ref to the hidden input                                                  |
-| `className`     | `string`                                |          |         | on the group, next to `margo-radio-group`                                  |
-| `...rest`       | `ComponentProps<"div">`                 |          |         | spread on the group, `aria-label` included                                 |
+| Prop            | Type                                        | Required | Default |                                                                            |
+| --------------- | ------------------------------------------- | -------- | ------- | -------------------------------------------------------------------------- |
+| `value`         | `string`                                    |          |         | the chosen value, when controlled                                          |
+| `defaultValue`  | `string`                                    |          |         | the value chosen at first, when not controlled                             |
+| `onValueChange` | `(value: string, eventDetails) => void`     |          |         | called when another radio is chosen                                        |
+| `disabled`      | `boolean`                                   |          | `false` | disables every radio in it                                                 |
+| `busy`          | `boolean`                                   |          | `false` | every radio looks the same and keeps the focus, but the value can't change |
+| `readOnly`      | `boolean`                                   |          | `false` | the value can't change; `busy` sets it too                                 |
+| `required`      | `boolean`                                   |          | `false` | a choice is needed before the form is sent                                 |
+| `name`          | `string`                                    |          |         | the name the value is sent with in a form                                  |
+| `form`          | `string`                                    |          |         | the `id` of the form that owns it, when it is rendered outside             |
+| `inputRef`      | `Ref<HTMLInputElement>`                     |          |         | a ref to the hidden input                                                  |
+| `className`     | `string`                                    |          |         | on the group, next to `margo-radio-group`                                  |
+| `style`         | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state                                  |
+| `...rest`       | `ComponentProps<"div">`                     |          |         | spread on the group, `aria-label` included                                 |
 
 `eventDetails` is Base UI's: it carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change.
 

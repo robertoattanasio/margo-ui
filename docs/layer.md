@@ -31,7 +31,7 @@ Layer(props: LayerProps): JSX.Element
 | `Layer.Popup`   | `div`    | `margo-layer-popup` | `Dialog.Popup` of Base UI                             | a dialog with no look of its own              |
 | `Layer.Close`   | `button` | `margo-button`      | `Dialog.Close` of Base UI                             | closes it; dressed as a [Button](./button.md) |
 
-`Layer.Trigger` and `Layer.Close` take every prop of [Button](./button.md), `render` included. `Layer.Trigger` also takes:
+`Layer.Trigger` and `Layer.Close` take every prop of [Button](./button.md) except `render`: they are always a `<button>`. `Layer.Trigger` also takes:
 
 | Prop      | Type          | Required | Default |                                                                          |
 | --------- | ------------- | -------- | ------- | ------------------------------------------------------------------------ |

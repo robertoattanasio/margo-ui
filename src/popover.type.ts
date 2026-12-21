@@ -11,9 +11,9 @@ export type PopoverProps = BasePopover.Root.Props;
 
 export type PopoverHandle = BasePopover.Handle<unknown>;
 
-export type PopoverTriggerProps = ButtonProps & { handle?: PopoverHandle; payload?: unknown };
+export type PopoverTriggerProps = Omit<ButtonProps, "render"> & { handle?: PopoverHandle; payload?: unknown };
 
-export type PopoverCloseProps = ButtonProps;
+export type PopoverCloseProps = Omit<ButtonProps, "render">;
 
 export type PopoverContentOwnProps = {
   placement?: PopoverPlacement;

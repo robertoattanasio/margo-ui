@@ -6,25 +6,26 @@ A checkbox, with an indeterminate state. Built on Base UI's `Checkbox`.
 Checkbox(props: CheckboxProps): JSX.Element
 ```
 
-| Prop              | Type                                       | Required | Default |                                                                |
-| ----------------- | ------------------------------------------ | -------- | ------- | -------------------------------------------------------------- |
-| `checked`         | `boolean`                                  |          |         | whether it is ticked, when controlled                          |
-| `defaultChecked`  | `boolean`                                  |          | `false` | whether it starts ticked, when not controlled                  |
-| `onCheckedChange` | `(checked: boolean, eventDetails) => void` |          |         | called when it is ticked or unticked                           |
-| `indeterminate`   | `boolean`                                  |          | `false` | a mixed state, neither ticked nor unticked: it draws a bar     |
-| `disabled`        | `boolean`                                  |          | `false` | dimmed, not interactive and out of the tab order               |
-| `busy`            | `boolean`                                  |          | `false` | looks the same and keeps the focus, but its value can't change |
-| `readOnly`        | `boolean`                                  |          | `false` | its value can't change; `busy` sets it too                     |
-| `required`        | `boolean`                                  |          | `false` | must be ticked before its form is sent                         |
-| `name`            | `string`                                   |          |         | the name it is sent with in a form                             |
-| `value`           | `string`                                   |          |         | the value sent when ticked; the browser's default is `"on"`    |
-| `uncheckedValue`  | `string`                                   |          |         | the value sent when not ticked; left out, nothing is sent      |
-| `form`            | `string`                                   |          |         | the `id` of the form that owns it, when it is rendered outside |
-| `id`              | `string`                                   |          |         | on the button: point a `Label` at it with `htmlFor`            |
-| `inputRef`        | `Ref<HTMLInputElement>`                    |          |         | a ref to the hidden input                                      |
-| `parent`          | `boolean`                                  |          | `false` | it controls the other checkboxes of a Base UI `CheckboxGroup`  |
-| `className`       | `string`                                   |          |         | on the root, next to `margo-checkbox`                          |
-| `...rest`         | `ComponentProps<"button">`                 |          |         | spread on the root, `aria-label` and `ref` included            |
+| Prop              | Type                                        | Required | Default |                                                                |
+| ----------------- | ------------------------------------------- | -------- | ------- | -------------------------------------------------------------- |
+| `checked`         | `boolean`                                   |          |         | whether it is ticked, when controlled                          |
+| `defaultChecked`  | `boolean`                                   |          | `false` | whether it starts ticked, when not controlled                  |
+| `onCheckedChange` | `(checked: boolean, eventDetails) => void`  |          |         | called when it is ticked or unticked                           |
+| `indeterminate`   | `boolean`                                   |          | `false` | a mixed state, neither ticked nor unticked: it draws a bar     |
+| `disabled`        | `boolean`                                   |          | `false` | dimmed, not interactive and out of the tab order               |
+| `busy`            | `boolean`                                   |          | `false` | looks the same and keeps the focus, but its value can't change |
+| `readOnly`        | `boolean`                                   |          | `false` | its value can't change; `busy` sets it too                     |
+| `required`        | `boolean`                                   |          | `false` | must be ticked before its form is sent                         |
+| `name`            | `string`                                    |          |         | the name it is sent with in a form                             |
+| `value`           | `string`                                    |          |         | the value sent when ticked; the browser's default is `"on"`    |
+| `uncheckedValue`  | `string`                                    |          |         | the value sent when not ticked; left out, nothing is sent      |
+| `form`            | `string`                                    |          |         | the `id` of the form that owns it, when it is rendered outside |
+| `id`              | `string`                                    |          |         | on the button: point a `Label` at it with `htmlFor`            |
+| `inputRef`        | `Ref<HTMLInputElement>`                     |          |         | a ref to the hidden input                                      |
+| `parent`          | `boolean`                                   |          | `false` | it controls the other checkboxes of a Base UI `CheckboxGroup`  |
+| `className`       | `string`                                    |          |         | on the root, next to `margo-checkbox`                          |
+| `style`           | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state                      |
+| `...rest`         | `ComponentProps<"button">`                  |          |         | spread on the root, `aria-label` and `ref` included            |
 
 `eventDetails` is Base UI's: it carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change.
 

@@ -66,7 +66,7 @@ A component tells its state on its own element, so a rule of the project reads i
 | a state of Margo UI   | `[data-margo-<state>="true"]`                                                            |
 
 - The `data-*` attributes without a value come from Base UI: they are present or absent. The page of each component lists the ones it uses.
-- A `data-margo-*` attribute exists only for a state Base UI doesn't have, such as `active`. It is always set, to `"true"` or `"false"`.
+- A `data-margo-*` attribute exists only for a state Base UI doesn't have, such as `active`. `data-margo-active` is always set, to `"true"` or `"false"`; `data-margo-static` is present or absent; `data-margo-placement` holds a side.
 
 ```css
 .nav-item[data-margo-active="true"] {
