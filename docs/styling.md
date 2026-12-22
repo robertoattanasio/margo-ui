@@ -33,7 +33,11 @@ With Tailwind, import Tailwind first: its own layer order, where `base` comes be
 | a part      | `margo-<component>-<part>`     | `margo-button-label`      |
 | a variant   | `margo-<component>--<variant>` | `margo-border-glow--ring` |
 
-Every component adds its class next to the `className` it receives. A component that renders another one carries both classes: `Popover.Trigger` is a `margo-button`, `Collapsible.Trigger` is a `margo-item margo-collapsible-trigger`.
+Every component adds its class next to the `className` it receives. A component that renders another one carries both classes: `Popover.Trigger` is a `margo-button`, `Collapsible.Trigger` is a `margo-item margo-collapsible-trigger`. Given a `render`, a trigger drops the look of the component it renders: `Popover.Trigger` with `render={<ButtonMicro />}` is a `margo-button-micro`.
+
+## Base UI's props
+
+A component or a part built on Base UI takes every prop of its Base UI part: margo-ui adds its look and its own props, such as `active` and `busy`, and never takes one away. `className` and `style` also take a function of the state, and `render` a function too, as in Base UI. Where margo-ui fills a part with its own elements, such as the mark of a Checkbox or the thumb of a Slider, `children` replaces them.
 
 ## The render prop
 
@@ -102,7 +106,7 @@ Two ways to switch a component off.
 
 - `disabled` is the native state: a `<button>` gets the `disabled` attribute, anything else `aria-disabled="true"`.
 - `busy` is for a moment that will pass, such as a form being sent: the component keeps its look, its value and its place in the tab order, and ignores every attempt to press or change it. It sets `aria-busy="true"`; a [Select](./select.md) sets `aria-readonly="true"` instead. What tells the user that something is happening, a [Spinner](./spinner.md) or a [ProgressBar](./progress-bar.md), is yours to show.
-- Every interactive component takes both: [Button](./button.md), [ButtonIndex](./button-index.md), [ButtonMicro](./button-micro.md), [Item](./item.md), [ButtonGroup](./button-group.md) on its items, [Checkbox](./checkbox.md), [Toggle](./toggle.md), [Radio](./radio.md), [Slider](./slider.md), [Select](./select.md), [Input](./input.md) and [TextArea](./text-area.md) on their control.
+- Every interactive component takes both: [Button](./button.md), [ButtonIndex](./button-index.md), [ButtonMenu](./button-menu.md), [ButtonMicro](./button-micro.md), [Item](./item.md), [ButtonGroup](./button-group.md) and [Menu](./menu.md) on their items, [Checkbox](./checkbox.md), [Toggle](./toggle.md), [Radio](./radio.md), [Slider](./slider.md), [Select](./select.md), [Input](./input.md) and [TextArea](./text-area.md) on their control.
 - To show a button that is only a look, with no behavior at all, render it as a `div`: see [Button](./button.md#behavior).
 
 ```tsx

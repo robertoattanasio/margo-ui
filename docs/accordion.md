@@ -15,19 +15,24 @@ Accordion(props: AccordionProps): JSX.Element
 | `disabled`         | `boolean`                                   |          | `false` | every row is dimmed and none opens                                       |
 | `keepMounted`      | `boolean`                                   |          | `false` | keeps the closed panels in the page                                      |
 | `hiddenUntilFound` | `boolean`                                   |          | `false` | the browser's find-in-page finds the text of a closed panel and opens it |
-| `className`        | `string`                                    |          |         | on the root, next to `margo-accordion`                                   |
+| `className`        | `string \| (state) => string`               |          |         | on the root, next to `margo-collapsible-group margo-accordion`           |
 | `style`            | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state                                |
-| `...rest`          | `ComponentProps<"div">`                     |          |         | spread on the root                                                       |
+| `...rest`          | every prop of Base UI's `Accordion.Root`    |          |         | spread on the root                                                       |
 
 `eventDetails` is Base UI's: it carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change. Base UI's `loopFocus` and `orientation` are accepted too, but deprecated: leave them out.
 
 ## Parts
 
-| Part                | Element  | Class                     | Built on                                    |                                          |
-| ------------------- | -------- | ------------------------- | ------------------------------------------- | ---------------------------------------- |
-| `Accordion.Item`    | `div`    | `margo-accordion-item`    | `Accordion.Item` of Base UI                 | a row and its panel                      |
-| `Accordion.Trigger` | `button` | `margo-accordion-trigger` | `Accordion.Header` and `Trigger` of Base UI | the row; dressed as an [Item](./item.md) |
-| `Accordion.Content` | `div`    | `margo-accordion-content` | `Accordion.Panel` of Base UI                | the panel                                |
+The parts are Base UI's, one for one, and each takes every prop of its Base UI part. margo-ui dresses some of them and leaves the others as they are.
+
+| Part                | Class                                                          | Built on                       |                                                                                              |
+| ------------------- | -------------------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------- |
+| `Accordion.Item`    | `margo-collapsible margo-accordion-item`                       | `Accordion.Item` of Base UI    | a row and its panel                                                                          |
+| `Accordion.Header`  |                                                                | `Accordion.Header` of Base UI  | wraps the trigger; a `div` with no look, unless you set `render`                             |
+| `Accordion.Trigger` | `margo-item margo-collapsible-trigger margo-accordion-trigger` | `Accordion.Trigger` of Base UI | the row that opens and closes the panel; looks like an [Item](./item.md), without its ripple |
+| `Accordion.Panel`   | `margo-collapsible-panel margo-accordion-panel`                | `Accordion.Panel` of Base UI   | the panel                                                                                    |
+
+An item is written `Accordion.Header`, with the `Accordion.Trigger` inside it, then `Accordion.Panel`. Base UI renders its header as a heading; margo-ui's default is a `div`, so the outline of the page stays yours.
 
 `Accordion.Item` takes:
 
@@ -36,37 +41,33 @@ Accordion(props: AccordionProps): JSX.Element
 | `value`        | `string`                                    |          |         | its name in the accordion's `value`; left out, Base UI makes one |
 | `disabled`     | `boolean`                                   |          | `false` | its row is dimmed and doesn't open                               |
 | `onOpenChange` | `(open: boolean, eventDetails) => void`     |          |         | called when this item opens or closes                            |
-| `className`    | `string`                                    |          |         | on the item, next to `margo-accordion-item`                      |
+| `className`    | `string \| (state) => string`               |          |         | on the item, next to `margo-collapsible margo-accordion-item`    |
 | `style`        | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state                        |
-| `...rest`      | `ComponentProps<"div">`                     |          |         | spread on the item                                               |
+| `...rest`      | every prop of Base UI's `Accordion.Item`    |          |         | spread on the item                                               |
 
-`Accordion.Trigger` takes every prop of [Item](./item.md) except `render`, `busy` and `active` included: it is always a `<button>`. Inside it go `Item.Label` and `Item.Icon`.
+`Accordion.Trigger` also takes `active` and `busy`, as an [Item](./item.md) does. It has the look of an Item but no ripple. Your own `render` takes the place of its button: `render={<ButtonMicro />}`, or `render={<div />}` with `nativeButton={false}`. Inside it go `Item.Label` and `Item.Icon`. It keeps the classes `margo-collapsible-trigger` and `margo-accordion-trigger`, your `render` too; `margo-item` goes away with the default button.
 
-`Accordion.Content` takes:
+`Accordion.Panel` takes:
 
-| Prop               | Type                                        | Required | Default |                                                                     |
-| ------------------ | ------------------------------------------- | -------- | ------- | ------------------------------------------------------------------- |
-| `keepMounted`      | `boolean`                                   |          | `false` | keeps this panel in the page while closed                           |
-| `hiddenUntilFound` | `boolean`                                   |          | `false` | the browser's find-in-page finds its text while closed and opens it |
-| `className`        | `string`                                    |          |         | on the panel, next to `margo-accordion-content`                     |
-| `style`            | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state                           |
-| `...rest`          | `ComponentProps<"div">`                     |          |         | spread on the panel                                                 |
+| Prop               | Type                                        | Required | Default |                                                                       |
+| ------------------ | ------------------------------------------- | -------- | ------- | --------------------------------------------------------------------- |
+| `keepMounted`      | `boolean`                                   |          | `false` | keeps this panel in the page while closed                             |
+| `hiddenUntilFound` | `boolean`                                   |          | `false` | the browser's find-in-page finds its text while closed and opens it   |
+| `className`        | `string \| (state) => string`               |          |         | on the panel, next to `margo-collapsible-panel margo-accordion-panel` |
+| `style`            | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state                             |
+| `...rest`          | every prop of Base UI's `Accordion.Panel`   |          |         | spread on the panel                                                   |
 
-Every part also carries the class of the [Collapsible](./collapsible.md) part it looks like: the root `margo-collapsible-group`, the item `margo-collapsible`, the trigger `margo-item margo-collapsible-trigger`, the panel `margo-collapsible-content`. A rule written for one styles the other.
-
-## Structure
-
-The trigger is wrapped in a `div`, Base UI's `Accordion.Header`, with no class and no look. It is a `div`, not a heading: the outline of the page stays yours.
+Every dressed part also carries the class of the [Collapsible](./collapsible.md) part it looks like: the root `margo-collapsible-group`, the item `margo-collapsible`, the trigger `margo-collapsible-trigger`, next to the `margo-item` of its default button, the panel `margo-collapsible-panel`. A rule written for one styles the other.
 
 ## Data attributes
 
-| Attribute                                  | On                          |                                             |
-| ------------------------------------------ | --------------------------- | ------------------------------------------- |
-| `data-open`                                | the item, the panel         | present while the item is open              |
-| `data-panel-open`                          | the trigger                 | present while its panel is open             |
-| `data-disabled`                            | every part                  | present when disabled                       |
-| `data-index`                               | the item, trigger and panel | the position of the item, from `0`          |
-| `data-starting-style`, `data-ending-style` | the panel                   | present while it opens, and while it closes |
+| Attribute                                  | On                                  |                                             |
+| ------------------------------------------ | ----------------------------------- | ------------------------------------------- |
+| `data-open`                                | the item, the header, the panel     | present while the item is open              |
+| `data-panel-open`                          | the trigger                         | present while its panel is open             |
+| `data-disabled`                            | every part                          | present when disabled                       |
+| `data-index`                               | the item, header, trigger and panel | the position of the item, from `0`          |
+| `data-starting-style`, `data-ending-style` | the panel                           | present while it opens, and while it closes |
 
 The trigger also has `aria-expanded`, and `aria-controls` while the panel is in the page.
 
@@ -83,7 +84,7 @@ The trigger also has `aria-expanded`, and `aria-controls` while the panel is in 
 - Each trigger is a button and a stop in the tab order: Tab moves between the rows, a click, Enter and Space open and close.
 - A closed panel is not in the page, unless `keepMounted` or `hiddenUntilFound` say otherwise.
 - It looks like a [Collapsible.Group](./collapsible.md): one box with a `border` token wide border and the radius, a line between the rows, the chevron that turns, the panel that slides open in 300ms. The panel has no padding: the space around its content is yours.
-- `disabled` on the root, on an item or on a trigger dims the row to 40% opacity and stops it from opening.
+- `disabled` on the root, on an item or on a trigger dims the row to 40% opacity and stops it from opening. `busy` on a trigger keeps the look and stops it the same way.
 - Its transitions drop to `1ms` under `prefers-reduced-motion: reduce`.
 
 Class: `margo-accordion`.
@@ -95,22 +96,26 @@ Stylesheet: `margo-ui/accordion.css`, which brings `margo-ui/collapsible.css` an
 ```tsx
 <Accordion defaultValue={["shipping"]}>
   <Accordion.Item value="shipping">
-    <Accordion.Trigger>
-      <Item.Label>Shipping</Item.Label>
-      <Item.Icon />
-    </Accordion.Trigger>
-    <Accordion.Content>
+    <Accordion.Header>
+      <Accordion.Trigger>
+        <Item.Label>Shipping</Item.Label>
+        <Item.Icon />
+      </Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel>
       <p style={{ padding: "0.75rem" }}>Standard shipping takes three to five days.</p>
-    </Accordion.Content>
+    </Accordion.Panel>
   </Accordion.Item>
   <Accordion.Item value="returns">
-    <Accordion.Trigger>
-      <Item.Label>Returns</Item.Label>
-      <Item.Icon />
-    </Accordion.Trigger>
-    <Accordion.Content>
+    <Accordion.Header>
+      <Accordion.Trigger>
+        <Item.Label>Returns</Item.Label>
+        <Item.Icon />
+      </Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel>
       <p style={{ padding: "0.75rem" }}>Send it back within thirty days.</p>
-    </Accordion.Content>
+    </Accordion.Panel>
   </Accordion.Item>
 </Accordion>
 ```

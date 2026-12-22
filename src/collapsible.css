@@ -3,12 +3,12 @@
 @import "./item.css";
 
 @layer components.core {
-  :where(.margo-collapsible-content) {
+  :where(.margo-collapsible-panel) {
     overflow: hidden;
     height: var(--margo-collapsible-height, var(--collapsible-panel-height));
   }
 
-  :where(.margo-collapsible-content:is([data-starting-style], [data-ending-style])) {
+  :where(.margo-collapsible-panel:is([data-starting-style], [data-ending-style])) {
     height: 0;
   }
 }
@@ -62,13 +62,13 @@
     --margo-collapsible-radius-bottom: calc(var(--margo-radius) - var(--margo-border));
   }
 
-  :where(.margo-collapsible-content) {
+  :where(.margo-collapsible-panel) {
     font-size: 0.875rem;
     transition: height 300ms cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :where(.margo-collapsible-content) {
+    :where(.margo-collapsible-panel) {
       transition-duration: 1ms;
     }
 

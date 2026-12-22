@@ -4,12 +4,9 @@
   :where(.margo-toggle) {
     position: relative;
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
     font: inherit;
     cursor: pointer;
     outline-style: none;
@@ -17,12 +14,6 @@
     user-select: none;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
-  }
-
-  :where(.margo-toggle-track) {
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
     container-type: inline-size;
   }
 
@@ -31,11 +22,11 @@
     transition-duration: 0s;
   }
 
-  :where(.margo-toggle[data-checked] .margo-toggle-thumb) {
+  :where(.margo-toggle-thumb[data-checked]) {
     translate: calc(100cqi - 100%) 0;
   }
 
-  :where(.margo-toggle[data-checked] .margo-toggle-thumb:dir(rtl)) {
+  :where(.margo-toggle-thumb[data-checked]:dir(rtl)) {
     translate: calc(100% - 100cqi) 0;
   }
 
@@ -45,7 +36,7 @@
 }
 
 @layer components.margo {
-  :where(.margo-toggle-track) {
+  :where(.margo-toggle) {
     width: 2.25rem;
     height: 1.25rem;
     padding: 0.125rem;
@@ -68,23 +59,23 @@
     transition-timing-function: ease-out;
   }
 
-  :where(.margo-toggle[data-checked] .margo-toggle-track) {
+  :where(.margo-toggle[data-checked]) {
     border-color: var(--margo-color-primary);
     color: var(--margo-color-primary);
   }
 
   @media (hover: hover) {
-    :where(.margo-toggle:hover .margo-toggle-track) {
+    :where(.margo-toggle:hover) {
       border-color: var(--margo-color-on-main);
     }
   }
 
-  :where(.margo-toggle:focus-visible .margo-toggle-track) {
+  :where(.margo-toggle:focus-visible) {
     outline: 1px solid var(--margo-color-on-main);
     outline-offset: 1px;
   }
 
-  :where(.margo-toggle:active:not([aria-busy="true"]) .margo-toggle-track) {
+  :where(.margo-toggle:active:not([aria-busy="true"])) {
     scale: 0.92;
   }
 
@@ -93,7 +84,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :where(.margo-toggle-track, .margo-toggle-thumb) {
+    :where(.margo-toggle, .margo-toggle-thumb) {
       transition-duration: 1ms;
     }
   }

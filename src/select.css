@@ -1,5 +1,7 @@
 @layer base, components.core, components.margo;
 
+@import "./button-menu.css";
+
 @layer components.core {
   :where(.margo-select) {
     display: inline-flex;
@@ -29,6 +31,14 @@
     pointer-events: none;
   }
 
+  :where(.margo-select-item-text) {
+    overflow-x: clip;
+    min-width: 0;
+    flex: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   :where(.margo-select:is([data-disabled], [aria-readonly="true"])) {
     cursor: auto;
     pointer-events: none;
@@ -36,20 +46,7 @@
 
   :where(.margo-select-positioner) {
     z-index: 110;
-    min-width: var(--anchor-width);
-  }
-
-  :where(.margo-select-item) {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    outline-style: none;
-    -webkit-user-select: none;
-    user-select: none;
-  }
-
-  :where(.margo-select-item[data-disabled]) {
-    pointer-events: none;
+    width: var(--anchor-width);
   }
 }
 
@@ -129,7 +126,7 @@
     scale: 0.98;
   }
 
-  :where(.margo-select-content) {
+  :where(.margo-select-list) {
     display: flex;
     overflow-y: auto;
     max-height: min(14rem, var(--available-height));
@@ -138,24 +135,6 @@
     padding: 0.5rem;
     font-size: 0.875rem;
     overscroll-behavior: contain;
-  }
-
-  :where(.margo-select-item) {
-    min-height: 2rem;
-    padding-inline: 0.5rem;
-    border-radius: var(--margo-radius-sm);
-  }
-
-  :where(.margo-select-item[data-highlighted]) {
-    background-color: var(--margo-color-surface);
-  }
-
-  :where(.margo-select-item[data-selected]) {
-    color: var(--margo-color-primary);
-  }
-
-  :where(.margo-select-item[data-disabled]) {
-    opacity: 0.4;
   }
 
   @media (prefers-reduced-motion: reduce) {

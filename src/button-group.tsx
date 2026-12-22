@@ -2,28 +2,35 @@ import { Toggle } from "@base-ui/react/toggle";
 import { Toolbar } from "@base-ui/react/toolbar";
 
 import type { ButtonGroupItemProps, ButtonGroupProps } from "./button-group.type.js";
-import { join } from "./join.helper.js";
+import { joinState } from "./join.helper.js";
 
 export const ButtonGroup = ({ className, ...rest }: ButtonGroupProps) => {
-  return <Toolbar.Root {...rest} className={join("margo-button-group", className)} />;
+  return <Toolbar.Root {...rest} className={joinState("margo-button-group", className)} />;
 };
 
-ButtonGroup.Item = ({
-  pressed,
-  defaultPressed,
-  onPressedChange,
-  disabled = false,
-  busy = false,
-  className,
-  ...rest
-}: ButtonGroupItemProps) => {
+ButtonGroup.Item = ({ disabled = false, busy = false, nativeButton, className, ...rest }: ButtonGroupItemProps) => {
   return (
     <Toolbar.Button
-      {...rest}
       disabled={disabled || busy}
       aria-busy={busy || undefined}
-      render={<Toggle pressed={pressed} defaultPressed={defaultPressed} onPressedChange={onPressedChange} />}
-      className={join("margo-press margo-button-group-item", className)}
+      nativeButton={nativeButton}
+      render={
+        <Toggle
+          {...rest}
+          nativeButton={nativeButton}
+          className={joinState("margo-press margo-button-group-item", className)}
+        />
+      }
     />
   );
 };
+
+ButtonGroup.Button = Toolbar.Button;
+
+ButtonGroup.Link = Toolbar.Link;
+
+ButtonGroup.Input = Toolbar.Input;
+
+ButtonGroup.Group = Toolbar.Group;
+
+ButtonGroup.Separator = Toolbar.Separator;

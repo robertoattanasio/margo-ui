@@ -1,24 +1,37 @@
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 
-import { join } from "./join.helper.js";
-import type { TooltipContentProps, TooltipProps, TooltipTriggerProps } from "./tooltip.type.js";
+import { joinState } from "./join.helper.js";
+import type { TooltipPopupProps, TooltipPositionerProps, TooltipProps, TooltipTriggerProps } from "./tooltip.type.js";
 
 export const Tooltip = (props: TooltipProps) => {
   return <BaseTooltip.Root {...props} />;
 };
 
-Tooltip.Trigger = ({ delay = 400, className, ...rest }: TooltipTriggerProps) => {
-  return <BaseTooltip.Trigger {...rest} delay={delay} className={join("margo-tooltip-trigger", className)} />;
+Tooltip.Provider = BaseTooltip.Provider;
+
+Tooltip.Trigger = ({ className, ...rest }: TooltipTriggerProps) => {
+  return <BaseTooltip.Trigger {...rest} className={joinState("margo-tooltip-trigger", className)} />;
 };
 
-Tooltip.createHandle = BaseTooltip.createHandle;
+Tooltip.Portal = BaseTooltip.Portal;
 
-Tooltip.Content = ({ placement = "top", className, ...rest }: TooltipContentProps) => {
+Tooltip.Positioner = ({ className, ...rest }: TooltipPositionerProps) => {
   return (
-    <BaseTooltip.Portal>
-      <BaseTooltip.Positioner side={placement} sideOffset={6} className="margo-tooltip">
-        <BaseTooltip.Popup {...rest} className={join("margo-tooltip-content", className)} />
-      </BaseTooltip.Positioner>
-    </BaseTooltip.Portal>
+    <BaseTooltip.Positioner
+      side="top"
+      sideOffset={6}
+      {...rest}
+      className={joinState("margo-tooltip-positioner", className)}
+    />
   );
 };
+
+Tooltip.Popup = ({ className, ...rest }: TooltipPopupProps) => {
+  return <BaseTooltip.Popup {...rest} className={joinState("margo-tooltip", className)} />;
+};
+
+Tooltip.Arrow = BaseTooltip.Arrow;
+
+Tooltip.Viewport = BaseTooltip.Viewport;
+
+Tooltip.createHandle = BaseTooltip.createHandle;

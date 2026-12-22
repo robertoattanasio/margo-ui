@@ -1,28 +1,32 @@
 import type { Select as BaseSelect } from "@base-ui/react/select";
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
 
-import type { MargoBusyProps, MargoProps } from "./base.type.js";
+import type { MargoBusyProps } from "./base.type.js";
 
 export type SelectOption = {
   value: string;
   label: ReactNode;
 };
 
-export type SelectProps = Omit<BaseSelect.Root.Props<string>, "multiple" | "onValueChange"> &
-  MargoBusyProps & {
-    onValueChange?: (value: string, eventDetails: BaseSelect.Root.ChangeEventDetails) => void;
-  };
+export type SelectProps<Multiple extends boolean | undefined = false> = BaseSelect.Root.Props<string, Multiple> &
+  MargoBusyProps;
 
 export type SelectOwnProps = {
   active?: boolean;
 };
 
-export type SelectControlProps = ComponentProps<"button"> & SelectOwnProps;
+export type SelectTriggerProps = BaseSelect.Trigger.Props & SelectOwnProps;
 
-export type SelectValueProps = Omit<ComponentProps<"span">, "children"> & { placeholder?: ReactNode };
+export type SelectValueProps = BaseSelect.Value.Props;
 
-export type SelectIconProps = ComponentProps<"span"> & MargoProps;
+export type SelectIconProps = BaseSelect.Icon.Props;
 
-export type SelectContentProps = ComponentProps<"div">;
+export type SelectPositionerProps = BaseSelect.Positioner.Props;
 
-export type SelectItemProps = ComponentProps<"div"> & { value: string; disabled?: boolean };
+export type SelectPopupProps = BaseSelect.Popup.Props;
+
+export type SelectListProps = BaseSelect.List.Props;
+
+export type SelectItemProps = BaseSelect.Item.Props & MargoBusyProps;
+
+export type SelectItemTextProps = BaseSelect.ItemText.Props;

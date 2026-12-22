@@ -1,18 +1,14 @@
 import type { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 
-import type { ItemProps } from "./item.type.js";
+import type { MargoBusyProps } from "./base.type.js";
+import type { ItemOwnProps } from "./item.type.js";
 
-export type AccordionProps = Omit<BaseAccordion.Root.Props<string>, "className" | "render"> & {
-  className?: string;
-};
+export type AccordionProps = BaseAccordion.Root.Props;
 
-export type AccordionItemProps = Omit<BaseAccordion.Item.Props, "className" | "render" | "value"> & {
-  value?: string;
-  className?: string;
-};
+export type AccordionItemProps = BaseAccordion.Item.Props;
 
-export type AccordionTriggerProps = Omit<ItemProps, "render">;
+export type AccordionHeaderProps = BaseAccordion.Header.Props;
 
-export type AccordionContentProps = Omit<BaseAccordion.Panel.Props, "className" | "render"> & {
-  className?: string;
-};
+export type AccordionTriggerProps = BaseAccordion.Trigger.Props & ItemOwnProps & MargoBusyProps;
+
+export type AccordionPanelProps = BaseAccordion.Panel.Props;

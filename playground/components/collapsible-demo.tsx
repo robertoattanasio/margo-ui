@@ -11,7 +11,7 @@ export const CollapsibleDemo = () => {
             <Item.Label>Shipping</Item.Label>
             <Item.Icon />
           </Collapsible.Trigger>
-          <Collapsible.Content>
+          <Collapsible.Panel>
             <p style={{ padding: "0.75rem" }}>
               Standard shipping takes three to five days. Orders placed before noon leave the warehouse the same day;
               the others leave the next morning. You get a tracking link by email as soon as the parcel is picked up,
@@ -20,7 +20,7 @@ export const CollapsibleDemo = () => {
               comes back to us. Express shipping takes one day and is free above a hundred euros. Islands and remote
               areas can take two days more.
             </p>
-          </Collapsible.Content>
+          </Collapsible.Panel>
         </Collapsible>
       </Case>
       <Case title="Group" description="Joined in one box, with a line between the rows.">
@@ -30,7 +30,7 @@ export const CollapsibleDemo = () => {
               <Item.Label>Shipping</Item.Label>
               <Item.Icon />
             </Collapsible.Trigger>
-            <Collapsible.Content>
+            <Collapsible.Panel>
               <p style={{ padding: "0.75rem" }}>
                 Standard shipping takes three to five days. Orders placed before noon leave the warehouse the same day;
                 the others leave the next morning. You get a tracking link by email as soon as the parcel is picked up,
@@ -39,16 +39,16 @@ export const CollapsibleDemo = () => {
                 comes back to us. Express shipping takes one day and is free above a hundred euros. Islands and remote
                 areas can take two days more.
               </p>
-            </Collapsible.Content>
+            </Collapsible.Panel>
           </Collapsible>
           <Collapsible defaultOpen>
             <Collapsible.Trigger>
               <Item.Label>Returns</Item.Label>
               <Item.Icon />
             </Collapsible.Trigger>
-            <Collapsible.Content>
+            <Collapsible.Panel>
               <p style={{ padding: "0.75rem" }}>Send it back within thirty days.</p>
-            </Collapsible.Content>
+            </Collapsible.Panel>
           </Collapsible>
         </Collapsible.Group>
       </Case>
@@ -62,18 +62,18 @@ export const CollapsibleDemo = () => {
               <Item.Label>Disabled</Item.Label>
               <Item.Icon />
             </Collapsible.Trigger>
-            <Collapsible.Content>
+            <Collapsible.Panel>
               <p style={{ padding: "0.75rem" }}>Hidden.</p>
-            </Collapsible.Content>
+            </Collapsible.Panel>
           </Collapsible>
           <Collapsible>
             <Collapsible.Trigger id="busy-collapsible" busy>
               <Item.Label>Busy</Item.Label>
               <Item.Icon />
             </Collapsible.Trigger>
-            <Collapsible.Content>
+            <Collapsible.Panel>
               <p style={{ padding: "0.75rem" }}>Hidden.</p>
-            </Collapsible.Content>
+            </Collapsible.Panel>
           </Collapsible>
         </div>
       </Case>

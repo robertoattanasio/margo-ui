@@ -11,13 +11,18 @@ export const MenuDemo = () => {
           <Menu.Trigger id="menu-trigger">
             <Button.Label>actions</Button.Label>
           </Menu.Trigger>
-          <Menu.Content>
-            <Menu.Item>Rename</Menu.Item>
-            <Menu.Item>Duplicate</Menu.Item>
-            <Menu.Item disabled>Move</Menu.Item>
-            <Menu.Separator />
-            <Menu.Item>Delete</Menu.Item>
-          </Menu.Content>
+          <Menu.Portal>
+            <Menu.Positioner>
+              <Menu.Popup>
+                <Menu.Item>Rename</Menu.Item>
+                <Menu.Item>Duplicate</Menu.Item>
+                <Menu.Item disabled>Move</Menu.Item>
+                <Menu.Item busy>Archive</Menu.Item>
+                <Menu.Separator />
+                <Menu.Item>Delete</Menu.Item>
+              </Menu.Popup>
+            </Menu.Positioner>
+          </Menu.Portal>
         </Menu>
       </Case>
       <Case title="With icons" description="An icon before the text, with the gap of the item between them.">
@@ -25,16 +30,20 @@ export const MenuDemo = () => {
           <Menu.Trigger>
             <Button.Label>with icons</Button.Label>
           </Menu.Trigger>
-          <Menu.Content align="end">
-            <Menu.Item>
-              <Square />
-              Rename
-            </Menu.Item>
-            <Menu.Item>
-              <Square />
-              Duplicate
-            </Menu.Item>
-          </Menu.Content>
+          <Menu.Portal>
+            <Menu.Positioner align="end">
+              <Menu.Popup>
+                <Menu.Item>
+                  <Square />
+                  Rename
+                </Menu.Item>
+                <Menu.Item>
+                  <Square />
+                  Duplicate
+                </Menu.Item>
+              </Menu.Popup>
+            </Menu.Positioner>
+          </Menu.Portal>
         </Menu>
       </Case>
     </Section>

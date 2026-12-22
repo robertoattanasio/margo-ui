@@ -18,22 +18,25 @@ const Confirm = () => {
       <Layer.Trigger id="dialog-open">
         <Button.Label>open</Button.Label>
       </Layer.Trigger>
-      <Layer.Content>
-        <Dialog aria-labelledby="dialog-title">
-          <Header>
-            <Header.Title id="dialog-title">Delete project</Header.Title>
-          </Header>
-          <Dialog.Body>This can&apos;t be undone.</Dialog.Body>
-          <Dialog.Footer>
-            <Layer.Close>
-              <Button.Label>cancel</Button.Label>
-            </Layer.Close>
-            <Layer.Close active>
-              <Button.Label>delete</Button.Label>
-            </Layer.Close>
-          </Dialog.Footer>
-        </Dialog>
-      </Layer.Content>
+      <Layer.Portal>
+        <Layer.Backdrop />
+        <Layer.Viewport>
+          <Dialog aria-labelledby="dialog-title">
+            <Header>
+              <Header.Title id="dialog-title">Delete project</Header.Title>
+            </Header>
+            <Dialog.Body>This can&apos;t be undone.</Dialog.Body>
+            <Dialog.Footer>
+              <Layer.Close>
+                <Button.Label>cancel</Button.Label>
+              </Layer.Close>
+              <Layer.Close active>
+                <Button.Label>delete</Button.Label>
+              </Layer.Close>
+            </Dialog.Footer>
+          </Dialog>
+        </Layer.Viewport>
+      </Layer.Portal>
     </Layer>
   );
 };

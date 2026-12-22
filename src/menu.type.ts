@@ -1,25 +1,26 @@
 import type { Menu as BaseMenu } from "@base-ui/react/menu";
-import type { ComponentProps } from "react";
 
-import type { ButtonProps } from "./button.type.js";
-
-export type MenuPlacement = "top" | "right" | "bottom" | "left";
-
-export type MenuAlign = "start" | "center" | "end";
+import type { MargoBusyProps } from "./base.type.js";
+import type { ButtonOwnProps } from "./button.type.js";
 
 export type MenuProps = BaseMenu.Root.Props;
 
 export type MenuHandle = BaseMenu.Handle<unknown>;
 
-export type MenuTriggerProps = Omit<ButtonProps, "render"> & { handle?: MenuHandle; payload?: unknown };
+export type MenuTriggerProps = BaseMenu.Trigger.Props & ButtonOwnProps & MargoBusyProps;
 
-export type MenuContentOwnProps = {
-  placement?: MenuPlacement;
-  align?: MenuAlign;
-};
+export type MenuPositionerProps = BaseMenu.Positioner.Props;
 
-export type MenuContentProps = ComponentProps<"div"> & MenuContentOwnProps;
+export type MenuPopupProps = BaseMenu.Popup.Props;
 
-export type MenuItemProps = ComponentProps<"div"> & { disabled?: boolean; closeOnClick?: boolean };
+export type MenuItemProps = BaseMenu.Item.Props & MargoBusyProps;
 
-export type MenuSeparatorProps = ComponentProps<"div">;
+export type MenuLinkItemProps = BaseMenu.LinkItem.Props;
+
+export type MenuCheckboxItemProps = BaseMenu.CheckboxItem.Props & MargoBusyProps;
+
+export type MenuRadioItemProps = BaseMenu.RadioItem.Props & MargoBusyProps;
+
+export type MenuSubmenuTriggerProps = BaseMenu.SubmenuTrigger.Props & MargoBusyProps;
+
+export type MenuSeparatorProps = BaseMenu.Separator.Props;

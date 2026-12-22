@@ -1,17 +1,13 @@
 import type { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import type { ComponentProps } from "react";
 
-import type { MargoProps } from "./base.type.js";
-import type { ItemProps } from "./item.type.js";
+import type { MargoBusyProps, MargoProps } from "./base.type.js";
+import type { ItemOwnProps } from "./item.type.js";
 
-export type CollapsibleProps = Omit<BaseCollapsible.Root.Props, "className" | "render"> & {
-  className?: string;
-};
+export type CollapsibleProps = BaseCollapsible.Root.Props;
 
-export type CollapsibleTriggerProps = Omit<ItemProps, "render">;
+export type CollapsibleTriggerProps = BaseCollapsible.Trigger.Props & ItemOwnProps & MargoBusyProps;
 
-export type CollapsibleContentProps = Omit<BaseCollapsible.Panel.Props, "className" | "render"> & {
-  className?: string;
-};
+export type CollapsiblePanelProps = BaseCollapsible.Panel.Props;
 
 export type CollapsibleGroupProps = ComponentProps<"div"> & MargoProps;

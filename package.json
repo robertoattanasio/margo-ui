@@ -51,6 +51,7 @@
     "./blockquote.css": "./src/blockquote.css",
     "./button-group.css": "./src/button-group.css",
     "./button-index.css": "./src/button-index.css",
+    "./button-menu.css": "./src/button-menu.css",
     "./button-micro.css": "./src/button-micro.css",
     "./button.css": "./src/button.css",
     "./callout.css": "./src/callout.css",

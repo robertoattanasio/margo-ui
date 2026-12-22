@@ -1,6 +1,6 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 
-import { join } from "./join.helper.js";
+import { join, joinState } from "./join.helper.js";
 import { renderElement } from "./render.helper.js";
 import type { SheetBodyProps, SheetFooterProps, SheetProps } from "./sheet.type.js";
 
@@ -10,7 +10,7 @@ export const Sheet = ({ placement = "right", className, ...rest }: SheetProps) =
       {...rest}
       data-margo-placement={placement}
       data-margo-travel
-      className={join("margo-sheet", className)}
+      className={joinState("margo-sheet", className)}
     />
   );
 };

@@ -21,6 +21,7 @@ Import the tokens and base styles once, then the stylesheet of every component y
 ```css
 @import "margo-ui/css";
 @import "margo-ui/button.css";
+@import "margo-ui/button-menu.css";
 @import "margo-ui/popover.css";
 ```
 
@@ -31,7 +32,7 @@ Each component stylesheet brings the ones it builds on, and the order of the imp
 Then import and compose the components you need:
 
 ```tsx
-import { Button, Item, Popover } from "margo-ui";
+import { Button, ButtonMenu, Popover } from "margo-ui";
 
 <Button onClick={save}>
   <Button.Label>save</Button.Label>
@@ -41,11 +42,15 @@ import { Button, Item, Popover } from "margo-ui";
   <Popover.Trigger>
     <Button.Label>sort</Button.Label>
   </Popover.Trigger>
-  <Popover.Content>
-    <Item onClick={newest}>
-      <Item.Label>Newest</Item.Label>
-    </Item>
-  </Popover.Content>
+  <Popover.Portal>
+    <Popover.Positioner>
+      <Popover.Popup>
+        <ButtonMenu onClick={newest}>
+          <ButtonMenu.Label>Newest</ButtonMenu.Label>
+        </ButtonMenu>
+      </Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
 </Popover>;
 ```
 
@@ -64,6 +69,7 @@ Along with the components, Margo UI includes decorators that add effects to othe
 - [Button](./docs/button.md): a button with a ripple, and parts for an icon and a label
 - [ButtonGroup](./docs/button-group.md): a row of joined buttons, each one pressed or not
 - [ButtonIndex](./docs/button-index.md): a text link for lists, with a short line that stretches on hover and focus
+- [ButtonMenu](./docs/button-menu.md): the row of a menu, a select or a popover
 - [ButtonMicro](./docs/button-micro.md): a small, plain text button
 - [Callout](./docs/callout.md): a highlighted note, with an optional title
 - [Card](./docs/card.md): a surface with a border and a radius

@@ -3,7 +3,7 @@
 @import "./collapsible.css";
 
 @layer components.core {
-  :where(.margo-accordion-content) {
+  :where(.margo-accordion-panel) {
     --margo-collapsible-height: var(--accordion-panel-height);
   }
 }

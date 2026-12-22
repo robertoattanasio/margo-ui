@@ -3,13 +3,8 @@ import type { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 
 import type { MargoBusyProps } from "./base.type.js";
 
-export type RadioProps = Omit<BaseRadio.Root.Props, "className" | "render" | "nativeButton" | "value"> &
-  MargoBusyProps & {
-    value: string;
-    className?: string;
-  };
+export type RadioProps = BaseRadio.Root.Props & MargoBusyProps;
 
-export type RadioGroupProps = Omit<BaseRadioGroup.Props<string>, "className" | "render"> &
-  MargoBusyProps & {
-    className?: string;
-  };
+export type RadioIndicatorProps = BaseRadio.Indicator.Props;
+
+export type RadioGroupProps = BaseRadioGroup.Props & MargoBusyProps;

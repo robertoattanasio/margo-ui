@@ -1,27 +1,31 @@
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 
 import type {
-  CollapsibleContentProps,
   CollapsibleGroupProps,
+  CollapsiblePanelProps,
   CollapsibleProps,
   CollapsibleTriggerProps,
 } from "./collapsible.type.js";
 import { Item } from "./item.js";
-import { join } from "./join.helper.js";
+import { join, joinState } from "./join.helper.js";
 import { renderElement } from "./render.helper.js";
 
 export const Collapsible = ({ className, ...rest }: CollapsibleProps) => {
-  return <BaseCollapsible.Root {...rest} className={join("margo-collapsible", className)} />;
+  return <BaseCollapsible.Root {...rest} className={joinState("margo-collapsible", className)} />;
 };
 
 Collapsible.Trigger = ({ className, ...rest }: CollapsibleTriggerProps) => {
   return (
-    <BaseCollapsible.Trigger render={<Item {...rest} className={join("margo-collapsible-trigger", className)} />} />
+    <BaseCollapsible.Trigger
+      render={<Item />}
+      {...rest}
+      className={joinState("margo-collapsible-trigger", className)}
+    />
   );
 };
 
-Collapsible.Content = ({ className, ...rest }: CollapsibleContentProps) => {
-  return <BaseCollapsible.Panel {...rest} className={join("margo-collapsible-content", className)} />;
+Collapsible.Panel = ({ className, ...rest }: CollapsiblePanelProps) => {
+  return <BaseCollapsible.Panel {...rest} className={joinState("margo-collapsible-panel", className)} />;
 };
 
 Collapsible.Group = ({ render, className, ...rest }: CollapsibleGroupProps) => {
