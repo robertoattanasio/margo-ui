@@ -29,13 +29,13 @@ Input(props: InputProps): JSX.Element
 
 `Input.Control` takes:
 
-| Prop       | Type                      | Required | Default     |                                                                                    |
-| ---------- | ------------------------- | -------- | ----------- | ---------------------------------------------------------------------------------- |
-| `disabled` | `boolean`                 |          | `false`     | native `disabled`: the whole box is dimmed and not interactive                     |
-| `busy`     | `boolean`                 |          | `false`     | looks the same and keeps the focus, but its text can't change                      |
-| `readOnly` | `boolean`                 |          | `false`     | native `readOnly`; `busy` sets it too                                              |
-| `render`   | `ReactElement`            |          | `<input />` | the element to render in its place                                                 |
-| `...rest`  | `ComponentProps<"input">` |          |             | spread on the input: `value`, `onChange`, `type`, `placeholder`, `id` and the rest |
+| Prop       | Type                                             | Required | Default     |                                                                                    |
+| ---------- | ------------------------------------------------ | -------- | ----------- | ---------------------------------------------------------------------------------- |
+| `disabled` | `boolean`                                        |          | `false`     | native `disabled`: the whole box is dimmed and not interactive                     |
+| `busy`     | `boolean`                                        |          | `false`     | looks the same and keeps the focus, but its text can't change                      |
+| `readOnly` | `boolean`                                        |          | `false`     | native `readOnly`; `busy` sets it too                                              |
+| `render`   | `ReactElement \| (props, state) => ReactElement` |          | `<input />` | the element to render in its place                                                 |
+| `...rest`  | every prop of Base UI's `Input`                  |          |             | spread on the input: `value`, `onChange`, `type`, `placeholder`, `id` and the rest |
 
 Icon and control sit in the order they are written, with `0.25rem` between them: an icon after the control ends at the edge of the box.
 

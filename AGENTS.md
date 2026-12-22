@@ -37,7 +37,8 @@ src/
   press.helper.ts            pressKindOf: button, link or only a look
   chevron.tsx                the default arrow, never exported
   render.helper.ts           renderElement: render for the components that are only a look
-  join.helper.ts             joins class names
+  join.helper.ts             join, and joinState for a className that can be a function of the state
+  superset.type.ts           checks that every dressed part takes every prop of its Base UI part
 docs/
   <name-kebab-case>.md       one page per component and per decorator, flat
 ```
@@ -64,10 +65,11 @@ Everything in code is in English.
 ## Components
 
 - A component wraps its Base UI counterpart, or renders through `renderElement` when it is only a look: it adds its `margo-<component>` class, joined with the consumer's `className` by `join`, and the props that are only margo-ui's, such as `active` and `busy`. Classes are never merged: the consumer's win through the cascade.
-- A root that holds state takes every prop of the Base UI root, never a hand-written subset: its type is `Omit<Base<Name>.Root.Props, "className" | "render">` plus what margo-ui adds. A prop is left out only when the look cannot follow it: `multiple` on Select, `orientation` on ButtonGroup, `nativeButton` where the element is always a button, `children` on Slider. State follows Base UI's names: `open`, `defaultOpen`, `onOpenChange`; `value`, `defaultValue`, `onValueChange`; `checked`, `defaultChecked`, `onCheckedChange`. Every one works controlled and not controlled.
-- No behaviour of our own on top of Base UI. The exceptions are `busy`, what a link needs, since Base UI's `Button` refuses links, and the click on the box of an Input, which focuses its control.
-- Button, Item, ButtonIndex and ButtonMicro are a `Press`: Base UI's `Button` for a `<button>`, the element itself for a link (`<a>` or a component), and only a look for any other tag. A trigger that looks like a button renders a margo-ui `Button` or `Item` through Base UI's `render`, and is always a `<button>`, so it takes no `render` of its own: `Layer.Trigger`, `Popover.Trigger`, `Menu.Trigger`, `Collapsible.Trigger`.
-- A component that floats (Layer, Popover, Menu, Select, Tooltip) has a `Content` part that renders Base UI's `Portal`, `Positioner` and `Popup` together. Layer has no positioner: its `Content` is the `Portal`, the `Backdrop` and the `Viewport`, and the `Popup` is a part of its own, `Layer.Popup`, Dialog or Sheet.
+- margo-ui dresses Base UI and never takes from it. A component built on Base UI has Base UI's anatomy one for one: the root is the component, and every Base UI part is a part of the same name (`Popover.Portal`, `Popover.Positioner`, `Popover.Popup`). A part margo-ui does not dress is Base UI's own, assigned as it is (`Popover.Portal = BasePopover.Portal`). A part margo-ui dresses takes `Base<Name>.<Part>.Props`, adds its class with `joinState`, which keeps Base UI's function form of `className`, and sets its defaults before the consumer's props, so any of them can be overridden. No part joins several Base UI parts, no prop is renamed, no prop is left out: `src/superset.type.ts` checks every dressed part against its Base UI part, and a new one is added there.
+- margo-ui adds only what Base UI has not, as extensions: `busy`, `active`, what a link needs, since Base UI's `Button` refuses links, and the click on the box of an Input, which focuses its control. The look follows Base UI's `data-*` attributes and margo-ui's own (`data-margo-active`), never classes added on a condition.
+- Button, Item, ButtonIndex, ButtonMenu and ButtonMicro are a `Press`: Base UI's `Button` for a `<button>`, the element itself for a link (`<a>` or a component), and only a look for any other tag. A trigger that looks like a button renders a margo-ui `Button` or `Item` as the default of Base UI's `render`, written before the consumer's props so their `render` replaces it: `<BasePopover.Trigger render={<Button />} {...props} />`. Its type is the Base UI part's props plus `ButtonOwnProps` and `MargoBusyProps`, which Base UI hands to the Button.
+- ButtonMenu is the row of every list that floats: the items of Menu and `Select.Item` carry its class, `margo-button-menu`, next to their own, and take `busy` as `disabled` plus `aria-busy`. `Menu.LinkItem` has no `busy`: Base UI gives it no `disabled`.
+- A component that floats (Layer, Popover, Menu, Select, Tooltip) is written with Base UI's `Portal`, `Positioner` and `Popup`; margo-ui dresses the positioner and the popup.
 - A `render` element, or the child of a decorator, written in a Server Component can reach a client component wrapped as lazy: it is read only through `renderElement` or after `unwrapElement`, never straight from `render.type` or `children.props`.
 - A component whose Base UI root has a handle exposes it as `Component.createHandle`, and its `Trigger` takes `handle` and `payload`.
 - Defaults are set in the signature. Prop types go in `<name>.type.ts`, built on Base UI's types.

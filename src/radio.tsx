@@ -1,24 +1,32 @@
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 
-import { join } from "./join.helper.js";
-import type { RadioGroupProps, RadioProps } from "./radio.type.js";
+import { joinState } from "./join.helper.js";
+import type { RadioGroupProps, RadioIndicatorProps, RadioProps } from "./radio.type.js";
 
-export const Radio = ({ busy = false, readOnly = false, className, ...rest }: RadioProps) => {
+export const Radio = ({
+  busy = false,
+  readOnly = false,
+  children = <Radio.Indicator />,
+  className,
+  ...rest
+}: RadioProps) => {
   return (
     <BaseRadio.Root
+      nativeButton
+      render={<button />}
       {...rest}
       readOnly={readOnly || busy}
       aria-busy={busy || undefined}
-      nativeButton
-      render={<button />}
-      className={join("margo-radio", className)}
+      className={joinState("margo-radio", className)}
     >
-      <span className="margo-radio-indicator">
-        <BaseRadio.Indicator keepMounted className="margo-radio-mark" />
-      </span>
+      {children}
     </BaseRadio.Root>
   );
+};
+
+Radio.Indicator = ({ className, ...rest }: RadioIndicatorProps) => {
+  return <BaseRadio.Indicator keepMounted {...rest} className={joinState("margo-radio-indicator", className)} />;
 };
 
 Radio.Group = ({ busy = false, readOnly = false, className, ...rest }: RadioGroupProps) => {
@@ -27,7 +35,7 @@ Radio.Group = ({ busy = false, readOnly = false, className, ...rest }: RadioGrou
       {...rest}
       readOnly={readOnly || busy}
       aria-busy={busy || undefined}
-      className={join("margo-radio-group", className)}
+      className={joinState("margo-radio-group", className)}
     />
   );
 };

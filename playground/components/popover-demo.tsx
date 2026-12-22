@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { Button, Item, Popover } from "../../index.js";
+import { Button, ButtonMenu, ButtonMicro, Popover } from "../../index.js";
 import { Case } from "./case.js";
 import { Section } from "./section.js";
 
@@ -15,6 +15,12 @@ export const PopoverDemo = () => {
       <Case title="Controlled" description="The state lives outside: another button opens it too.">
         <Controlled />
       </Case>
+      <Case
+        title="Your own trigger"
+        description="The trigger renders a ButtonMicro, and the panel stays inside the box next to it."
+      >
+        <Own />
+      </Case>
       <Case title="Handle" description="The trigger is written outside the popover: a handle ties the two.">
         <Detached />
       </Case>
@@ -28,14 +34,18 @@ const Menu = ({ align }: { align: "start" | "center" | "end" }) => {
       <Popover.Trigger>
         <Button.Label>{align}</Button.Label>
       </Popover.Trigger>
-      <Popover.Content align={align}>
-        <Item>
-          <Item.Label>Newest</Item.Label>
-        </Item>
-        <Item>
-          <Item.Label>Oldest</Item.Label>
-        </Item>
-      </Popover.Content>
+      <Popover.Portal>
+        <Popover.Positioner align={align}>
+          <Popover.Popup>
+            <ButtonMenu>
+              <ButtonMenu.Label>Newest</ButtonMenu.Label>
+            </ButtonMenu>
+            <ButtonMenu>
+              <ButtonMenu.Label>Oldest</ButtonMenu.Label>
+            </ButtonMenu>
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
     </Popover>
   );
 };
@@ -49,11 +59,15 @@ const Controlled = () => {
         <Popover.Trigger id="popover-controlled">
           <Button.Label>filters</Button.Label>
         </Popover.Trigger>
-        <Popover.Content align="start">
-          <Popover.Close>
-            <Button.Label>close</Button.Label>
-          </Popover.Close>
-        </Popover.Content>
+        <Popover.Portal>
+          <Popover.Positioner align="start">
+            <Popover.Popup>
+              <Popover.Close>
+                <Button.Label>close</Button.Label>
+              </Popover.Close>
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
       </Popover>
       <Button id="popover-outside" onClick={() => setOpen(true)}>
         <Button.Label>open from outside</Button.Label>
@@ -71,12 +85,37 @@ const Detached = () => {
         <Button.Label>detached</Button.Label>
       </Popover.Trigger>
       <Popover handle={handle}>
-        <Popover.Content align="start">
-          <Item>
-            <Item.Label>Opened from elsewhere</Item.Label>
-          </Item>
-        </Popover.Content>
+        <Popover.Portal>
+          <Popover.Positioner align="start">
+            <Popover.Popup>
+              <ButtonMenu>
+                <ButtonMenu.Label>Opened from elsewhere</ButtonMenu.Label>
+              </ButtonMenu>
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
       </Popover>
     </>
+  );
+};
+
+const Own = () => {
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+
+  return (
+    <div ref={setContainer}>
+      <Popover>
+        <Popover.Trigger render={<ButtonMicro />}>more</Popover.Trigger>
+        <Popover.Portal container={container}>
+          <Popover.Positioner align="start">
+            <Popover.Popup>
+              <ButtonMenu>
+                <ButtonMenu.Label>Inside the box</ButtonMenu.Label>
+              </ButtonMenu>
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
+      </Popover>
+    </div>
   );
 };

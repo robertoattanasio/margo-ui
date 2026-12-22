@@ -1,23 +1,18 @@
 import type { Popover as BasePopover } from "@base-ui/react/popover";
-import type { ComponentProps } from "react";
 
-import type { ButtonProps } from "./button.type.js";
-
-export type PopoverPlacement = "top" | "right" | "bottom" | "left";
-
-export type PopoverAlign = "start" | "center" | "end";
+import type { MargoBusyProps } from "./base.type.js";
+import type { ButtonOwnProps } from "./button.type.js";
 
 export type PopoverProps = BasePopover.Root.Props;
 
 export type PopoverHandle = BasePopover.Handle<unknown>;
 
-export type PopoverTriggerProps = Omit<ButtonProps, "render"> & { handle?: PopoverHandle; payload?: unknown };
+export type PopoverTriggerProps = BasePopover.Trigger.Props & ButtonOwnProps & MargoBusyProps;
 
-export type PopoverCloseProps = Omit<ButtonProps, "render">;
+export type PopoverPositionerProps = BasePopover.Positioner.Props;
 
-export type PopoverContentOwnProps = {
-  placement?: PopoverPlacement;
-  align?: PopoverAlign;
-};
+export type PopoverPopupProps = BasePopover.Popup.Props;
 
-export type PopoverContentProps = ComponentProps<"div"> & PopoverContentOwnProps;
+export type PopoverTitleProps = BasePopover.Title.Props;
+
+export type PopoverCloseProps = BasePopover.Close.Props & ButtonOwnProps & MargoBusyProps;

@@ -32,9 +32,12 @@ const Dismissible = () => {
       <Layer.Trigger id="layer-open">
         <Button.Label>open</Button.Label>
       </Layer.Trigger>
-      <Layer.Content>
-        <Layer.Popup render={<Card />}>Escape or the backdrop closes it.</Layer.Popup>
-      </Layer.Content>
+      <Layer.Portal>
+        <Layer.Backdrop />
+        <Layer.Viewport>
+          <Layer.Popup render={<Card />}>Escape or the backdrop closes it.</Layer.Popup>
+        </Layer.Viewport>
+      </Layer.Portal>
     </Layer>
   );
 };
@@ -53,14 +56,17 @@ const Locked = () => {
       <Layer.Trigger id="layer-locked">
         <Button.Label>open</Button.Label>
       </Layer.Trigger>
-      <Layer.Content>
-        <Layer.Popup render={<Card style={{ display: "flex", flexDirection: "column", gap: "1rem" }} />}>
-          <p>Only this button closes it.</p>
-          <Layer.Close>
-            <Button.Label>close</Button.Label>
-          </Layer.Close>
-        </Layer.Popup>
-      </Layer.Content>
+      <Layer.Portal>
+        <Layer.Backdrop />
+        <Layer.Viewport>
+          <Layer.Popup render={<Card style={{ display: "flex", flexDirection: "column", gap: "1rem" }} />}>
+            <p>Only this button closes it.</p>
+            <Layer.Close>
+              <Button.Label>close</Button.Label>
+            </Layer.Close>
+          </Layer.Popup>
+        </Layer.Viewport>
+      </Layer.Portal>
     </Layer>
   );
 };

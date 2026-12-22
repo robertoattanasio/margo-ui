@@ -1,11 +1,11 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 
 import type { DialogBodyProps, DialogFooterProps, DialogProps } from "./dialog.type.js";
-import { join } from "./join.helper.js";
+import { join, joinState } from "./join.helper.js";
 import { renderElement } from "./render.helper.js";
 
 export const Dialog = ({ className, ...rest }: DialogProps) => {
-  return <BaseDialog.Popup {...rest} className={join("margo-dialog", className)} />;
+  return <BaseDialog.Popup {...rest} className={joinState("margo-dialog", className)} />;
 };
 
 Dialog.Body = ({ render, className, ...rest }: DialogBodyProps) => {

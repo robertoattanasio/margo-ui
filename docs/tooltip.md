@@ -23,49 +23,32 @@ Tooltip(props: TooltipProps): JSX.Element
 
 `eventDetails` is Base UI's. `eventDetails.reason` says why: `"trigger-hover"`, `"trigger-focus"`, `"trigger-press"`, `"outside-press"`, `"escape-key"`, `"disabled"`, `"imperative-action"` or `"none"`. `eventDetails.cancel()` stops the change, so it stays as it is.
 
-Type: `TooltipPlacement`.
-
 ## Parts
 
-| Part              | Element  | Class                   | Built on                                              |                                   |
-| ----------------- | -------- | ----------------------- | ----------------------------------------------------- | --------------------------------- |
-| `Tooltip.Trigger` | `button` | `margo-tooltip-trigger` | `Tooltip.Trigger` of Base UI                          | the element the tooltip describes |
-| `Tooltip.Content` | `div`    | `margo-tooltip-content` | `Tooltip.Portal`, `Positioner` and `Popup` of Base UI | the bubble                        |
+The parts are Base UI's, one for one, and each takes every prop of its Base UI part. margo-ui dresses some of them and leaves the others as they are.
 
-`Tooltip.Trigger` takes:
+| Part                 | Class                      | Built on                        |                                                                                               |
+| -------------------- | -------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------- |
+| `Tooltip.Provider`   |                            | `Tooltip.Provider` of Base UI   | groups the tooltips inside it: once one shows, the next ones show at once; renders no element |
+| `Tooltip.Trigger`    | `margo-tooltip-trigger`    | `Tooltip.Trigger` of Base UI    | the element the tooltip describes                                                             |
+| `Tooltip.Portal`     |                            | `Tooltip.Portal` of Base UI     | moves the bubble to the end of `<body>`, or to its `container`                                |
+| `Tooltip.Positioner` | `margo-tooltip-positioner` | `Tooltip.Positioner` of Base UI | places the bubble; `side` is `"top"` and `sideOffset` is `6` unless you set them              |
+| `Tooltip.Popup`      | `margo-tooltip`            | `Tooltip.Popup` of Base UI      | the bubble                                                                                    |
+| `Tooltip.Arrow`      |                            | `Tooltip.Arrow` of Base UI      | an arrow toward the trigger, with no look                                                     |
+| `Tooltip.Viewport`   |                            | `Tooltip.Viewport` of Base UI   | animates the content when several triggers share one tooltip                                  |
 
-| Prop      | Type                       | Required | Default      |                                                                            |
-| --------- | -------------------------- | -------- | ------------ | -------------------------------------------------------------------------- |
-| `render`  | `ReactElement`             |          | `<button />` | the element to render in its place, usually a [Button](./button.md)        |
-| `delay`   | `number`                   |          | `400`        | the milliseconds of hover before it shows                                  |
-| `handle`  | `TooltipHandle`            |          |              | the handle of the tooltip it shows, when the trigger is written outside it |
-| `payload` | `unknown`                  |          |              | a value handed to the tooltip when this trigger shows it                   |
-| `...rest` | `ComponentProps<"button">` |          |              | spread on the element                                                      |
+`Tooltip.Trigger` is not dressed as a Button: it is a `<button>` with no look. Its `render` takes the element the tooltip is for: `render={<Button>…</Button>}`. `delay` is the milliseconds of hover before the tooltip shows: Base UI's `600`, unless the trigger or a `Tooltip.Provider` around it sets another.
 
-`Tooltip.Content` takes:
-
-| Prop        | Type                                     | Required | Default |                         |
-| ----------- | ---------------------------------------- | -------- | ------- | ----------------------- |
-| `placement` | `"top" \| "right" \| "bottom" \| "left"` |          | `"top"` | the side of the trigger |
-| `...rest`   | `ComponentProps<"div">`                  |          |         | spread on the bubble    |
-
-## Structure
-
-`Tooltip` renders no element. `Tooltip.Content` renders two, in a portal at the end of `<body>`:
-
-| Element             | Class                   | Base UI part         |
-| ------------------- | ----------------------- | -------------------- |
-| `<div>`             | `margo-tooltip`         | `Tooltip.Positioner` |
-| `<div>`, the bubble | `margo-tooltip-content` | `Tooltip.Popup`      |
+Where the bubble goes, how far from the trigger and on which side are the props of `Tooltip.Portal` (`container`) and `Tooltip.Positioner` (`side`, `align`, `sideOffset`, `collisionPadding` and the rest): see Base UI's docs.
 
 ## Data attributes
 
 | Attribute                                  | On          |                                              |
 | ------------------------------------------ | ----------- | -------------------------------------------- |
 | `data-popup-open`                          | the trigger | present while the tooltip shows              |
-| `data-open`, `data-closed`                 | the bubble  | whether it shows                             |
-| `data-starting-style`, `data-ending-style` | the bubble  | present while it enters, and while it leaves |
-| `data-side`, `data-align`                  | the bubble  | where it ended up, after Base UI placed it   |
+| `data-open`, `data-closed`                 | the popup   | whether it shows                             |
+| `data-starting-style`, `data-ending-style` | the popup   | present while it enters, and while it leaves |
+| `data-side`, `data-align`                  | the popup   | where it ended up, after Base UI placed it   |
 
 ## Behavior
 
@@ -74,12 +57,12 @@ Type: `TooltipPlacement`.
 - A tooltip is only for the eyes: it is not read by a screen reader, and the trigger gets no `aria-describedby`. Give the trigger its own name, an `aria-label` that says what the tooltip says, whenever it holds only an icon.
 - Shows after `delay` of hover, and at once on keyboard focus. Leaving the trigger, `Escape` and a click on the trigger hide it.
 - It opens on its own; `open` and `onOpenChange` are there to control it.
-- Placed `6px` from the trigger, centered on its side, at `z-index: 120`. Base UI places it: it moves to the other side when there is no room, and stays inside the viewport.
-- The colors are inverted: an `on-main` bubble with `main` text. The text is `0.75rem`, lowercase and on one line, and fades in and out in 250ms. It is trimmed to its cap height and baseline, `text-box: trim-both cap alphabetic`, with `0.25rem` of padding above and below, so it sits on the center of the bubble with any font.
+- The positioner places it above the trigger, `6px` away and centered, at `z-index: 120`. Base UI places it: it moves to the other side when there is no room, and stays inside the viewport.
+- The colors are inverted: an `on-main` bubble with `main` text and the extra small radius. The text is `0.75rem`, lowercase and on one line, and fades in and out in 250ms. It is trimmed to its cap height and baseline, `text-box: trim-both cap alphabetic`, with `0.25rem` of padding above and below and `0.5rem` on its sides, so it sits on the center of the bubble with any font.
 - Never takes the pointer.
 - Its transition drops to `1ms` under `prefers-reduced-motion: reduce`.
 
-Class: `margo-tooltip`, on the positioner.
+Class: `margo-tooltip`, on the popup.
 
 Stylesheet: `margo-ui/tooltip.css`, which imports no other stylesheet.
 
@@ -96,7 +79,11 @@ Stylesheet: `margo-ui/tooltip.css`, which imports no other stylesheet.
       </Button>
     }
   />
-  <Tooltip.Content>copy link</Tooltip.Content>
+  <Tooltip.Portal>
+    <Tooltip.Positioner>
+      <Tooltip.Popup>copy link</Tooltip.Popup>
+    </Tooltip.Positioner>
+  </Tooltip.Portal>
 </Tooltip>
 ```
 
@@ -110,6 +97,25 @@ const handle = Tooltip.createHandle();
 </Tooltip.Trigger>
 
 <Tooltip handle={handle}>
-  <Tooltip.Content>Opened from elsewhere.</Tooltip.Content>
+  <Tooltip.Portal>
+    <Tooltip.Positioner>
+      <Tooltip.Popup>Opened from elsewhere.</Tooltip.Popup>
+    </Tooltip.Positioner>
+  </Tooltip.Portal>
 </Tooltip>;
+```
+
+Under the trigger, with a shorter delay:
+
+```tsx
+<Tooltip>
+  <Tooltip.Trigger delay={100} render={<ButtonMicro />}>
+    info
+  </Tooltip.Trigger>
+  <Tooltip.Portal>
+    <Tooltip.Positioner side="bottom">
+      <Tooltip.Popup>more about this</Tooltip.Popup>
+    </Tooltip.Positioner>
+  </Tooltip.Portal>
+</Tooltip>
 ```

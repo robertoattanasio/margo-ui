@@ -21,49 +21,35 @@ Popover(props: PopoverProps): JSX.Element
 
 `eventDetails` is Base UI's. `eventDetails.reason` says why: `"trigger-press"`, `"close-press"`, `"outside-press"`, `"escape-key"`, `"focus-out"`, `"trigger-hover"`, `"trigger-focus"`, `"imperative-action"` or `"none"`. `eventDetails.cancel()` stops the change, so it stays as it is.
 
-Types: `PopoverPlacement`, `PopoverAlign`.
-
 ## Parts
 
-| Part              | Element  | Class                   | Built on                                              |                                               |
-| ----------------- | -------- | ----------------------- | ----------------------------------------------------- | --------------------------------------------- |
-| `Popover.Trigger` | `button` | `margo-button`          | `Popover.Trigger` of Base UI                          | opens it; dressed as a [Button](./button.md)  |
-| `Popover.Content` | `div`    | `margo-popover-content` | `Popover.Portal`, `Positioner` and `Popup` of Base UI | the panel and its scrolling content           |
-| `Popover.Close`   | `button` | `margo-button`          | `Popover.Close` of Base UI                            | closes it; dressed as a [Button](./button.md) |
+The parts are Base UI's, one for one, and each takes every prop of its Base UI part. margo-ui dresses some of them and leaves the others as they are.
 
-`Popover.Trigger` and `Popover.Close` take every prop of [Button](./button.md) except `render`: they are always a `<button>`. `Popover.Trigger` also takes:
+| Part                  | Class                      | Built on                         |                                                                                  |
+| --------------------- | -------------------------- | -------------------------------- | -------------------------------------------------------------------------------- |
+| `Popover.Trigger`     | `margo-button`             | `Popover.Trigger` of Base UI     | opens it; renders a [Button](./button.md)                                        |
+| `Popover.Portal`      |                            | `Popover.Portal` of Base UI      | moves the panel to the end of `<body>`, or to its `container`                    |
+| `Popover.Backdrop`    |                            | `Popover.Backdrop` of Base UI    | a layer under the panel, with no look                                            |
+| `Popover.Positioner`  | `margo-popover-positioner` | `Popover.Positioner` of Base UI  | places the panel; `sideOffset` is `4` unless you set it                          |
+| `Popover.Popup`       | `margo-popover`            | `Popover.Popup` of Base UI       | the panel                                                                        |
+| `Popover.Arrow`       |                            | `Popover.Arrow` of Base UI       | an arrow toward the trigger, with no look                                        |
+| `Popover.Viewport`    |                            | `Popover.Viewport` of Base UI    | animates the content when several triggers share one popover                     |
+| `Popover.Title`       |                            | `Popover.Title` of Base UI       | the title that names it; a `div`, not Base UI's heading, unless you set `render` |
+| `Popover.Description` |                            | `Popover.Description` of Base UI | the text that describes the panel                                                |
+| `Popover.Close`       | `margo-button`             | `Popover.Close` of Base UI       | closes it; renders a [Button](./button.md)                                       |
 
-| Prop      | Type            | Required | Default |                                                                            |
-| --------- | --------------- | -------- | ------- | -------------------------------------------------------------------------- |
-| `handle`  | `PopoverHandle` |          |         | the handle of the popover it opens, when the trigger is written outside it |
-| `payload` | `unknown`       |          |         | a value handed to the popover when this trigger opens it                   |
+`Popover.Trigger` and `Popover.Close` also take every prop of [Button](./button.md), such as `active` and `busy`, which Base UI hands to the Button. Your own `render` takes the place of the Button: `render={<ButtonMicro />}`, or `render={<div />}` with `nativeButton={false}`.
 
-`Popover.Content` takes:
-
-| Prop        | Type                                     | Required | Default    |                                                 |
-| ----------- | ---------------------------------------- | -------- | ---------- | ----------------------------------------------- |
-| `placement` | `"top" \| "right" \| "bottom" \| "left"` |          | `"bottom"` | the side of the trigger                         |
-| `align`     | `"start" \| "center" \| "end"`           |          | `"center"` | the alignment along that side                   |
-| `...rest`   | `ComponentProps<"div">`                  |          |            | spread on the content, the element that scrolls |
-
-## Structure
-
-`Popover` renders no element. `Popover.Content` renders three, in a portal at the end of `<body>`:
-
-| Element                        | Class                      | Base UI part         |
-| ------------------------------ | -------------------------- | -------------------- |
-| `<div>`                        | `margo-popover-positioner` | `Popover.Positioner` |
-| `<div role="dialog">`, the box | `margo-popover`            | `Popover.Popup`      |
-| `<div>`, the content           | `margo-popover-content`    |                      |
+Where the panel goes, how far from the trigger and on which side are the props of `Popover.Portal` (`container`) and `Popover.Positioner` (`side`, `align`, `sideOffset`, `collisionPadding` and the rest): see Base UI's docs.
 
 ## Data attributes
 
 | Attribute                                  | On          |                                              |
 | ------------------------------------------ | ----------- | -------------------------------------------- |
 | `data-popup-open`                          | the trigger | present while the popover is open            |
-| `data-open`, `data-closed`                 | the box     | whether it is open                           |
-| `data-starting-style`, `data-ending-style` | the box     | present while it enters, and while it leaves |
-| `data-side`, `data-align`                  | the box     | where it ended up, after Base UI placed it   |
+| `data-open`, `data-closed`                 | the popup   | whether it is open                           |
+| `data-starting-style`, `data-ending-style` | the popup   | present while it enters, and while it leaves |
+| `data-side`, `data-align`                  | the popup   | where it ended up, after Base UI placed it   |
 
 The trigger also has `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls`.
 
@@ -74,13 +60,13 @@ The trigger also has `aria-haspopup="dialog"`, `aria-expanded` and `aria-control
 - A click outside, `Escape`, a second click on the trigger, `Popover.Close` and the focus leaving it close it. To keep it open in one of those cases, ignore that `reason` in `onOpenChange`.
 - Opening moves the focus to the first element inside that can take it; closing gives it back to the trigger. The page stays usable while it is open.
 - It is in the page only while open: it mounts on opening, and unmounts when its closing transition ends.
-- Placed `4px` from the trigger, at `z-index: 110`. Base UI places it: it moves to the other side when there is no room, and stays inside the viewport.
+- The positioner places it `4px` from the trigger, at `z-index: 110`. Base UI places it: it moves to the other side when there is no room, and stays inside the viewport.
 - A `main` background, a `border` token wide border, the radius and a soft shadow, with a second shadow in dark mode. Never wider than the viewport minus `2rem`.
-- The content is `16rem` wide and `14rem` high at most, then it scrolls. It is a column with `0.25rem` between its children and `0.5rem` of padding: made for a list of [Item](./item.md)s.
+- The popup is `16rem` wide and `14rem` high at most, then it scrolls. It is a column with `0.25rem` between its children and `0.5rem` of padding: made for a list of [ButtonMenu](./button-menu.md)s, whose stylesheet you import next to this one.
 - Fades in and scales up from 98%, from the side of the trigger, in 450ms. The transition drops to `1ms` under `prefers-reduced-motion: reduce`.
 - For a list of actions, with arrow keys and the roles of a menu, use [Menu](./menu.md).
 
-Class: `margo-popover`, on the box.
+Class: `margo-popover`, on the popup.
 
 Stylesheet: `margo-ui/popover.css`, which brings `margo-ui/button.css`.
 
@@ -91,14 +77,18 @@ Stylesheet: `margo-ui/popover.css`, which brings `margo-ui/button.css`.
   <Popover.Trigger>
     <Button.Label>sort</Button.Label>
   </Popover.Trigger>
-  <Popover.Content align="start">
-    <Item active>
-      <Item.Label>Newest</Item.Label>
-    </Item>
-    <Item>
-      <Item.Label>Oldest</Item.Label>
-    </Item>
-  </Popover.Content>
+  <Popover.Portal>
+    <Popover.Positioner align="start">
+      <Popover.Popup>
+        <ButtonMenu active>
+          <ButtonMenu.Label>Newest</ButtonMenu.Label>
+        </ButtonMenu>
+        <ButtonMenu>
+          <ButtonMenu.Label>Oldest</ButtonMenu.Label>
+        </ButtonMenu>
+      </Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
 </Popover>
 ```
 
@@ -112,6 +102,23 @@ const handle = Popover.createHandle();
 </Popover.Trigger>
 
 <Popover handle={handle}>
-  <Popover.Content>Opened from elsewhere.</Popover.Content>
+  <Popover.Portal>
+    <Popover.Positioner>
+      <Popover.Popup>Opened from elsewhere.</Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
 </Popover>;
+```
+
+A trigger dressed as a [ButtonMicro](./button-micro.md), with the panel kept inside your own element:
+
+```tsx
+<Popover>
+  <Popover.Trigger render={<ButtonMicro />}>menu</Popover.Trigger>
+  <Popover.Portal container={navRef}>
+    <Popover.Positioner align="start">
+      <Popover.Popup>…</Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
+</Popover>
 ```

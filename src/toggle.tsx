@@ -1,21 +1,29 @@
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
 
-import { join } from "./join.helper.js";
-import type { ToggleProps } from "./toggle.type.js";
+import { joinState } from "./join.helper.js";
+import type { ToggleProps, ToggleThumbProps } from "./toggle.type.js";
 
-export const Toggle = ({ busy = false, readOnly = false, className, ...rest }: ToggleProps) => {
+export const Toggle = ({
+  busy = false,
+  readOnly = false,
+  children = <Toggle.Thumb />,
+  className,
+  ...rest
+}: ToggleProps) => {
   return (
     <BaseSwitch.Root
+      nativeButton
+      render={<button />}
       {...rest}
       readOnly={readOnly || busy}
       aria-busy={busy || undefined}
-      nativeButton
-      render={<button />}
-      className={join("margo-toggle", className)}
+      className={joinState("margo-toggle", className)}
     >
-      <span className="margo-toggle-track">
-        <BaseSwitch.Thumb className="margo-toggle-thumb" />
-      </span>
+      {children}
     </BaseSwitch.Root>
   );
+};
+
+Toggle.Thumb = ({ className, ...rest }: ToggleThumbProps) => {
+  return <BaseSwitch.Thumb {...rest} className={joinState("margo-toggle-thumb", className)} />;
 };

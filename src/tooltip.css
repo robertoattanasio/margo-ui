@@ -1,7 +1,7 @@
 @layer base, components.core, components.margo;
 
 @layer components.core {
-  :where(.margo-tooltip) {
+  :where(.margo-tooltip-positioner) {
     z-index: 120;
     width: max-content;
     pointer-events: none;
@@ -9,7 +9,7 @@
 }
 
 @layer components.margo {
-  :where(.margo-tooltip-content) {
+  :where(.margo-tooltip) {
     padding: 0.25rem 0.5rem;
     border-radius: var(--margo-radius-xs);
     background-color: var(--margo-color-on-main);
@@ -23,12 +23,12 @@
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  :where(.margo-tooltip-content:is([data-starting-style], [data-ending-style])) {
+  :where(.margo-tooltip:is([data-starting-style], [data-ending-style])) {
     opacity: 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :where(.margo-tooltip-content) {
+    :where(.margo-tooltip) {
       transition-duration: 1ms;
     }
   }

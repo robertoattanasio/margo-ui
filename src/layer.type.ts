@@ -1,17 +1,20 @@
 import type { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import type { ComponentProps } from "react";
 
-import type { MargoProps } from "./base.type.js";
-import type { ButtonProps } from "./button.type.js";
+import type { MargoBusyProps } from "./base.type.js";
+import type { ButtonOwnProps } from "./button.type.js";
 
 export type LayerProps = BaseDialog.Root.Props;
 
 export type LayerHandle = BaseDialog.Handle<unknown>;
 
-export type LayerTriggerProps = Omit<ButtonProps, "render"> & { handle?: LayerHandle; payload?: unknown };
+export type LayerTriggerProps = BaseDialog.Trigger.Props & ButtonOwnProps & MargoBusyProps;
 
-export type LayerContentProps = ComponentProps<"div">;
+export type LayerBackdropProps = BaseDialog.Backdrop.Props;
 
-export type LayerPopupProps = ComponentProps<"div"> & MargoProps;
+export type LayerViewportProps = BaseDialog.Viewport.Props;
 
-export type LayerCloseProps = Omit<ButtonProps, "render">;
+export type LayerPopupProps = BaseDialog.Popup.Props;
+
+export type LayerTitleProps = BaseDialog.Title.Props;
+
+export type LayerCloseProps = BaseDialog.Close.Props & ButtonOwnProps & MargoBusyProps;

@@ -26,18 +26,21 @@ const Panel = ({ placement }: { placement: "top" | "right" | "bottom" | "left" }
         <Button.Label>{placement}</Button.Label>
       </Button>
       <Layer open={open} onOpenChange={setOpen}>
-        <Layer.Content>
-          <Sheet placement={placement}>
-            <Header>
-              <Header.Title>Menu</Header.Title>
-            </Header>
-            <Sheet.Body>
-              <Item onClick={() => setOpen(false)}>
-                <Item.Label>Close</Item.Label>
-              </Item>
-            </Sheet.Body>
-          </Sheet>
-        </Layer.Content>
+        <Layer.Portal>
+          <Layer.Backdrop />
+          <Layer.Viewport>
+            <Sheet placement={placement}>
+              <Header>
+                <Header.Title>Menu</Header.Title>
+              </Header>
+              <Sheet.Body>
+                <Item onClick={() => setOpen(false)}>
+                  <Item.Label>Close</Item.Label>
+                </Item>
+              </Sheet.Body>
+            </Sheet>
+          </Layer.Viewport>
+        </Layer.Portal>
       </Layer>
     </>
   );

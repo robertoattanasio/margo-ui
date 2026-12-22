@@ -2,7 +2,7 @@ import { Input as BaseInput } from "@base-ui/react/input";
 
 import { InputClient } from "./input.client.js";
 import type { InputControlProps, InputIconProps, InputProps } from "./input.type.js";
-import { join } from "./join.helper.js";
+import { join, joinState } from "./join.helper.js";
 import { renderElement } from "./render.helper.js";
 
 export const Input = (props: InputProps) => {
@@ -23,7 +23,7 @@ Input.Control = ({ busy = false, readOnly = false, className, ...rest }: InputCo
       {...rest}
       readOnly={readOnly || busy}
       aria-busy={busy || undefined}
-      className={join("margo-input-control", className)}
+      className={joinState("margo-input-control", className)}
     />
   );
 };

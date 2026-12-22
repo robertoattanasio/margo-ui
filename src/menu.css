@@ -1,6 +1,7 @@
 @layer base, components.core, components.margo;
 
 @import "./button.css";
+@import "./button-menu.css";
 
 @layer components.core {
   :where(.margo-menu-positioner) {
@@ -11,19 +12,6 @@
     display: flex;
     flex-direction: column;
     outline-style: none;
-  }
-
-  :where(.margo-menu-item) {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    outline-style: none;
-    -webkit-user-select: none;
-    user-select: none;
-  }
-
-  :where(.margo-menu-item[data-disabled]) {
-    pointer-events: none;
   }
 }
 
@@ -55,23 +43,6 @@
   :where(.margo-menu:is([data-starting-style], [data-ending-style])) {
     opacity: 0;
     scale: 0.98;
-  }
-
-  :where(.margo-menu-item) {
-    min-height: 2rem;
-    gap: 0.5rem;
-    padding-inline: 0.5rem;
-    border-radius: var(--margo-radius-sm);
-    color: var(--margo-color-muted);
-  }
-
-  :where(.margo-menu-item[data-highlighted]) {
-    background-color: var(--margo-color-surface);
-    color: var(--margo-color-on-main);
-  }
-
-  :where(.margo-menu-item[data-disabled]) {
-    opacity: 0.4;
   }
 
   :where(.margo-menu-separator) {

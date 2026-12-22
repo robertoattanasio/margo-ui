@@ -1,30 +1,56 @@
-"use client";
-
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 
-import { join } from "./join.helper.js";
-import type { SliderProps } from "./slider.type.js";
+import { joinState } from "./join.helper.js";
+import { SliderClient } from "./slider.client.js";
+import type {
+  SliderControlProps,
+  SliderIndicatorProps,
+  SliderProps,
+  SliderThumbProps,
+  SliderTrackProps,
+} from "./slider.type.js";
 
-export const Slider = ({ "aria-label": label, busy = false, onValueChange, className, ...rest }: SliderProps) => {
-  const handleValueChange = (value: number, details: BaseSlider.Root.ChangeEventDetails) => {
-    if (busy) return details.cancel();
-
-    onValueChange?.(value, details);
-  };
+export const Slider = <Value extends number | readonly number[]>({
+  "aria-label": label,
+  children,
+  ...rest
+}: SliderProps<Value>) => {
+  if (children) {
+    return (
+      <SliderClient {...rest} aria-label={label}>
+        {children}
+      </SliderClient>
+    );
+  }
 
   return (
-    <BaseSlider.Root
-      {...rest}
-      onValueChange={handleValueChange}
-      aria-busy={busy || undefined}
-      className={join("margo-slider", className)}
-    >
-      <BaseSlider.Control className="margo-slider-control">
-        <BaseSlider.Track className="margo-slider-track">
-          <BaseSlider.Indicator className="margo-slider-indicator" />
-          <BaseSlider.Thumb aria-label={label} className="margo-slider-thumb" />
-        </BaseSlider.Track>
-      </BaseSlider.Control>
-    </BaseSlider.Root>
+    <SliderClient {...rest}>
+      <Slider.Control>
+        <Slider.Track>
+          <Slider.Indicator />
+          <Slider.Thumb aria-label={label} />
+        </Slider.Track>
+      </Slider.Control>
+    </SliderClient>
   );
+};
+
+Slider.Label = BaseSlider.Label;
+
+Slider.Value = BaseSlider.Value;
+
+Slider.Control = ({ className, ...rest }: SliderControlProps) => {
+  return <BaseSlider.Control {...rest} className={joinState("margo-slider-control", className)} />;
+};
+
+Slider.Track = ({ className, ...rest }: SliderTrackProps) => {
+  return <BaseSlider.Track {...rest} className={joinState("margo-slider-track", className)} />;
+};
+
+Slider.Indicator = ({ className, ...rest }: SliderIndicatorProps) => {
+  return <BaseSlider.Indicator {...rest} className={joinState("margo-slider-indicator", className)} />;
+};
+
+Slider.Thumb = ({ className, ...rest }: SliderThumbProps) => {
+  return <BaseSlider.Thumb {...rest} className={joinState("margo-slider-thumb", className)} />;
 };

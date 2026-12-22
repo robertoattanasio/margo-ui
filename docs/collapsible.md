@@ -12,31 +12,33 @@ Collapsible(props: CollapsibleProps): JSX.Element
 | `defaultOpen`  | `boolean`                                   |          | `false` | whether it starts open, when not controlled |
 | `onOpenChange` | `(open: boolean, eventDetails) => void`     |          |         | called when the trigger is pressed          |
 | `disabled`     | `boolean`                                   |          | `false` | the trigger is dimmed and doesn't open it   |
-| `className`    | `string`                                    |          |         | on the root, next to `margo-collapsible`    |
+| `className`    | `string \| (state) => string`               |          |         | on the root, next to `margo-collapsible`    |
 | `style`        | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state   |
-| `...rest`      | `ComponentProps<"div">`                     |          |         | spread on the root                          |
+| `...rest`      | every prop of Base UI's `Collapsible.Root`  |          |         | spread on the root                          |
 
 `eventDetails` is Base UI's: it carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change.
 
 ## Parts
 
-| Part                  | Element  | Class                       | Built on                         |                                          |
-| --------------------- | -------- | --------------------------- | -------------------------------- | ---------------------------------------- |
-| `Collapsible.Trigger` | `button` | `margo-collapsible-trigger` | `Collapsible.Trigger` of Base UI | the row; dressed as an [Item](./item.md) |
-| `Collapsible.Content` | `div`    | `margo-collapsible-content` | `Collapsible.Panel` of Base UI   | the panel                                |
-| `Collapsible.Group`   | `div`    | `margo-collapsible-group`   |                                  | joins several collapsibles in one box    |
+The parts are Base UI's, one for one, and each takes every prop of its Base UI part. margo-ui dresses some of them and leaves the others as they are.
 
-`Collapsible.Trigger` takes every prop of [Item](./item.md) except `render`, `busy` and `active` included: it is always a `<button>`. Inside it go `Item.Label` and `Item.Icon`.
+| Part                  | Class                                  | Built on                         |                                                                       |
+| --------------------- | -------------------------------------- | -------------------------------- | --------------------------------------------------------------------- |
+| `Collapsible.Trigger` | `margo-item margo-collapsible-trigger` | `Collapsible.Trigger` of Base UI | the row that opens and closes the panel; renders an [Item](./item.md) |
+| `Collapsible.Panel`   | `margo-collapsible-panel`              | `Collapsible.Panel` of Base UI   | the panel                                                             |
+| `Collapsible.Group`   | `margo-collapsible-group`              |                                  | margo-ui's own, a `div`: joins several collapsibles in one box        |
 
-`Collapsible.Content` takes:
+`Collapsible.Trigger` also takes every prop of [Item](./item.md), such as `active` and `busy`, which Base UI hands to the Item. Your own `render` takes the place of the Item: `render={<ButtonMicro />}`, or `render={<div />}` with `nativeButton={false}`. Inside it go `Item.Label` and `Item.Icon`. It keeps the class `margo-collapsible-trigger`, your `render` too; `margo-item` goes away with the Item.
+
+`Collapsible.Panel` takes:
 
 | Prop               | Type                                        | Required | Default |                                                                                               |
 | ------------------ | ------------------------------------------- | -------- | ------- | --------------------------------------------------------------------------------------------- |
 | `keepMounted`      | `boolean`                                   |          | `false` | keeps the panel in the page while closed                                                      |
 | `hiddenUntilFound` | `boolean`                                   |          | `false` | the browser's find-in-page finds the text of a closed panel and opens it; it keeps it mounted |
-| `className`        | `string`                                    |          |         | on the panel, next to `margo-collapsible-content`                                             |
+| `className`        | `string \| (state) => string`               |          |         | on the panel, next to `margo-collapsible-panel`                                               |
 | `style`            | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state                                                     |
-| `...rest`          | `ComponentProps<"div">`                     |          |         | spread on the panel                                                                           |
+| `...rest`          | every prop of Base UI's `Collapsible.Panel` |          |         | spread on the panel                                                                           |
 
 `Collapsible.Group` takes:
 
@@ -47,11 +49,12 @@ Collapsible(props: CollapsibleProps): JSX.Element
 
 ## Data attributes
 
-| Attribute                                  | On                  |                                             |
-| ------------------------------------------ | ------------------- | ------------------------------------------- |
-| `data-open`, `data-closed`                 | the root, the panel | whether it is open                          |
-| `data-panel-open`                          | the trigger         | present while the panel is open             |
-| `data-starting-style`, `data-ending-style` | the panel           | present while it opens, and while it closes |
+| Attribute                                  | On                    |                                                      |
+| ------------------------------------------ | --------------------- | ---------------------------------------------------- |
+| `data-open`, `data-closed`                 | the root, the panel   | whether it is open                                   |
+| `data-panel-open`                          | the trigger           | present while the panel is open                      |
+| `data-disabled`                            | the root, the trigger | present when disabled; on the trigger, when busy too |
+| `data-starting-style`, `data-ending-style` | the root, the panel   | present while it opens, and while it closes          |
 
 The trigger also has `aria-expanded`, and `aria-controls` while the panel is in the page.
 
@@ -88,9 +91,9 @@ Stylesheet: `margo-ui/collapsible.css`, which brings `margo-ui/item.css` and, wi
     <Item.Label>Shipping</Item.Label>
     <Item.Icon />
   </Collapsible.Trigger>
-  <Collapsible.Content>
+  <Collapsible.Panel>
     <p style={{ padding: "0.75rem" }}>Standard shipping takes three to five days.</p>
-  </Collapsible.Content>
+  </Collapsible.Panel>
 </Collapsible>
 ```
 
@@ -103,14 +106,14 @@ Several, in one box:
       <Item.Label>Shipping</Item.Label>
       <Item.Icon />
     </Collapsible.Trigger>
-    <Collapsible.Content>…</Collapsible.Content>
+    <Collapsible.Panel>…</Collapsible.Panel>
   </Collapsible>
   <Collapsible>
     <Collapsible.Trigger>
       <Item.Label>Returns</Item.Label>
       <Item.Icon />
     </Collapsible.Trigger>
-    <Collapsible.Content>…</Collapsible.Content>
+    <Collapsible.Panel>…</Collapsible.Panel>
   </Collapsible>
 </Collapsible.Group>
 ```

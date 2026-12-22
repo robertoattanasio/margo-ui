@@ -6,30 +6,43 @@ A row of joined buttons, each one pressed or not: a toolbar, or a choice among a
 ButtonGroup(props: ButtonGroupProps): JSX.Element
 ```
 
-| Prop        | Type                    | Required | Default   |                                                    |
-| ----------- | ----------------------- | -------- | --------- | -------------------------------------------------- |
-| `disabled`  | `boolean`               |          | `false`   | every item is disabled                             |
-| `loopFocus` | `boolean`               |          | `true`    | the arrows go from the last item back to the first |
-| `render`    | `ReactElement`          |          | `<div />` | the element to render in its place                 |
-| `className` | `string`                |          |           | on the root, next to `margo-button-group`          |
-| `...rest`   | `ComponentProps<"div">` |          |           | spread on the element                              |
+| Prop          | Type                                             | Required | Default        |                                                                          |
+| ------------- | ------------------------------------------------ | -------- | -------------- | ------------------------------------------------------------------------ |
+| `disabled`    | `boolean`                                        |          | `false`        | every item is disabled                                                   |
+| `loopFocus`   | `boolean`                                        |          | `true`         | the arrows go from the last item back to the first                       |
+| `orientation` | `"horizontal" \| "vertical"`                     |          | `"horizontal"` | which arrows move between the items; the kit lays the items out in a row |
+| `render`      | `ReactElement \| (props, state) => ReactElement` |          | `<div />`      | the element to render in its place                                       |
+| `className`   | `string \| (state) => string`                    |          |                | on the root, next to `margo-button-group`, or a function of the state    |
+| `...rest`     | every prop of Base UI's `Toolbar.Root`           |          |                | spread on the element, `style` and `aria-label` included                 |
 
 ## Parts
 
-| Part               | Element  | Class                     | Built on                                 |                    |
-| ------------------ | -------- | ------------------------- | ---------------------------------------- | ------------------ |
-| `ButtonGroup.Item` | `button` | `margo-button-group-item` | `Toolbar.Button` and `Toggle` of Base UI | one of the buttons |
+The parts are Base UI's, one for one, and each takes every prop of its Base UI part. margo-ui dresses some of them and leaves the others as they are.
+
+| Part                    | Class                     | Built on                                            |                                                                                  |
+| ----------------------- | ------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `ButtonGroup.Item`      | `margo-button-group-item` | `Toolbar.Button` of Base UI, rendering its `Toggle` | one of the joined buttons, pressed or not                                        |
+| `ButtonGroup.Button`    |                           | `Toolbar.Button` of Base UI                         | a plain button of the toolbar, or the trigger of another component, with no look |
+| `ButtonGroup.Link`      |                           | `Toolbar.Link` of Base UI                           | a link among the items, with no look                                             |
+| `ButtonGroup.Input`     |                           | `Toolbar.Input` of Base UI                          | an `<input>` the arrows reach like an item, with no look                         |
+| `ButtonGroup.Group`     |                           | `Toolbar.Group` of Base UI                          | a `<div>` around some items; its `disabled` reaches them                         |
+| `ButtonGroup.Separator` |                           | `Toolbar.Separator` of Base UI                      | a line between items that screen readers announce, with no look                  |
+
+Only `ButtonGroup.Item` is dressed: it also has the `margo-press` class. The joined look is made for a root that holds only items: the rounded corners go to an item that is the first or the last child, and the borders overlap between two items in a row.
 
 `ButtonGroup.Item` takes:
 
-| Prop              | Type                                       | Required | Default |                                                                         |
-| ----------------- | ------------------------------------------ | -------- | ------- | ----------------------------------------------------------------------- |
-| `pressed`         | `boolean`                                  |          |         | whether it is pressed, when controlled: sets `aria-pressed`             |
-| `defaultPressed`  | `boolean`                                  |          | `false` | whether it is pressed at first, when not controlled                     |
-| `onPressedChange` | `(pressed: boolean, eventDetails) => void` |          |         | called when a press changes it                                          |
-| `disabled`        | `boolean`                                  |          | `false` | dimmed and not interactive                                              |
-| `busy`            | `boolean`                                  |          | `false` | looks the same, but can't be pressed                                    |
-| `...rest`         | `ComponentProps<"button">`                 |          |         | spread on the element: `onClick`, `aria-label`, `children` and the rest |
+| Prop              | Type                                             | Required | Default      |                                                                                           |
+| ----------------- | ------------------------------------------------ | -------- | ------------ | ----------------------------------------------------------------------------------------- |
+| `pressed`         | `boolean`                                        |          |              | whether it is pressed, when controlled: sets `aria-pressed`                               |
+| `defaultPressed`  | `boolean`                                        |          | `false`      | whether it is pressed at first, when not controlled                                       |
+| `onPressedChange` | `(pressed: boolean, eventDetails) => void`       |          |              | called when a press changes it                                                            |
+| `disabled`        | `boolean`                                        |          | `false`      | dimmed and not interactive                                                                |
+| `busy`            | `boolean`                                        |          | `false`      | looks the same, but can't be pressed                                                      |
+| `render`          | `ReactElement \| (props, state) => ReactElement` |          | `<button />` | the element to render in its place                                                        |
+| `nativeButton`    | `boolean`                                        |          | `true`       | set to `false` when `render` is not a `<button>`                                          |
+| `className`       | `string \| (state) => string`                    |          |              | on the item, next to `margo-press margo-button-group-item`, or a function of the state    |
+| `...rest`         | every prop of Base UI's `Toggle`                 |          |              | spread on the element: `value`, `style`, `onClick`, `aria-label`, `children` and the rest |
 
 ## Data attributes
 
@@ -38,6 +51,8 @@ ButtonGroup(props: ButtonGroupProps): JSX.Element
 | `data-orientation` | both     | `"horizontal"`                                  |
 | `data-pressed`     | the item | present while `pressed`, next to `aria-pressed` |
 | `data-disabled`    | the item | present while disabled or busy                  |
+
+The parts of Base UI have their own: see its docs.
 
 `busy` is read from `[aria-busy="true"]` on the item.
 

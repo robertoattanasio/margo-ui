@@ -7,6 +7,7 @@ import { BorderGlowDemo } from "../components/border-glow-demo.js";
 import { ButtonDemo } from "../components/button-demo.js";
 import { ButtonGroupDemo } from "../components/button-group-demo.js";
 import { ButtonIndexDemo } from "../components/button-index-demo.js";
+import { ButtonMenuDemo } from "../components/button-menu-demo.js";
 import { ButtonMicroDemo } from "../components/button-micro-demo.js";
 import { CalloutDemo } from "../components/callout-demo.js";
 import { CardDemo } from "../components/card-demo.js";
@@ -77,6 +78,9 @@ const Panel = () => {
       </r.switch.case>
       <r.switch.case is="button-index">
         <ButtonIndexDemo />
+      </r.switch.case>
+      <r.switch.case is="button-menu">
+        <ButtonMenuDemo />
       </r.switch.case>
       <r.switch.case is="button-micro">
         <ButtonMicroDemo />

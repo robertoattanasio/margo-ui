@@ -1,3 +1,4 @@
+import type { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type { ComponentProps } from "react";
 
 import type { MargoProps } from "./base.type.js";
@@ -8,7 +9,7 @@ export type SheetOwnProps = {
   placement?: SheetPlacement;
 };
 
-export type SheetProps = ComponentProps<"div"> & MargoProps & SheetOwnProps;
+export type SheetProps = BaseDialog.Popup.Props & SheetOwnProps;
 
 export type SheetBodyProps = ComponentProps<"div"> & MargoProps;
 
