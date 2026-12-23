@@ -5,6 +5,7 @@ export { ButtonGroup } from "./src/button-group.js";
 export { ButtonIndex } from "./src/button-index.js";
 export { ButtonMenu } from "./src/button-menu.js";
 export { ButtonMicro } from "./src/button-micro.js";
+export { ButtonSquare } from "./src/button-square.js";
 export { Callout } from "./src/callout.js";
 export { Card } from "./src/card.js";
 export { Checkbox } from "./src/checkbox.js";
@@ -52,6 +53,7 @@ export type {
   ButtonMenuProps,
 } from "./src/button-menu.type.js";
 export type { ButtonMicroProps } from "./src/button-micro.type.js";
+export type { ButtonSquareIconProps, ButtonSquareOwnProps, ButtonSquareProps } from "./src/button-square.type.js";
 export type { CalloutProps, CalloutTitleProps } from "./src/callout.type.js";
 export type { CardProps } from "./src/card.type.js";
 export type { CheckboxIndicatorProps, CheckboxProps } from "./src/checkbox.type.js";

@@ -1,0 +1,80 @@
+@layer base, components.core, components.margo;
+
+@import "./press.css";
+@import "./ripple.css";
+
+@layer components.margo {
+  :where(.margo-button-square) {
+    --margo-ripple-opacity: 0.8;
+    display: flex;
+    width: var(--margo-button-square-size, 1.75rem);
+    height: var(--margo-button-square-size, 1.75rem);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: var(--margo-border) solid var(--margo-color-border);
+    border-radius: var(--margo-radius);
+    background-color: var(--margo-color-main);
+    color: var(--margo-color-on-main);
+    transform-origin: center;
+    transition-property: transform, translate, scale, rotate;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    user-select: none;
+    text-decoration-line: none;
+  }
+
+  :where(.margo-button-square[data-margo-active="true"]) {
+    border-color: var(--margo-color-primary);
+  }
+
+  @media (hover: hover) {
+    :where(
+      .margo-button-square:hover:not(
+          :disabled,
+          [aria-disabled="true"],
+          [data-disabled],
+          [data-readonly],
+          [aria-busy="true"]
+        )
+    ) {
+      border-color: var(--margo-color-on-main);
+      color: var(--margo-color-on-main);
+    }
+  }
+
+  :where(.margo-button-square:focus-visible) {
+    outline: 1px solid var(--margo-color-on-main);
+    outline-offset: 1px;
+  }
+
+  :where(
+    .margo-button-square:active:not(
+        :disabled,
+        [aria-disabled="true"],
+        [data-disabled],
+        [data-readonly],
+        [aria-busy="true"]
+      )
+  ) {
+    scale: 0.95;
+  }
+
+  :where(.margo-button-square:disabled),
+  :where(.margo-button-square[aria-disabled="true"]:not([aria-busy="true"])) {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  :where(.margo-button-square-icon) {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+  }
+}

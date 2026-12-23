@@ -21,7 +21,7 @@
 
 @keyframes margo-ripple {
   from {
-    opacity: 0.5;
+    opacity: var(--margo-ripple-opacity, 0.5);
     transform: translate(-50%, -50%) scale(0);
   }
 
