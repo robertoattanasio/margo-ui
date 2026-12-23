@@ -1,6 +1,6 @@
 {
   "name": "margo-ui",
-  "version": "11.0.0-next.1",
+  "version": "11.0.0",
   "description": "Margo UI is a React component kit in plain CSS, built on Base UI, with compound components and styles your own classes always override.",
   "keywords": [
     "react",

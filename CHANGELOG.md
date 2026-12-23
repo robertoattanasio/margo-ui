@@ -1,5 +1,45 @@
 # margo-ui
 
+## 11.0.0
+
+### Major Changes
+
+- 03c266c: The components are built on [Base UI](https://base-ui.com) (`@base-ui/react`) instead of rib-ui: the behavior, the keyboard and the accessibility come from there. The markup, the state attributes and some props change: see [Migration from 10.x](./docs/migration.md).
+
+  - `clickable` is gone. `busy` is new, on every interactive component: the same look, the same place in the tab order, no press and no change.
+  - Every component that holds state takes the props of its Base UI root, controlled or not: `open`, `defaultOpen` and `onOpenChange` on Layer, Popover, Menu, Tooltip, Select and Collapsible; `value`, `defaultValue` and `onValueChange` on Select, Slider, Radio and Accordion; `checked`, `defaultChecked` and `onCheckedChange` on Checkbox and Toggle; `pressed`, `defaultPressed` and `onPressedChange` on the items of ButtonGroup.
+  - New components: Accordion, Collapsible, Menu and Radio.
+  - Layer, Popover, Menu and Tooltip expose `createHandle`, for a trigger written outside the component.
+  - Hover, keyboard focus, active and disabled look the same on every interactive component.
+  - Every stylesheet opens with `@layer base, components.core, components.margo;`: the order of the imports never changes the result.
+  - Every component and every part can be written in a Server Component.
+
+- 2af704c: Every component built on Base UI now has Base UI's anatomy, one part for one, and each part takes every prop of its Base UI part: `render`, `className` and `style` as a function of the state, and the rest. margo-ui dresses the parts and takes nothing away.
+
+  - The combined `Content` parts are gone. Popover, Menu, Tooltip and Select are written with `Portal`, `Positioner` and `Popup`; Layer with `Portal`, `Backdrop` and `Viewport`. `placement` is Base UI's `side`, on the positioner, and the portal takes `container`.
+  - `Select.Control` is `Select.Trigger`, and an option is a `Select.Item` with a `Select.ItemText`, in a `Select.List`. Select takes `multiple`, and `onValueChange` gets `null` when the value is cleared.
+  - `Collapsible.Content` and `Accordion.Content` are `Collapsible.Panel` and `Accordion.Panel`. `Accordion.Header` goes around each `Accordion.Trigger`.
+  - Triggers take `render` again: `Popover.Trigger render={<ButtonMicro />}`, with `nativeButton={false}` for an element that is not a `<button>`.
+  - Checkbox, Radio and Toggle: the root is the box itself, and the mark is a part, `Checkbox.Indicator`, `Radio.Indicator`, `Toggle.Thumb`. The classes `margo-checkbox-mark`, `margo-radio-mark` and `margo-toggle-track` are gone.
+  - Slider and ProgressBar have their parts (`Slider.Control`, `Slider.Track`, `Slider.Indicator`, `Slider.Thumb`, `ProgressBar.Indicator`), drawn for you unless you write them: a Slider can be a range.
+  - ButtonGroup takes `orientation`, and `ButtonGroup.Item` every prop of Base UI's `Toggle`.
+  - Classes renamed: `margo-tooltip-positioner` and `margo-tooltip` for the tooltip, `margo-select-list` and `margo-select-item-text` for the select, `margo-collapsible-panel` and `margo-accordion-panel` for the panels.
+  - `ButtonMenu` is new: the row of a menu, with `ButtonMenu.Icon` and `ButtonMenu.Label`. The items of Menu and Select have its look, and the chosen option of a Select has `primary` text. Stylesheet: `margo-ui/button-menu.css`. The items of a Menu, but `Menu.LinkItem`, and `Select.Item` take `busy`.
+  - `Accordion.Trigger` has no ripple.
+  - A tooltip opens after Base UI's own delay, 600ms, where it was 400ms: `Tooltip.Provider` and `delay` on the trigger change it.
+  - `Popover.Title` and `Layer.Title` render a `div`, not a heading: `render` changes it.
+  - The list of a Select is as wide as its trigger, and a long option ends with an ellipsis.
+  - A read-only Radio keeps the pointer, like Checkbox and Toggle.
+
+### Patch Changes
+
+- 32c9a5e: Fixes and refinements before 11 leaves the prerelease.
+
+  - A disabled or busy component no longer shows its hover or its pressed look. It happened through a `<label>`, which hands its hover and its press to the control it points at: the label of a disabled Checkbox lit its border.
+  - A spaced `Label` keeps its space as padding, where it was a margin: the pointer goes from the label to its field without leaving them, and the border of an Input or a TextArea stays lit on the way.
+  - The box of an Input and of a TextArea shows its hover while the pointer is on their label.
+  - The docs are checked against the code again, and name Base UI where it matters: the `Built on` column of the parts is gone.
+
 ## 11.0.0-next.1
 
 ### Major Changes
