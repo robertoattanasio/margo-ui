@@ -69,6 +69,7 @@ Along with the components, Margo UI includes decorators that add effects to othe
 - [ButtonIndex](./docs/button-index.md): a text link for lists, with a short line that stretches on hover and focus
 - [ButtonMenu](./docs/button-menu.md): the row of a menu, a select or a popover
 - [ButtonMicro](./docs/button-micro.md): a small, plain text button
+- [ButtonSquare](./docs/button-square.md): a Button for an icon alone, in a square
 - [Callout](./docs/callout.md): a highlighted note, with an optional title
 - [Card](./docs/card.md): a surface with a border and a radius
 - [Checkbox](./docs/checkbox.md): a checkbox, with an indeterminate state

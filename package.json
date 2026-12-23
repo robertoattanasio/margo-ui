@@ -53,6 +53,7 @@
     "./button-index.css": "./src/button-index.css",
     "./button-menu.css": "./src/button-menu.css",
     "./button-micro.css": "./src/button-micro.css",
+    "./button-square.css": "./src/button-square.css",
     "./button.css": "./src/button.css",
     "./callout.css": "./src/callout.css",
     "./card.css": "./src/card.css",

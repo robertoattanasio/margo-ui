@@ -23,6 +23,7 @@ export const Tabs = () => {
       <Tab name="button-index">ButtonIndex</Tab>
       <Tab name="button-menu">ButtonMenu</Tab>
       <Tab name="button-micro">ButtonMicro</Tab>
+      <Tab name="button-square">ButtonSquare</Tab>
       <Tab name="callout">Callout</Tab>
       <Tab name="card">Card</Tab>
       <Tab name="checkbox">Checkbox</Tab>
