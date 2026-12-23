@@ -57,7 +57,8 @@
   }
 
   @media (hover: hover) {
-    :where(.margo-input:hover) {
+    :where(.margo-input:hover),
+    :where(.margo-input:has(.margo-input-control:hover:not(:disabled, [readonly]))) {
       border-color: var(--margo-color-on-main);
       color: var(--margo-color-on-main);
     }

@@ -11,11 +11,37 @@ What every package shares is written once, in `node_modules/@robertoattanasio/to
 - [README.md](./README.md): install, links to the docs.
 - [docs/](./docs/): [theme.md](./docs/theme.md), [styling.md](./docs/styling.md), [migration.md](./docs/migration.md), one file per component and per decorator, named after it in kebab-case (`docs/button.md`, `docs/border-glow.md`).
 
-The site dev.robertoattanasio.com shows these files as they are: a page is checked against the code line by line, and every example must compile.
+The same files are read on GitHub, on npm, from `node_modules` and on dev.robertoattanasio.com, which shows them as they are: a page stands on its own as plain markdown, is checked against the code line by line, and every example must compile.
 
 Base UI's own docs ship in the package, `node_modules/@base-ui/react/docs/react/components/<name>.md`: read the page of a component before wrapping it.
 
+A page names Base UI in its first line (``Built on Base UI's `Select` ``) and where the reader has to go to its docs or a limit comes from it, never on every row and every prop: the parts have its names and its props.
+
 Read the component's doc before changing it. When a prop, a part, a state or a style contract changes, update its doc in the same change.
+
+### A page
+
+Every page of a component or a decorator has the same order:
+
+1. `# Name`, as it is written in code: `Button`, `ProgressBar`.
+2. One line: what it is, then the Base UI component it is built on, when it is built on one.
+3. The signature, in a `ts` block.
+4. The table of the props of the root.
+5. `## Parts`, when it has parts.
+6. `## Structure`, when a part renders more than one element.
+7. `## Data attributes`, the states its styles follow.
+8. `## Custom properties`, when it reads any.
+9. `## Behavior`: the rules, one per line.
+10. `## Example`: the smallest code that uses it.
+
+- A table of props has `Prop`, `Type`, `Required` and `Default`, empty when there is nothing to say. The last column has no heading and holds the description. Names, types and values are in backticks.
+- `## Parts` opens with the table of the parts: `Part`, `Class`, empty for a part margo-ui leaves as it is, then the description with no heading. Then, for each part or each group of parts that take the same props, one line (`` `Item.Icon` takes: ``, `Both parts take:`, `Every part takes:`) and the table of its props, with the same columns as the root's.
+- A part that takes every prop of another component says so in that line, with a link, and its table lists only what it adds: `` `Popover.Trigger` takes every prop of [Button](./button.md). It also takes: ``.
+- The props a part hands on are one row, `...rest`: typed `ComponentProps<"span">` on a native element, `every other prop of the part` on a Base UI part, and described as `spread on the element`, or on the part it reaches.
+- Never one table with a `Part` column for the props, never the props of a part written only in a sentence. A note about the parts goes after the tables.
+- English, short and concrete: the reader meets the library for the first time.
+- Links between pages are relative (`./button.md#parts`), so they work on GitHub.
+- Code blocks name their language: `ts`, `tsx`, `css`, `sh`, `json`.
 
 ## Structure
 
@@ -92,7 +118,7 @@ Everything in code is in English.
 ## Styles
 
 - Every rule is wrapped in `:where(...)`. `@layer components.core` holds what the component needs to work: the layout of its parts, the pointer taken away when disabled or busy. `@layer components.margo` holds the look. Pseudo-elements go after the `:where()`: `:where(.margo-checkbox)::before`.
-- Rules follow the order states take priority in: base, data states, `:focus-within`, `:hover` inside `@media (hover: hover)`, `:focus-visible`, `:active`, disabled. `:active` and the dimmed look leave busy out: `:active:not([aria-busy="true"])`, `[aria-disabled="true"]:not([aria-busy="true"])`.
+- Rules follow the order states take priority in: base, data states, `:focus-within`, `:hover` inside `@media (hover: hover)`, `:focus-visible`, `:active`, disabled. `:hover` and `:active` leave out what cannot be pressed, with the same `:not()` everywhere: `:not(:disabled, [aria-disabled="true"], [data-disabled], [data-readonly], [aria-busy="true"])`. The pointer is already taken away, but a `<label>` hands its hover and its press to the control it points at. The dimmed look leaves busy out: `[aria-disabled="true"]:not([aria-busy="true"])`.
 - States are Base UI's attributes: `data-checked`, `data-disabled`, `data-open`, `data-popup-open`, `data-panel-open`, `data-highlighted`, `data-selected`. A `data-margo-*` attribute exists only for a state Base UI has not, such as `active`.
 - Tokens are only colors, the border width and the radius. Every other value is written in the component's CSS.
 - Values that change with the theme get a second rule on `:where(.dark .margo-<component>)`.
@@ -137,7 +163,7 @@ playground/
     outgrid.d.ts             written by outgrid
 ```
 
-- The layout is the one of the docs on dev.robertoattanasio.com, on [outgrid](https://www.npmjs.com/package/outgrid) with the same config: the header stays on top, 4.5rem tall and with no background, like the one of the docs, `main` is the grid and has no minimum height, the page hides its scrollbar, the menu takes the first 3 columns and the demo the other 9 (`data-og-col`). The menu is a label and one `ButtonMicro` per tab, named after the component, `active` on the open one. From 768px it stays in view while the page scrolls, and scrolls on its own when it is longer than half the screen. Below 768px it comes after the demo.
+- The layout is the one of the docs on dev.robertoattanasio.com, on [outgrid](https://www.npmjs.com/package/outgrid) with the same config: the header stays on top, 4.5rem tall and with no background, like the one of the docs, `main` is the grid and has no minimum height, the page hides its scrollbar, the menu takes the first 3 columns and the demo the other 9 (`data-og-col`). The menu is a label with the version, as on the site, and one `ButtonMenu` per tab, named after the component, `active` on the open one. From 768px it stays in view while the page scrolls, and scrolls on its own when it is longer than half the screen. Below 768px it comes after the demo.
 - One tab per component and per decorator, never one long page and never real pages: only the demo of the open tab is rendered.
 - A tab is a link to `#<name>`, the name of the component in kebab-case, the same as its doc file. The hash is the only state: a reload stays on the tab, the back button goes to the one before. A change of tab brings the page back to the top. Without a hash, the first tab is open.
 - Tabs are in alphabetical order.
@@ -148,7 +174,7 @@ playground/
 1. Read the Base UI page of the component. Then `src/<name>.tsx` on the Base UI component, `src/<name>.css`, `src/<name>.type.ts` on Base UI's prop types, and `src/<name>.client.tsx` if it has parts and needs the browser.
 2. Open `<name>.css` with `@layer base, components.core, components.margo;` and the imports it needs, and add it to `exports` in `package.json` as `./<name>.css`.
 3. Export the component and its types from `index.ts`.
-4. `docs/<name>.md`, same layout as the others (see `docs/library-doc.md` in dev.robertoattanasio.com): every prop of the Base UI root in the table, a `Structure` table when a part renders more than one element, the data attributes it uses.
+4. `docs/<name>.md`, as [A page](#a-page) says: every prop of the Base UI root in the table, a `Structure` table when a part renders more than one element, the data attributes it uses.
 5. Link it in `README.md`.
 6. `playground/components/<name>-demo.tsx`, its `Tab` in `tabs.tsx` and its case in the `Panel` of `screens/playground.tsx`.
 7. `npm run ts:check`.

@@ -10,7 +10,7 @@ Version 11 changes what the kit is built on: [Base UI](https://base-ui.com) take
 - The focus is now only an outline: a `1px` `on-main` line, `1px` away. The border no longer turns `primary` on focus, so it never hides the active or the hover color.
 - The `data-*` attributes of rib-ui are gone (`data-clickable`, `data-layer-open`, `data-popover-open`, `data-button-icon` and the others). States are read from Base UI's: see [States](./styling.md#states).
 - The CSS layer `components.rib` is now `components.core`. Every stylesheet declares `@layer base, components.core, components.margo;`.
-- Every component has the parts of its Base UI counterpart, with the same names, and each part takes every prop of Base UI's: `render`, `className` as a function of the state, and the rest.
+- Every component has the parts of its Base UI counterpart, with the same names, and each part takes every prop of Base UI's: `render`, `className` as a function of the state, and the rest. The pressables and `TextArea.Control` take the props of their native element instead: see [The render prop](./styling.md#the-render-prop).
 - Layers, popovers, menus, tooltips and the list of a select are written with Base UI's `Portal`, `Positioner` and `Popup`. The portal renders them at the end of `<body>`, no longer next to their trigger, unless you give it a `container`.
 - `isMargoLayerSupported` is removed: nothing depends on `<dialog>` any more.
 
@@ -66,7 +66,7 @@ It is no longer a native `<select>`: the list is drawn by the kit.
 becomes
 
 ```tsx
-<Select value={country} onValueChange={setCountry} items={[{ value: "it", label: "Italy" }]}>
+<Select value={country} onValueChange={(value) => setCountry(value ?? "")} items={[{ value: "it", label: "Italy" }]}>
   <Select.Trigger>
     <Select.Value placeholder="Choose a country" />
     <Select.Icon />

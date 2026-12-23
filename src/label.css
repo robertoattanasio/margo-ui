@@ -13,7 +13,7 @@
   }
 
   :where(.margo-label[data-margo-spaced="true"]) {
-    margin-bottom: 0.25rem;
+    padding-bottom: 0.25rem;
     padding-left: 0.875rem;
   }
 

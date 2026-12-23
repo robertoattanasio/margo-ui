@@ -20,7 +20,15 @@
   }
 
   @media (hover: hover) {
-    :where(.margo-button-micro:hover) {
+    :where(
+      .margo-button-micro:hover:not(
+          :disabled,
+          [aria-disabled="true"],
+          [data-disabled],
+          [data-readonly],
+          [aria-busy="true"]
+        )
+    ) {
       color: var(--margo-color-on-main);
     }
   }

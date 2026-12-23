@@ -10,7 +10,7 @@ Sheet(props: SheetProps): JSX.Element
 | ----------- | ------------------------------------------------ | -------- | --------- | ---------------------------------- |
 | `placement` | `"top" \| "right" \| "bottom" \| "left"`         |          | `"right"` | the edge it slides from            |
 | `render`    | `ReactElement \| (props, state) => ReactElement` |          | `<div />` | the element to render in its place |
-| `...rest`   | every prop of Base UI's `Dialog.Popup`           |          |           | spread on the element              |
+| `...rest`   | every other prop of the part                     |          |           | spread on the element              |
 
 Type: `SheetPlacement`.
 
@@ -18,10 +18,10 @@ Type: `SheetPlacement`.
 
 `Sheet` is Base UI's `Dialog.Popup`, dressed: it takes every prop of it. Its parts are margo-ui's own, plain `div`s with a look.
 
-| Part           | Class                | Built on |                             |
-| -------------- | -------------------- | -------- | --------------------------- |
-| `Sheet.Body`   | `margo-sheet-body`   |          | the scrolling content       |
-| `Sheet.Footer` | `margo-sheet-footer` |          | actions, aligned to the end |
+| Part           | Class                |                             |
+| -------------- | -------------------- | --------------------------- |
+| `Sheet.Body`   | `margo-sheet-body`   | the scrolling content       |
+| `Sheet.Footer` | `margo-sheet-footer` | actions, aligned to the end |
 
 Both parts take:
 

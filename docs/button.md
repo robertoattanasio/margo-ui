@@ -17,10 +17,10 @@ Button(props: ButtonProps): JSX.Element
 
 ## Parts
 
-| Part           | Element | Class                | Built on |         |
-| -------------- | ------- | -------------------- | -------- | ------- |
-| `Button.Icon`  | `span`  | `margo-button-icon`  |          | an icon |
-| `Button.Label` | `span`  | `margo-button-label` |          | a label |
+| Part           | Element | Class                |         |
+| -------------- | ------- | -------------------- | ------- |
+| `Button.Icon`  | `span`  | `margo-button-icon`  | an icon |
+| `Button.Label` | `span`  | `margo-button-label` | a label |
 
 Both parts take:
 
@@ -30,7 +30,7 @@ Both parts take:
 | `render`   | `ReactElement`           |          | `<span />` | the element to render in its place |
 | `...rest`  | `ComponentProps<"span">` |          |            | spread on the element              |
 
-Icon and label sit in the order they are written, with `0.75rem` between them: `Icon` before `Label` puts it on the left, after it on the right. An icon alone makes a square button: give it an `aria-label`.
+Icon and label sit in the order they are written, with `0.75rem` between them: `Icon` before `Label` puts it on the left, after it on the right. An icon alone makes a compact button, `2.25rem` wide and `2rem` high: give it an `aria-label`.
 
 ## Data attributes
 
@@ -53,8 +53,8 @@ Read by `Button.Label`, for a component that holds one and needs it plainer:
 
 ## Behavior
 
-- Without `render`, or with a `<button>`, it is Base UI's `Button`: a native button, with `type="button"` unless you say otherwise.
-- With a link, `render={<a href="…" />}` or a component such as a router's `Link`, it stays a link: Base UI is not involved, the browser does the rest. Disabled, it gets `aria-disabled="true"` and `tabindex="-1"` and follows no click; an `<a>` also loses its `href`.
+- Without `render`, or with a `<button>`, it is a native button, with `type="button"` unless you say otherwise.
+- With a link, `render={<a href="…" />}` or a component such as a router's `Link`, it stays a link, and the browser does the rest. Disabled, it gets `aria-disabled="true"` and `tabindex="-1"` and follows no click; an `<a>` also loses its `href`.
 - With any other tag, such as `render={<div />}`, it is only a look: it gets `data-margo-static`, ignores the pointer, has no role and no tab stop. Use it to draw the component where nothing can be pressed.
 - `busy` sets `aria-busy="true"` and `aria-disabled="true"`: the element keeps its look and its focus, and a click or a key press does nothing. A link stays in the tab order too, and neither the pointer nor Enter follows it.
 - A `border` token wide border in the `border` color, a `main` background, `2rem` high, as wide as its content and never wider than its container.
@@ -67,7 +67,7 @@ Read by `Button.Label`, for a component that holds one and needs it plainer:
 
 Class: `margo-button`.
 
-Stylesheet: `margo-ui/button.css`, which brings `margo-ui/ripple.css`.
+Stylesheet: `margo-ui/button.css`, which brings `margo-ui/ripple.css` and the styles every pressable shares.
 
 ## Example
 

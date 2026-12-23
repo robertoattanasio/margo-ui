@@ -64,12 +64,28 @@
   }
 
   @media (hover: hover) {
-    :where(.margo-button-menu:hover) {
+    :where(
+      .margo-button-menu:hover:not(
+          :disabled,
+          [aria-disabled="true"],
+          [data-disabled],
+          [data-readonly],
+          [aria-busy="true"]
+        )
+    ) {
       background-color: var(--margo-color-surface);
       color: var(--margo-color-on-main);
     }
 
-    :where(.margo-button-menu:hover:is([data-margo-active="true"], [data-selected])) {
+    :where(
+      .margo-button-menu:hover:not(
+          :disabled,
+          [aria-disabled="true"],
+          [data-disabled],
+          [data-readonly],
+          [aria-busy="true"]
+        ):is([data-margo-active="true"], [data-selected])
+    ) {
       color: var(--margo-color-primary);
     }
   }

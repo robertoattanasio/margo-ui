@@ -17,10 +17,10 @@ ButtonIndex(props: ButtonIndexProps): JSX.Element
 
 ## Parts
 
-| Part                 | Element | Class                       | Built on |                         |
-| -------------------- | ------- | --------------------------- | -------- | ----------------------- |
-| `ButtonIndex.Marker` | `span`  | `margo-button-index-marker` |          | the line, `aria-hidden` |
-| `ButtonIndex.Label`  | `span`  | `margo-button-index-label`  |          | the text                |
+| Part                 | Element | Class                       |                         |
+| -------------------- | ------- | --------------------------- | ----------------------- |
+| `ButtonIndex.Marker` | `span`  | `margo-button-index-marker` | the line, `aria-hidden` |
+| `ButtonIndex.Label`  | `span`  | `margo-button-index-label`  | the text                |
 
 `ButtonIndex.Marker` takes:
 
@@ -50,8 +50,8 @@ The side of the line is the order of the parts: `Marker` before `Label` puts it 
 
 ## Behavior
 
-- Without `render`, or with a `<button>`, it is Base UI's `Button`: a native button, with `type="button"` unless you say otherwise.
-- With a link, `render={<a href="…" />}` or a component such as a router's `Link`, it stays a link: Base UI is not involved, the browser does the rest. Disabled, it gets `aria-disabled="true"` and `tabindex="-1"` and follows no click; an `<a>` also loses its `href`.
+- Without `render`, or with a `<button>`, it is a native button, with `type="button"` unless you say otherwise.
+- With a link, `render={<a href="…" />}` or a component such as a router's `Link`, it stays a link, and the browser does the rest. Disabled, it gets `aria-disabled="true"` and `tabindex="-1"` and follows no click; an `<a>` also loses its `href`.
 - With any other tag, such as `render={<div />}`, it is only a look: it gets `data-margo-static`, ignores the pointer, has no role and no tab stop. Use it to draw the component where nothing can be pressed.
 - `busy` sets `aria-busy="true"` and `aria-disabled="true"`: the element keeps its look and its focus, and a click or a key press does nothing. A link stays in the tab order too, and neither the pointer nor Enter follows it.
 - Muted `0.75rem` text with no border and no background, as wide as its content. It has `0.5rem` of padding above and below, so the area that takes the click is taller than the text: stacked in a list, the links touch each other with no gap to miss.
@@ -65,7 +65,7 @@ The side of the line is the order of the parts: `Marker` before `Label` puts it 
 
 Class: `margo-button-index`.
 
-Stylesheet: `margo-ui/button-index.css`, which imports no other stylesheet.
+Stylesheet: `margo-ui/button-index.css`, which needs no other stylesheet of the package.
 
 ## Example
 

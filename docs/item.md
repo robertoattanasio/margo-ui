@@ -17,10 +17,10 @@ Item(props: ItemProps): JSX.Element
 
 ## Parts
 
-| Part         | Element | Class              | Built on |                                                    |
-| ------------ | ------- | ------------------ | -------- | -------------------------------------------------- |
-| `Item.Icon`  | `span`  | `margo-item-icon`  |          | an icon                                            |
-| `Item.Label` | `span`  | `margo-item-label` |          | the label, in a span that ends it with an ellipsis |
+| Part         | Element | Class              |                                                    |
+| ------------ | ------- | ------------------ | -------------------------------------------------- |
+| `Item.Icon`  | `span`  | `margo-item-icon`  | an icon                                            |
+| `Item.Label` | `span`  | `margo-item-label` | the label, in a span that ends it with an ellipsis |
 
 `Item.Icon` takes:
 
@@ -63,8 +63,8 @@ Set them on the item, or on a parent, to fit it into a container: [Collapsible](
 
 ## Behavior
 
-- Without `render`, or with a `<button>`, it is Base UI's `Button`: a native button, with `type="button"` unless you say otherwise.
-- With a link, `render={<a href="…" />}` or a component such as a router's `Link`, it stays a link: Base UI is not involved, the browser does the rest. Disabled, it gets `aria-disabled="true"` and `tabindex="-1"` and follows no click; an `<a>` also loses its `href`.
+- Without `render`, or with a `<button>`, it is a native button, with `type="button"` unless you say otherwise.
+- With a link, `render={<a href="…" />}` or a component such as a router's `Link`, it stays a link, and the browser does the rest. Disabled, it gets `aria-disabled="true"` and `tabindex="-1"` and follows no click; an `<a>` also loses its `href`.
 - With any other tag, such as `render={<div />}`, it is only a look: it gets `data-margo-static`, ignores the pointer, has no role and no tab stop. Use it to draw the component where nothing can be pressed.
 - `busy` sets `aria-busy="true"` and `aria-disabled="true"`: the element keeps its look and its focus, and a click or a key press does nothing. A link stays in the tab order too, and neither the pointer nor Enter follows it.
 - A full-width row, `2.5rem` high, with a `surface` background, a transparent `border` token wide border, muted `0.875rem` text and the content at the start.
@@ -78,7 +78,7 @@ Set them on the item, or on a parent, to fit it into a container: [Collapsible](
 
 Class: `margo-item`.
 
-Stylesheet: `margo-ui/item.css`, which brings `margo-ui/ripple.css`.
+Stylesheet: `margo-ui/item.css`, which brings `margo-ui/ripple.css` and the styles every pressable shares.
 
 ## Example
 

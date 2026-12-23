@@ -21,18 +21,19 @@ ProgressBar(props: ProgressBarProps): JSX.Element
 | `children`         | `ReactNode`                                                 |          | `<ProgressBar.Indicator />`                 | what goes inside the bar: your own takes the place of the fill        |
 | `className`        | `string \| (state) => string`                               |          |                                             | on the root, next to `margo-progress-bar`, or a function of the state |
 | `style`            | `CSSProperties \| (state) => CSSProperties`                 |          |                                             | merged with its own, which set the two custom properties below        |
-| `...rest`          | every prop of Base UI's `Progress.Root`                     |          |                                             | spread on the root, `aria-label` included                             |
+| `render`           | `ReactElement \| (props, state) => ReactElement`            |          | `<div />`                                   | the element to render in its place                                    |
+| `...rest`          | every other prop of the part                                |          |                                             | spread on the root, `aria-label` included                             |
 
 ## Parts
 
-The parts are Base UI's, one for one, and each takes every prop of its Base UI part. margo-ui dresses some of them and leaves the others as they are.
+The parts are Base UI's, one for one, with the same names and the same props. margo-ui dresses some of them and leaves the others as they are.
 
-| Part                    | Class                          | Built on                        |                                                                |
-| ----------------------- | ------------------------------ | ------------------------------- | -------------------------------------------------------------- |
-| `ProgressBar.Track`     |                                | `Progress.Track` of Base UI     | a `<div>` around the indicator, with no look                   |
-| `ProgressBar.Indicator` | `margo-progress-bar-indicator` | `Progress.Indicator` of Base UI | the fill                                                       |
-| `ProgressBar.Value`     |                                | `Progress.Value` of Base UI     | the value as text, in a `<span>`, with no look                 |
-| `ProgressBar.Label`     |                                | `Progress.Label` of Base UI     | a `<span>` that names the bar for screen readers, with no look |
+| Part                    | Class                          |                                                                |
+| ----------------------- | ------------------------------ | -------------------------------------------------------------- |
+| `ProgressBar.Track`     |                                | a `<div>` around the indicator, with no look                   |
+| `ProgressBar.Indicator` | `margo-progress-bar-indicator` | the fill                                                       |
+| `ProgressBar.Value`     |                                | the value as text, in a `<span>`, with no look                 |
+| `ProgressBar.Label`     |                                | a `<span>` that names the bar for screen readers, with no look |
 
 The root renders a `ProgressBar.Indicator` when it has no `children`. Your own `children` take its place. The root is the bar itself, `0.125rem` high and clipped, so a `ProgressBar.Label` or `ProgressBar.Value` inside the root is cut off unless you give the root another height.
 
@@ -40,12 +41,12 @@ The root renders a `ProgressBar.Indicator` when it has no `children`. Your own `
 
 With the default parts:
 
-| Element                    | Class                          | Base UI part         |
-| -------------------------- | ------------------------------ | -------------------- |
-| `<div role="progressbar">` | `margo-progress-bar`           | `Progress.Root`      |
-| `<div>`, the fill          | `margo-progress-bar-indicator` | `Progress.Indicator` |
+| Element                    | Class                          |
+| -------------------------- | ------------------------------ |
+| `<div role="progressbar">` | `margo-progress-bar`           |
+| `<div>`, the fill          | `margo-progress-bar-indicator` |
 
-Base UI also writes a hidden `span` inside the root, for screen readers.
+A hidden `span` is also written inside the root, for screen readers.
 
 ## Data attributes
 
@@ -67,9 +68,9 @@ Base UI also writes a hidden `span` inside the root, for screen readers.
 
 ## Behavior
 
-- `role="progressbar"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext`, the value as a percent: Base UI writes them. Give it an `aria-label`, or a `ProgressBar.Label`.
+- `role="progressbar"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext`, the value as a percent: they are written for you. Give it an `aria-label`, or a `ProgressBar.Label`.
 - `0.125rem` high, with no track color of its own: give the root a background for one.
-- The fill is as wide as the value, a percent of the range that Base UI sets on it. With `animate`, a new value slides in 300ms.
+- The fill is as wide as the value, a percent of the range set on it. With `animate`, a new value slides in 300ms.
 - Indeterminate, a fill half as wide crosses the bar every 800ms, without end.
 - `delay` delays both the slide and the loop.
 

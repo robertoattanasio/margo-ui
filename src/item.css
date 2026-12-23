@@ -32,7 +32,15 @@
   }
 
   @media (hover: hover) {
-    :where(.margo-item:not([data-margo-active="true"]):hover) {
+    :where(
+      .margo-item:not([data-margo-active="true"]):hover:not(
+          :disabled,
+          [aria-disabled="true"],
+          [data-disabled],
+          [data-readonly],
+          [aria-busy="true"]
+        )
+    ) {
       border-color: var(--margo-color-on-main);
       color: var(--margo-color-on-main);
     }
@@ -43,7 +51,9 @@
     outline-offset: var(--margo-item-outline-offset, 1px);
   }
 
-  :where(.margo-item:active:not([aria-busy="true"])) {
+  :where(
+    .margo-item:active:not(:disabled, [aria-disabled="true"], [data-disabled], [data-readonly], [aria-busy="true"])
+  ) {
     scale: var(--margo-item-press-scale, 0.99);
   }
 

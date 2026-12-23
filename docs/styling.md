@@ -37,7 +37,7 @@ Every component adds its class next to the `className` it receives. A component 
 
 ## Base UI's props
 
-A component or a part built on Base UI takes every prop of its Base UI part: margo-ui adds its look and its own props, such as `active` and `busy`, and never takes one away. `className` and `style` also take a function of the state, and `render` a function too, as in Base UI. Where margo-ui fills a part with its own elements, such as the mark of a Checkbox or the thumb of a Slider, `children` replaces them.
+A component or a part built on Base UI takes every prop of its Base UI part: margo-ui adds its look and its own props, such as `active` and `busy`, and never takes one away. `className` and `style` also take a function of the state, and `render` a function too, as in Base UI. The exceptions are the pressables, [Button](./button.md), [Item](./item.md), [ButtonMenu](./button-menu.md), [ButtonIndex](./button-index.md) and [ButtonMicro](./button-micro.md), and `TextArea.Control`: they take the props of their native element, a `className` that is a string and a `render` that is an element. Where margo-ui fills a part with its own elements, such as the mark of a Checkbox or the thumb of a Slider, `children` replaces them.
 
 ## The render prop
 
@@ -80,20 +80,20 @@ A component tells its state on its own element, so a rule of the project reads i
 
 ## Interaction
 
-Every interactive component reacts the same way.
+Every interactive component reacts the same way. Where one differs, because it has no border or is only text, its own page says how.
 
 | State                    | Look                                                                    |
 | ------------------------ | ----------------------------------------------------------------------- |
 | hover                    | the border turns `on-main`; text-only buttons turn their text `on-main` |
 | keyboard focus           | a `1px` `on-main` outline, `1px` away from the element                  |
-| active, checked, open    | the border turns `primary`                                              |
-| pressed, while held down | the element scales down a little                                        |
+| active, checked, open    | the border turns `primary`; text-only buttons turn their text instead   |
+| pressed, while held down | Button, Item, Checkbox, Radio and Toggle scale down a little            |
 | disabled                 | dimmed to 40% opacity                                                   |
 | busy                     | no change at all                                                        |
 
 - Hover styles apply only inside `@media (hover: hover)`: a touch screen never leaves an element looking hovered.
 - The outline shows only on keyboard focus, `:focus-visible`: a click never draws it, except on text fields, where the browser treats every focus as visible.
-- The outline is the only sign of focus: the border doesn't change, so it never hides the active or the hover color.
+- The border never changes on focus, so it never hides the active or the hover color. Text-only buttons, Select and the text fields also turn their text `on-main`.
 
 ## Disabled and busy
 

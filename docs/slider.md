@@ -26,26 +26,27 @@ Slider<Value extends number | readonly number[]>(props: SliderProps<Value>): JSX
 | `form`                   | `string`                                                     |          |                                                | the `id` of the form that owns it, when it is rendered outside                                                                                                    |
 | `format`                 | `Intl.NumberFormatOptions`                                   |          |                                                | how the value is written for assistive technology                                                                                                                 |
 | `locale`                 | `Intl.LocalesArgument`                                       |          |                                                | the locale of that format; the user's, left out                                                                                                                   |
-| `orientation`            | `"horizontal" \| "vertical"`                                 |          | `"horizontal"`                                 | Base UI's; the kit only styles the horizontal one                                                                                                                 |
+| `orientation`            | `"horizontal" \| "vertical"`                                 |          | `"horizontal"`                                 | the kit only styles the horizontal one                                                                                                                            |
 | `children`               | `ReactNode`                                                  |          | the control, the track, its fill and one thumb | the parts: write your own for a range                                                                                                                             |
 | `className`              | `string \| (state) => string`                                |          |                                                | on the root, next to `margo-slider`, or a function of the state                                                                                                   |
 | `style`                  | `CSSProperties \| (state) => CSSProperties`                  |          |                                                | inline styles, or a function of the state                                                                                                                         |
-| `...rest`                | every prop of Base UI's `Slider.Root`                        |          |                                                | spread on the root                                                                                                                                                |
+| `render`                 | `ReactElement \| (props, state) => ReactElement`             |          | `<div />`                                      | the element to render in its place                                                                                                                                |
+| `...rest`                | every other prop of the part                                 |          |                                                | spread on the root                                                                                                                                                |
 
-`eventDetails` is Base UI's: it carries the `reason` of the change and the native `event`. The slider is generic on its value: `onValueChange` and `onValueCommitted` receive a number when `value` or `defaultValue` is a number, and the array when it is an array. With neither, the value reaches them as `number | readonly number[]`: narrow it before you store it.
+`eventDetails` carries the `reason` of the change and the native `event`. The slider is generic on its value: `onValueChange` and `onValueCommitted` receive a number when `value` or `defaultValue` is a number, and the array when it is an array. With neither, the value reaches them as `number | readonly number[]`: narrow it before you store it.
 
 ## Parts
 
-The parts are Base UI's, one for one, and each takes every prop of its Base UI part. margo-ui dresses some of them and leaves the others as they are.
+The parts are Base UI's, one for one, with the same names and the same props. margo-ui dresses some of them and leaves the others as they are.
 
-| Part               | Class                    | Built on                      |                                                                               |
-| ------------------ | ------------------------ | ----------------------------- | ----------------------------------------------------------------------------- |
-| `Slider.Control`   | `margo-slider-control`   | `Slider.Control` of Base UI   | the area that takes the pointer                                               |
-| `Slider.Track`     | `margo-slider-track`     | `Slider.Track` of Base UI     | the line the thumb moves on; holds the indicator and the thumbs               |
-| `Slider.Indicator` | `margo-slider-indicator` | `Slider.Indicator` of Base UI | the filled part of the track                                                  |
-| `Slider.Thumb`     | `margo-slider-thumb`     | `Slider.Thumb` of Base UI     | the handle, with its hidden input; takes `index`, `aria-label` and `disabled` |
-| `Slider.Label`     |                          | `Slider.Label` of Base UI     | a label that names the slider, with no look                                   |
-| `Slider.Value`     |                          | `Slider.Value` of Base UI     | the value as text, in an `<output>`, with no look                             |
+| Part               | Class                    |                                                                               |
+| ------------------ | ------------------------ | ----------------------------------------------------------------------------- |
+| `Slider.Control`   | `margo-slider-control`   | the area that takes the pointer                                               |
+| `Slider.Track`     | `margo-slider-track`     | the line the thumb moves on; holds the indicator and the thumbs               |
+| `Slider.Indicator` | `margo-slider-indicator` | the filled part of the track                                                  |
+| `Slider.Thumb`     | `margo-slider-thumb`     | the handle, with its hidden input; takes `index`, `aria-label` and `disabled` |
+| `Slider.Label`     |                          | a label that names the slider, with no look                                   |
+| `Slider.Value`     |                          | the value as text, in an `<output>`, with no look                             |
 
 The root renders a `Slider.Control`, a `Slider.Track`, a `Slider.Indicator` and one `Slider.Thumb` when it has no `children`, and hands its `aria-label` to that thumb. Your own `children` take their place. For a range, pass an array as the value and write a `Slider.Thumb` for each number in it, with its `index` and its own `aria-label`.
 
@@ -53,14 +54,14 @@ The root renders a `Slider.Control`, a `Slider.Track`, a `Slider.Indicator` and 
 
 With the default parts:
 
-| Element                | Class                    | Base UI part       |
-| ---------------------- | ------------------------ | ------------------ |
-| `<div role="group">`   | `margo-slider`           | `Slider.Root`      |
-| `<div>`                | `margo-slider-control`   | `Slider.Control`   |
-| `<div>`, the track     | `margo-slider-track`     | `Slider.Track`     |
-| `<div>`, the fill      | `margo-slider-indicator` | `Slider.Indicator` |
-| `<div>`, the thumb     | `margo-slider-thumb`     | `Slider.Thumb`     |
-| `<input type="range">` |                          | written by Base UI |
+| Element                | Class                    |
+| ---------------------- | ------------------------ |
+| `<div role="group">`   | `margo-slider`           |
+| `<div>`                | `margo-slider-control`   |
+| `<div>`, the track     | `margo-slider-track`     |
+| `<div>`, the fill      | `margo-slider-indicator` |
+| `<div>`, the thumb     | `margo-slider-thumb`     |
+| `<input type="range">` |                          |
 
 The input sits inside the thumb, hidden: it takes the focus and the keys, and carries the value for forms and screen readers.
 

@@ -51,7 +51,15 @@
   }
 
   @media (hover: hover) {
-    :where(.margo-button-group-item:hover) {
+    :where(
+      .margo-button-group-item:hover:not(
+          :disabled,
+          [aria-disabled="true"],
+          [data-disabled],
+          [data-readonly],
+          [aria-busy="true"]
+        )
+    ) {
       z-index: 2;
       border-color: var(--margo-color-on-main);
       color: var(--margo-color-on-main);

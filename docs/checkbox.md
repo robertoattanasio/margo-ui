@@ -27,28 +27,28 @@ Checkbox(props: CheckboxProps): JSX.Element
 | `render`          | `ReactElement \| (props, state) => ReactElement` |          | `<button />`             | the element to render in its place; pass `nativeButton={false}` when it is not a `<button>` |
 | `className`       | `string \| (state) => string`                    |          |                          | on the root, next to `margo-checkbox`, or a function of the state                           |
 | `style`           | `CSSProperties \| (state) => CSSProperties`      |          |                          | inline styles, or a function of the state                                                   |
-| `...rest`         | every prop of Base UI's `Checkbox.Root`          |          |                          | spread on the root, `aria-label` and `ref` included                                         |
+| `...rest`         | every other prop of the part                     |          |                          | spread on the root, `aria-label` and `ref` included                                         |
 
-`eventDetails` is Base UI's: it carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change.
+`eventDetails` carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change.
 
 ## Parts
 
-The parts are Base UI's, one for one, and each takes every prop of its Base UI part: `className` and `style` also as a function of the state, `render` as an element or a function.
+The parts are Base UI's, one for one, with the same names and the same props: `className` and `style` also as a function of the state, `render` as an element or a function.
 
-| Part                 | Class                      | Built on                        |                                                                       |
-| -------------------- | -------------------------- | ------------------------------- | --------------------------------------------------------------------- |
-| `Checkbox`           | `margo-checkbox`           | `Checkbox.Root` of Base UI      | the box; `nativeButton` and `render={<button />}` unless you set them |
-| `Checkbox.Indicator` | `margo-checkbox-indicator` | `Checkbox.Indicator` of Base UI | the mark; `keepMounted` unless you set it                             |
+| Part                 | Class                      |                                                                       |
+| -------------------- | -------------------------- | --------------------------------------------------------------------- |
+| `Checkbox`           | `margo-checkbox`           | the box; `nativeButton` and `render={<button />}` unless you set them |
+| `Checkbox.Indicator` | `margo-checkbox-indicator` | the mark; `keepMounted` unless you set it                             |
 
 The root renders a `Checkbox.Indicator` when it has no `children`. Your own `children` take its place: write a `Checkbox.Indicator` inside them to keep the mark, with its own props or your own content.
 
 ## Structure
 
-| Element                             | Class                      | Base UI part         |
-| ----------------------------------- | -------------------------- | -------------------- |
-| `<button role="checkbox">`, the box | `margo-checkbox`           | `Checkbox.Root`      |
-| `<span>`, the mark                  | `margo-checkbox-indicator` | `Checkbox.Indicator` |
-| `<input type="checkbox">`           |                            | written by Base UI   |
+| Element                             | Class                      |
+| ----------------------------------- | -------------------------- |
+| `<button role="checkbox">`, the box | `margo-checkbox`           |
+| `<span>`, the mark                  | `margo-checkbox-indicator` |
+| `<input type="checkbox">`           |                            |
 
 The input comes right after the button, hidden and out of the tab order: it is there for forms. The mark is kept in the page, and shown only when checked or indeterminate: the stylesheet reads `[data-checked]` and `[data-indeterminate]` on it.
 

@@ -6,7 +6,7 @@ Every color, the border width and the radius come from custom properties declare
 
 | Token                          | Light                       | Dark                        |                                   |
 | ------------------------------ | --------------------------- | --------------------------- | --------------------------------- |
-| `--margo-color-neutral`        | `#ffffff`                   | `#000000`                   | contrast, near black or white     |
+| `--margo-color-neutral`        | `#ffffff`                   | `#000000`                   | contrast, pure white or black     |
 | `--margo-color-on-neutral`     | `#000000`                   | `#ffffff`                   | text on `neutral`                 |
 | `--margo-color-main`           | `#e6e6e6`                   | `#171717`                   | the background                    |
 | `--margo-color-on-main`        | `#222222`                   | `#f3f3f3`                   | text on `main`                    |

@@ -9,16 +9,16 @@ Dialog(props: DialogProps): JSX.Element
 | Prop      | Type                                             | Required | Default   |                                    |
 | --------- | ------------------------------------------------ | -------- | --------- | ---------------------------------- |
 | `render`  | `ReactElement \| (props, state) => ReactElement` |          | `<div />` | the element to render in its place |
-| `...rest` | every prop of Base UI's `Dialog.Popup`           |          |           | spread on the element              |
+| `...rest` | every other prop of the part                     |          |           | spread on the element              |
 
 ## Parts
 
 `Dialog` is Base UI's `Dialog.Popup`, dressed: it takes every prop of it. Its parts are margo-ui's own, plain `div`s with a look.
 
-| Part            | Class                 | Built on |                             |
-| --------------- | --------------------- | -------- | --------------------------- |
-| `Dialog.Body`   | `margo-dialog-body`   |          | the scrolling content       |
-| `Dialog.Footer` | `margo-dialog-footer` |          | actions, aligned to the end |
+| Part            | Class                 |                             |
+| --------------- | --------------------- | --------------------------- |
+| `Dialog.Body`   | `margo-dialog-body`   | the scrolling content       |
+| `Dialog.Footer` | `margo-dialog-footer` | actions, aligned to the end |
 
 Both parts take:
 

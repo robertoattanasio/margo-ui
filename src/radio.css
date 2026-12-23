@@ -69,7 +69,9 @@
   }
 
   @media (hover: hover) {
-    :where(.margo-radio:hover) {
+    :where(
+      .margo-radio:hover:not(:disabled, [aria-disabled="true"], [data-disabled], [data-readonly], [aria-busy="true"])
+    ) {
       border-color: var(--margo-color-on-main);
     }
   }
@@ -79,7 +81,9 @@
     outline-offset: 1px;
   }
 
-  :where(.margo-radio:active:not([aria-busy="true"])) {
+  :where(
+    .margo-radio:active:not(:disabled, [aria-disabled="true"], [data-disabled], [data-readonly], [aria-busy="true"])
+  ) {
     scale: 0.92;
   }
 

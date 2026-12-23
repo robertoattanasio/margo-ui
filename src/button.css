@@ -30,7 +30,9 @@
   }
 
   @media (hover: hover) {
-    :where(.margo-button:hover) {
+    :where(
+      .margo-button:hover:not(:disabled, [aria-disabled="true"], [data-disabled], [data-readonly], [aria-busy="true"])
+    ) {
       border-color: var(--margo-color-on-main);
       color: var(--margo-color-on-main);
     }
@@ -41,7 +43,9 @@
     outline-offset: 1px;
   }
 
-  :where(.margo-button:active:not([aria-busy="true"])) {
+  :where(
+    .margo-button:active:not(:disabled, [aria-disabled="true"], [data-disabled], [data-readonly], [aria-busy="true"])
+  ) {
     scale: 0.97;
   }
 

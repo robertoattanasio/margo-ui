@@ -14,10 +14,10 @@ Input(props: InputProps): JSX.Element
 
 ## Parts
 
-| Part            | Element | Class                 | Built on           |           |
-| --------------- | ------- | --------------------- | ------------------ | --------- |
-| `Input.Icon`    | `span`  | `margo-input-icon`    |                    | an icon   |
-| `Input.Control` | `input` | `margo-input-control` | `Input` of Base UI | the input |
+| Part            | Element | Class                 |           |
+| --------------- | ------- | --------------------- | --------- |
+| `Input.Icon`    | `span`  | `margo-input-icon`    | an icon   |
+| `Input.Control` | `input` | `margo-input-control` | the input |
 
 `Input.Icon` takes:
 
@@ -35,7 +35,7 @@ Input(props: InputProps): JSX.Element
 | `busy`     | `boolean`                                        |          | `false`     | looks the same and keeps the focus, but its text can't change                      |
 | `readOnly` | `boolean`                                        |          | `false`     | native `readOnly`; `busy` sets it too                                              |
 | `render`   | `ReactElement \| (props, state) => ReactElement` |          | `<input />` | the element to render in its place                                                 |
-| `...rest`  | every prop of Base UI's `Input`                  |          |             | spread on the input: `value`, `onChange`, `type`, `placeholder`, `id` and the rest |
+| `...rest`  | every other prop of the part                     |          |             | spread on the input: `value`, `onChange`, `type`, `placeholder`, `id` and the rest |
 
 Icon and control sit in the order they are written, with `0.25rem` between them: an icon after the control ends at the edge of the box.
 

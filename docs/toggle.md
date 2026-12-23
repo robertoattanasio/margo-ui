@@ -25,28 +25,28 @@ Toggle(props: ToggleProps): JSX.Element
 | `render`          | `ReactElement \| (props, state) => ReactElement` |          | `<button />`       | the element to render in its place; pass `nativeButton={false}` when it is not a `<button>` |
 | `className`       | `string \| (state) => string`                    |          |                    | on the root, next to `margo-toggle`, or a function of the state                             |
 | `style`           | `CSSProperties \| (state) => CSSProperties`      |          |                    | inline styles, or a function of the state                                                   |
-| `...rest`         | every prop of Base UI's `Switch.Root`            |          |                    | spread on the root, `aria-label` and `ref` included                                         |
+| `...rest`         | every other prop of the part                     |          |                    | spread on the root, `aria-label` and `ref` included                                         |
 
-`eventDetails` is Base UI's: it carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change.
+`eventDetails` carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change.
 
 ## Parts
 
-The parts are Base UI's, one for one, and each takes every prop of its Base UI part: `className` and `style` also as a function of the state, `render` as an element or a function.
+The parts are Base UI's, one for one, with the same names and the same props: `className` and `style` also as a function of the state, `render` as an element or a function.
 
-| Part           | Class                | Built on                  |                                                                         |
-| -------------- | -------------------- | ------------------------- | ----------------------------------------------------------------------- |
-| `Toggle`       | `margo-toggle`       | `Switch.Root` of Base UI  | the track; `nativeButton` and `render={<button />}` unless you set them |
-| `Toggle.Thumb` | `margo-toggle-thumb` | `Switch.Thumb` of Base UI | the thumb that slides                                                   |
+| Part           | Class                |                                                                         |
+| -------------- | -------------------- | ----------------------------------------------------------------------- |
+| `Toggle`       | `margo-toggle`       | the track; `nativeButton` and `render={<button />}` unless you set them |
+| `Toggle.Thumb` | `margo-toggle-thumb` | the thumb that slides                                                   |
 
 The root renders a `Toggle.Thumb` when it has no `children`. Your own `children` take its place: write a `Toggle.Thumb` inside them to keep the thumb, with its own props or your own content.
 
 ## Structure
 
-| Element                             | Class                | Base UI part       |
-| ----------------------------------- | -------------------- | ------------------ |
-| `<button role="switch">`, the track | `margo-toggle`       | `Switch.Root`      |
-| `<span>`, the thumb                 | `margo-toggle-thumb` | `Switch.Thumb`     |
-| `<input type="checkbox">`           |                      | written by Base UI |
+| Element                             | Class                |
+| ----------------------------------- | -------------------- |
+| `<button role="switch">`, the track | `margo-toggle`       |
+| `<span>`, the thumb                 | `margo-toggle-thumb` |
+| `<input type="checkbox">`           |                      |
 
 The input comes right after the button, hidden and out of the tab order: it is there for forms.
 
