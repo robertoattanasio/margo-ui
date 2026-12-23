@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { ButtonSquare } from "../../index.js";
+import { ButtonSquare, Menu, Tooltip } from "../../index.js";
 import { Case } from "./case.js";
 import { Section } from "./section.js";
 import { Square } from "./square.js";
@@ -95,6 +95,67 @@ export const ButtonSquareDemo = () => {
             <Square />
           </ButtonSquare.Icon>
         </ButtonSquare>
+      </Case>
+      <Case title="Tooltip" description="The tooltip names the icon on hover and on keyboard focus.">
+        <Tooltip>
+          <Tooltip.Trigger
+            render={
+              <ButtonSquare aria-label="Search">
+                <ButtonSquare.Icon>
+                  <Search />
+                </ButtonSquare.Icon>
+              </ButtonSquare>
+            }
+          />
+          <Tooltip.Portal>
+            <Tooltip.Positioner>
+              <Tooltip.Popup>search</Tooltip.Popup>
+            </Tooltip.Positioner>
+          </Tooltip.Portal>
+        </Tooltip>
+      </Case>
+      <Case title="Menu" description="The square is the trigger of the menu.">
+        <Menu>
+          <Menu.Trigger render={<ButtonSquare aria-label="More" />}>
+            <ButtonSquare.Icon>
+              <More />
+            </ButtonSquare.Icon>
+          </Menu.Trigger>
+          <Menu.Portal>
+            <Menu.Positioner>
+              <Menu.Popup>
+                <Menu.Item>Rename</Menu.Item>
+                <Menu.Item>Duplicate</Menu.Item>
+                <Menu.Separator />
+                <Menu.Item>Delete</Menu.Item>
+              </Menu.Popup>
+            </Menu.Positioner>
+          </Menu.Portal>
+        </Menu>
+      </Case>
+      <Case title="Tooltip and Menu" description="The same square names itself on hover and opens a menu on press.">
+        <Menu>
+          <Tooltip>
+            <Tooltip.Trigger render={<Menu.Trigger render={<ButtonSquare aria-label="Add" />} />}>
+              <ButtonSquare.Icon>
+                <Plus />
+              </ButtonSquare.Icon>
+            </Tooltip.Trigger>
+            <Tooltip.Portal>
+              <Tooltip.Positioner>
+                <Tooltip.Popup>add</Tooltip.Popup>
+              </Tooltip.Positioner>
+            </Tooltip.Portal>
+          </Tooltip>
+          <Menu.Portal>
+            <Menu.Positioner>
+              <Menu.Popup>
+                <Menu.Item>File</Menu.Item>
+                <Menu.Item>Folder</Menu.Item>
+              </Menu.Popup>
+            </Menu.Positioner>
+          </Menu.Portal>
+        </Menu>
       </Case>
     </Section>
   );

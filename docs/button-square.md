@@ -56,9 +56,10 @@ Give it an `aria-label`: the icon is `aria-hidden`, so without one a screen read
 - A square of `size`, `1.75rem` by default, with the icon in its center and no padding. It never shrinks in a row.
 - A `border` token wide border in the `border` color, a `main` background, the `radius` token on the corners.
 - A `primary` border when active. On hover, an `on-main` border. On keyboard focus, a `1px` `on-main` outline, `1px` away.
-- Scales down to 95% while pressed, and ripples from the point where the pointer is released, see [Ripple](./ripple.md). Neither happens while it is disabled, busy or only a look.
+- Scales down to 95% while pressed, and ripples from the point where the pointer is released, from 80% opacity, see [Ripple](./ripple.md). Neither happens while it is disabled, busy or only a look.
 - Dimmed to 40% opacity and without pointer events when disabled.
 - The icon is a `1rem` square at any size: to change it, give `ButtonSquare.Icon` a class.
+- As the trigger of a [Menu](./menu.md) or a [Popover](./popover.md), `render={<ButtonSquare />}`, it keeps its look while the popup is open: no `primary` border. As the trigger of a [Tooltip](./tooltip.md), `render={<ButtonSquare>…</ButtonSquare>}`.
 - The root is a client component. The part is a plain element: it works from Server Components.
 
 Class: `margo-button-square`.

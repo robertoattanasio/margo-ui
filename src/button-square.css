@@ -5,6 +5,7 @@
 
 @layer components.margo {
   :where(.margo-button-square) {
+    --margo-ripple-opacity: 0.8;
     display: flex;
     width: var(--margo-button-square-size, 1.75rem);
     height: var(--margo-button-square-size, 1.75rem);
