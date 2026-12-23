@@ -14,7 +14,7 @@ Ripple(props: RippleProps): JSX.Element
 
 ## Custom properties
 
-Read by the ripple, set on the child or above it:
+Read by the ripple, set on the child or above it. A component that sets it on its own element, such as [ButtonSquare](./button-square.md), takes it only from a class on that element:
 
 | Property                 | Default |                                    |
 | ------------------------ | ------- | ---------------------------------- |
