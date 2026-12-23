@@ -34,41 +34,41 @@ The value follows `multiple`: without it, `value`, `defaultValue` and `onValueCh
 | `itemToStringLabel`    | `(itemValue: string) => string`                             |          |         | the text shown for a value, in place of `items`                                                    |
 | `itemToStringValue`    | `(itemValue: string) => string`                             |          |         | the text sent in a form for a value                                                                |
 | `inputRef`             | `Ref<HTMLInputElement>`                                     |          |         | a ref to the hidden input                                                                          |
-| `actionsRef`           | `RefObject<{ close, unmount }>`                             |          |         | Base UI's imperative actions                                                                       |
+| `actionsRef`           | `RefObject<{ close, unmount }>`                             |          |         | imperative actions                                                                                 |
 | `children`             | `ReactNode`                                                 |          |         | the parts                                                                                          |
 
-`items` also takes Base UI's other shapes: a record of value and label, or groups. Type: `SelectOption`, one entry of `items`.
+`items` also takes other shapes: a record of value and label, or groups. Type: `SelectOption`, one entry of `items`.
 
-`eventDetails` is Base UI's: it carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change.
+`eventDetails` carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change.
 
 ## Parts
 
-The parts are Base UI's, one for one, and each takes every prop of its Base UI part. margo-ui dresses some of them and leaves the others as they are.
+The parts are Base UI's, one for one, with the same names and the same props. margo-ui dresses some of them and leaves the others as they are.
 
-| Part                     | Class                                 | Built on                            |                                                                                                 |
-| ------------------------ | ------------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `Select.Label`           |                                       | `Select.Label` of Base UI           | a label tied to the trigger, with no look                                                       |
-| `Select.Trigger`         | `margo-select`                        | `Select.Trigger` of Base UI         | the field: it opens the list                                                                    |
-| `Select.Value`           | `margo-select-value`                  | `Select.Value` of Base UI           | the chosen option, or its `placeholder`                                                         |
-| `Select.Icon`            | `margo-select-icon`                   | `Select.Icon` of Base UI            | the arrow; its children are a chevron unless you set them                                       |
-| `Select.Portal`          |                                       | `Select.Portal` of Base UI          | moves the popup to the end of `<body>`, or to its `container`                                   |
-| `Select.Backdrop`        |                                       | `Select.Backdrop` of Base UI        | a layer under the popup, with no look                                                           |
-| `Select.Positioner`      | `margo-select-positioner`             | `Select.Positioner` of Base UI      | places the popup; `alignItemWithTrigger` is `false` and `sideOffset` is `4` unless you set them |
-| `Select.Popup`           | `margo-select-popup`                  | `Select.Popup` of Base UI           | the box around the list                                                                         |
-| `Select.List`            | `margo-select-list`                   | `Select.List` of Base UI            | the list of options: the element that scrolls                                                   |
-| `Select.Item`            | `margo-button-menu margo-select-item` | `Select.Item` of Base UI            | an option, with its `value`                                                                     |
-| `Select.ItemText`        | `margo-select-item-text`              | `Select.ItemText` of Base UI        | the text of an option                                                                           |
-| `Select.ItemIndicator`   |                                       | `Select.ItemIndicator` of Base UI   | shows whether its option is the chosen one, with no look                                        |
-| `Select.Arrow`           |                                       | `Select.Arrow` of Base UI           | an arrow toward the trigger, with no look                                                       |
-| `Select.ScrollUpArrow`   |                                       | `Select.ScrollUpArrow` of Base UI   | scrolls the list up while the pointer is on it, with no look                                    |
-| `Select.ScrollDownArrow` |                                       | `Select.ScrollDownArrow` of Base UI | scrolls the list down while the pointer is on it, with no look                                  |
-| `Select.Group`           |                                       | `Select.Group` of Base UI           | groups related options, with no look                                                            |
-| `Select.GroupLabel`      |                                       | `Select.GroupLabel` of Base UI      | the label of its group, with no look                                                            |
-| `Select.Separator`       |                                       | `Select.Separator` of Base UI       | a line between options or groups, with no look                                                  |
-| `Select.FilterProvider`  |                                       | `Select.FilterProvider` of Base UI  | wraps a select to filter its options; renders no element                                        |
-| `Select.Input`           |                                       | `Select.Input` of Base UI           | the search field that filters the options, with no look                                         |
-| `Select.Clear`           |                                       | `Select.Clear` of Base UI           | a button that clears the text of the input, with no look                                        |
-| `Select.Empty`           |                                       | `Select.Empty` of Base UI           | a message shown when no option matches, with no look                                            |
+| Part                     | Class                                 |                                                                                                 |
+| ------------------------ | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `Select.Label`           |                                       | a label tied to the trigger, with no look                                                       |
+| `Select.Trigger`         | `margo-select`                        | the field: it opens the list                                                                    |
+| `Select.Value`           | `margo-select-value`                  | the chosen option, or its `placeholder`                                                         |
+| `Select.Icon`            | `margo-select-icon`                   | the arrow; its children are a chevron unless you set them                                       |
+| `Select.Portal`          |                                       | moves the popup to the end of `<body>`, or to its `container`                                   |
+| `Select.Backdrop`        |                                       | a layer under the popup, with no look                                                           |
+| `Select.Positioner`      | `margo-select-positioner`             | places the popup; `alignItemWithTrigger` is `false` and `sideOffset` is `4` unless you set them |
+| `Select.Popup`           | `margo-select-popup`                  | the box around the list                                                                         |
+| `Select.List`            | `margo-select-list`                   | the list of options: the element that scrolls                                                   |
+| `Select.Item`            | `margo-button-menu margo-select-item` | an option, with its `value`                                                                     |
+| `Select.ItemText`        | `margo-select-item-text`              | the text of an option                                                                           |
+| `Select.ItemIndicator`   |                                       | shows whether its option is the chosen one, with no look                                        |
+| `Select.Arrow`           |                                       | an arrow toward the trigger, with no look                                                       |
+| `Select.ScrollUpArrow`   |                                       | scrolls the list up while the pointer is on it, with no look                                    |
+| `Select.ScrollDownArrow` |                                       | scrolls the list down while the pointer is on it, with no look                                  |
+| `Select.Group`           |                                       | groups related options, with no look                                                            |
+| `Select.GroupLabel`      |                                       | the label of its group, with no look                                                            |
+| `Select.Separator`       |                                       | a line between options or groups, with no look                                                  |
+| `Select.FilterProvider`  |                                       | wraps a select to filter its options; renders no element                                        |
+| `Select.Input`           |                                       | the search field that filters the options, with no look                                         |
+| `Select.Clear`           |                                       | a button that clears the text of the input, with no look                                        |
+| `Select.Empty`           |                                       | a message shown when no option matches, with no look                                            |
 
 `Select.Trigger` also takes `active`, which is margo-ui's: a highlighted state, with a `primary` border. It is `false` unless you set it. `Select.Value` takes `placeholder`, shown while no value is chosen. `Select.Item` also takes `busy`, margo-ui's too: the option keeps its look and can't be chosen.
 
@@ -99,7 +99,7 @@ A busy select has `aria-readonly="true"` on the trigger, the same as a `readOnly
 - Pass the options twice: as `items`, the data, and as `Select.Item`s, the rows. `Select.Value` reads the label from `items`: without it, it shows the raw value, unless `itemToStringLabel` or a function as the children of `Select.Value` gives the text.
 - The trigger has `role="combobox"`, the list `role="listbox"`, each item `role="option"`. A click, Enter, Space and the up and down arrows open the list; the arrows move through the options, typing a letter jumps to the option that starts with it, Enter chooses, Escape closes. Focus goes back to the trigger.
 - It has no text of its own: name it with `Select.Label`, with `aria-label` on `Select.Trigger`, or with a [Label](./label.md) pointing at its `id`.
-- The positioner places the popup under the trigger, `4px` away, at `z-index: 110`, as wide as the trigger: an option too long for it ends with an ellipsis. Base UI places it: it moves to the other side when there is no room. With `alignItemWithTrigger` on `Select.Positioner`, the popup covers the trigger instead, with the chosen option over it.
+- The positioner places the popup under the trigger, `4px` away, at `z-index: 110`, as wide as the trigger: an option too long for it ends with an ellipsis. It moves to the other side when there is no room. With `alignItemWithTrigger` on `Select.Positioner`, the popup covers the trigger instead, with the chosen option over it.
 - While the list is open the page doesn't scroll, as with a native select.
 - `busy` leaves the trigger in the tab order and never opens the list. `readOnly` only locks the value: the trigger ignores the pointer, but Enter, Space and the arrows still open the list, and no option can be chosen.
 - The trigger is a full-width box, `2.5rem` high, with `0.75rem` of padding on its sides, a `surface` background, a transparent `border` token wide border and the radius. Its text is `0.875rem`. The value is `on-main` and ends with an ellipsis; the placeholder is muted.

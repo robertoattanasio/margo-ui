@@ -14,30 +14,30 @@ Layer(props: LayerProps): JSX.Element
 | `onOpenChangeComplete`    | `(open: boolean) => void`                   |          |         | called when the layer has finished opening or closing, transitions included                                                                       |
 | `modal`                   | `boolean \| "trap-focus"`                   |          | `true`  | `true`: focus is trapped, the page doesn't scroll and takes no pointer. `"trap-focus"`: only the focus is trapped. `false`: the page stays usable |
 | `disablePointerDismissal` | `boolean`                                   |          | `false` | a click on the backdrop doesn't close it                                                                                                          |
-| `actionsRef`              | `RefObject<{ close, unmount }>`             |          |         | Base UI's imperative actions: `close()` closes it from code                                                                                       |
+| `actionsRef`              | `RefObject<{ close, unmount }>`             |          |         | imperative actions: `close()` closes it from code                                                                                                 |
 | `handle`                  | `LayerHandle`                               |          |         | a handle made with `Layer.createHandle()`, to open it from a trigger written elsewhere                                                            |
 | `triggerId`               | `string \| null`                            |          |         | the `id` of the trigger it belongs to, when controlled with several triggers                                                                      |
 | `defaultTriggerId`        | `string \| null`                            |          |         | the same, next to `defaultOpen`                                                                                                                   |
 | `children`                | `ReactNode \| (({ payload }) => ReactNode)` |          |         | the parts, or a function that receives the `payload` of the trigger and returns them                                                              |
 
-`eventDetails` is Base UI's. `eventDetails.reason` says why: `"trigger-press"`, `"close-press"`, `"outside-press"` for the backdrop, `"escape-key"`, `"focus-out"`, `"imperative-action"` or `"none"`. `eventDetails.cancel()` stops the change, so it stays as it is.
+`eventDetails.reason` says why: `"trigger-press"`, `"close-press"`, `"outside-press"` for the backdrop, `"escape-key"`, `"focus-out"`, `"imperative-action"` or `"none"`. `eventDetails.cancel()` stops the change, so it stays as it is.
 
 ## Parts
 
-The parts are Base UI's, one for one, and each takes every prop of its Base UI part. margo-ui dresses some of them and leaves the others as they are.
+The parts are Base UI's, one for one, with the same names and the same props. margo-ui dresses some of them and leaves the others as they are.
 
-| Part                | Class                  | Built on                        |                                                                                  |
-| ------------------- | ---------------------- | ------------------------------- | -------------------------------------------------------------------------------- |
-| `Layer.Trigger`     | `margo-button`         | `Dialog.Trigger` of Base UI     | opens it; renders a [Button](./button.md)                                        |
-| `Layer.Portal`      |                        | `Dialog.Portal` of Base UI      | moves the layer to the end of `<body>`, or to its `container`                    |
-| `Layer.Backdrop`    | `margo-layer-backdrop` | `Dialog.Backdrop` of Base UI    | the dark cover over the page, under the popup                                    |
-| `Layer.Viewport`    | `margo-layer`          | `Dialog.Viewport` of Base UI    | the full-screen area that holds the popup, in its center                         |
-| `Layer.Popup`       | `margo-layer-popup`    | `Dialog.Popup` of Base UI       | the popup, with no look of its own                                               |
-| `Layer.Title`       |                        | `Dialog.Title` of Base UI       | the title that names it; a `div`, not Base UI's heading, unless you set `render` |
-| `Layer.Description` |                        | `Dialog.Description` of Base UI | the text that describes the popup; a `<p>`                                       |
-| `Layer.Close`       | `margo-button`         | `Dialog.Close` of Base UI       | closes it; renders a [Button](./button.md)                                       |
+| Part                | Class                  |                                                                          |
+| ------------------- | ---------------------- | ------------------------------------------------------------------------ |
+| `Layer.Trigger`     | `margo-button`         | opens it; renders a [Button](./button.md)                                |
+| `Layer.Portal`      |                        | moves the layer to the end of `<body>`, or to its `container`            |
+| `Layer.Backdrop`    | `margo-layer-backdrop` | the dark cover over the page, under the popup                            |
+| `Layer.Viewport`    | `margo-layer`          | the full-screen area that holds the popup, in its center                 |
+| `Layer.Popup`       | `margo-layer-popup`    | the popup, with no look of its own                                       |
+| `Layer.Title`       |                        | the title that names it; a `div`, not a heading, unless you set `render` |
+| `Layer.Description` |                        | the text that describes the popup; a `<p>`                               |
+| `Layer.Close`       | `margo-button`         | closes it; renders a [Button](./button.md)                               |
 
-`Layer.Trigger` and `Layer.Close` also take every prop of [Button](./button.md), such as `active` and `busy`, which Base UI hands to the Button. Your own `render` takes the place of the Button: `render={<ButtonMicro />}`, or `render={<div />}` with `nativeButton={false}`.
+`Layer.Trigger` and `Layer.Close` also take every prop of [Button](./button.md), such as `active` and `busy`, which reach the Button. Your own `render` takes the place of the Button: `render={<ButtonMicro />}`, or `render={<div />}` with `nativeButton={false}`.
 
 `Layer` renders no element. `Layer.Backdrop` and `Layer.Viewport` go inside `Layer.Portal`, one after the other. Inside `Layer.Viewport` goes one popup: a [Dialog](./dialog.md), a [Sheet](./sheet.md), or a `Layer.Popup` dressed with `render`. `Dialog` and `Sheet` are popups already: don't wrap them in `Layer.Popup`.
 

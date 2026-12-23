@@ -42,11 +42,28 @@
   }
 
   @media (hover: hover) {
-    :where(.margo-button-index:hover) {
+    :where(
+      .margo-button-index:hover:not(
+          :disabled,
+          [aria-disabled="true"],
+          [data-disabled],
+          [data-readonly],
+          [aria-busy="true"]
+        )
+    ) {
       color: var(--margo-color-on-main);
     }
 
-    :where(.margo-button-index:hover .margo-button-index-marker) {
+    :where(
+      .margo-button-index:hover:not(
+          :disabled,
+          [aria-disabled="true"],
+          [data-disabled],
+          [data-readonly],
+          [aria-busy="true"]
+        )
+        .margo-button-index-marker
+    ) {
       width: 1.75rem;
     }
   }

@@ -13,20 +13,21 @@ ButtonGroup(props: ButtonGroupProps): JSX.Element
 | `orientation` | `"horizontal" \| "vertical"`                     |          | `"horizontal"` | which arrows move between the items; the kit lays the items out in a row |
 | `render`      | `ReactElement \| (props, state) => ReactElement` |          | `<div />`      | the element to render in its place                                       |
 | `className`   | `string \| (state) => string`                    |          |                | on the root, next to `margo-button-group`, or a function of the state    |
-| `...rest`     | every prop of Base UI's `Toolbar.Root`           |          |                | spread on the element, `style` and `aria-label` included                 |
+| `style`       | `CSSProperties \| (state) => CSSProperties`      |          |                | inline styles, or a function of the state                                |
+| `...rest`     | every other prop of the part                     |          |                | spread on the element, `style` and `aria-label` included                 |
 
 ## Parts
 
-The parts are Base UI's, one for one, and each takes every prop of its Base UI part. margo-ui dresses some of them and leaves the others as they are.
+The parts are Base UI's, one for one, with the same names and the same props. margo-ui dresses some of them and leaves the others as they are.
 
-| Part                    | Class                     | Built on                                            |                                                                                  |
-| ----------------------- | ------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `ButtonGroup.Item`      | `margo-button-group-item` | `Toolbar.Button` of Base UI, rendering its `Toggle` | one of the joined buttons, pressed or not                                        |
-| `ButtonGroup.Button`    |                           | `Toolbar.Button` of Base UI                         | a plain button of the toolbar, or the trigger of another component, with no look |
-| `ButtonGroup.Link`      |                           | `Toolbar.Link` of Base UI                           | a link among the items, with no look                                             |
-| `ButtonGroup.Input`     |                           | `Toolbar.Input` of Base UI                          | an `<input>` the arrows reach like an item, with no look                         |
-| `ButtonGroup.Group`     |                           | `Toolbar.Group` of Base UI                          | a `<div>` around some items; its `disabled` reaches them                         |
-| `ButtonGroup.Separator` |                           | `Toolbar.Separator` of Base UI                      | a line between items that screen readers announce, with no look                  |
+| Part                    | Class                     |                                                                                  |
+| ----------------------- | ------------------------- | -------------------------------------------------------------------------------- |
+| `ButtonGroup.Item`      | `margo-button-group-item` | one of the joined buttons, pressed or not                                        |
+| `ButtonGroup.Button`    |                           | a plain button of the toolbar, or the trigger of another component, with no look |
+| `ButtonGroup.Link`      |                           | a link among the items, with no look                                             |
+| `ButtonGroup.Input`     |                           | an `<input>` the arrows reach like an item, with no look                         |
+| `ButtonGroup.Group`     |                           | a `<div>` around some items; its `disabled` reaches them                         |
+| `ButtonGroup.Separator` |                           | a line between items that screen readers announce, with no look                  |
 
 Only `ButtonGroup.Item` is dressed: it also has the `margo-press` class. The joined look is made for a root that holds only items: the rounded corners go to an item that is the first or the last child, and the borders overlap between two items in a row.
 
@@ -42,7 +43,8 @@ Only `ButtonGroup.Item` is dressed: it also has the `margo-press` class. The joi
 | `render`          | `ReactElement \| (props, state) => ReactElement` |          | `<button />` | the element to render in its place                                                        |
 | `nativeButton`    | `boolean`                                        |          | `true`       | set to `false` when `render` is not a `<button>`                                          |
 | `className`       | `string \| (state) => string`                    |          |              | on the item, next to `margo-press margo-button-group-item`, or a function of the state    |
-| `...rest`         | every prop of Base UI's `Toggle`                 |          |              | spread on the element: `value`, `style`, `onClick`, `aria-label`, `children` and the rest |
+| `style`           | `CSSProperties \| (state) => CSSProperties`      |          |              | inline styles, or a function of the state                                                 |
+| `...rest`         | every other prop of the part                     |          |              | spread on the element: `value`, `style`, `onClick`, `aria-label`, `children` and the rest |
 
 ## Data attributes
 
@@ -71,7 +73,7 @@ The parts of Base UI have their own: see its docs.
 
 Class: `margo-button-group`.
 
-Stylesheet: `margo-ui/button-group.css`, which imports no other stylesheet.
+Stylesheet: `margo-ui/button-group.css`, which needs no other stylesheet of the package.
 
 ## Example
 

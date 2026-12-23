@@ -12,8 +12,6 @@ Documentation: [dev.robertoattanasio.com/en/margo-ui](https://dev.robertoattanas
 npm install margo-ui
 ```
 
-Version 11 is a prerelease, under the `next` tag: `npm install margo-ui@next`.
-
 React 19 and React DOM 19 are required as peer dependencies. Base UI is a dependency and comes with the package: there is nothing else to install, and no CSS of its own to import.
 
 Import the tokens and base styles once, then the stylesheet of every component you use. In the main stylesheet:

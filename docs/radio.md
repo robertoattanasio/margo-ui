@@ -19,17 +19,17 @@ Radio(props: RadioProps): JSX.Element
 | `render`    | `ReactElement \| (props, state) => ReactElement` |          | `<button />`          | the element to render in its place; pass `nativeButton={false}` when it is not a `<button>` |
 | `className` | `string \| (state) => string`                    |          |                       | on the root, next to `margo-radio`                                                          |
 | `style`     | `CSSProperties \| (state) => CSSProperties`      |          |                       | inline styles, or a function of the state                                                   |
-| `...rest`   | every prop of Base UI's `Radio.Root`             |          |                       | spread on the root, `aria-label` and `ref` included                                         |
+| `...rest`   | every other prop of the part                     |          |                       | spread on the root, `aria-label` and `ref` included                                         |
 
 ## Parts
 
-The parts are Base UI's, one for one, and each takes every prop of its Base UI part: `className` and `style` also as a function of the state, `render` as an element or a function.
+The parts are Base UI's, one for one, with the same names and the same props: `className` and `style` also as a function of the state, `render` as an element or a function.
 
-| Part              | Class                   | Built on                     |                                                                          |
-| ----------------- | ----------------------- | ---------------------------- | ------------------------------------------------------------------------ |
-| `Radio`           | `margo-radio`           | `Radio.Root` of Base UI      | the circle; `nativeButton` and `render={<button />}` unless you set them |
-| `Radio.Indicator` | `margo-radio-indicator` | `Radio.Indicator` of Base UI | the dot; `keepMounted` unless you set it                                 |
-| `Radio.Group`     | `margo-radio-group`     | `RadioGroup` of Base UI      | holds the radios and their value                                         |
+| Part              | Class                   |                                                                          |
+| ----------------- | ----------------------- | ------------------------------------------------------------------------ |
+| `Radio`           | `margo-radio`           | the circle; `nativeButton` and `render={<button />}` unless you set them |
+| `Radio.Indicator` | `margo-radio-indicator` | the dot; `keepMounted` unless you set it                                 |
+| `Radio.Group`     | `margo-radio-group`     | holds the radios and their value                                         |
 
 The root renders a `Radio.Indicator` when it has no `children`. Your own `children` take its place: write a `Radio.Indicator` inside them to keep the dot.
 
@@ -49,18 +49,18 @@ The root renders a `Radio.Indicator` when it has no `children`. Your own `childr
 | `inputRef`      | `Ref<HTMLInputElement>`                     |          |         | a ref to the hidden input                                                  |
 | `className`     | `string \| (state) => string`               |          |         | on the group, next to `margo-radio-group`, or a function of the state      |
 | `style`         | `CSSProperties \| (state) => CSSProperties` |          |         | inline styles, or a function of the state                                  |
-| `...rest`       | every prop of Base UI's `RadioGroup`        |          |         | spread on the group, `aria-label` included                                 |
+| `...rest`       | every other prop of the part                |          |         | spread on the group, `aria-label` included                                 |
 
-`eventDetails` is Base UI's: it carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change.
+`eventDetails` carries the `reason` of the change and the native `event`, and `eventDetails.cancel()` stops the change.
 
 ## Structure
 
-| Element                             | Class                   | Base UI part       |
-| ----------------------------------- | ----------------------- | ------------------ |
-| `<div role="radiogroup">`           | `margo-radio-group`     | `RadioGroup`       |
-| `<button role="radio">`, the circle | `margo-radio`           | `Radio.Root`       |
-| `<span>`, the dot                   | `margo-radio-indicator` | `Radio.Indicator`  |
-| `<input type="radio">`              |                         | written by Base UI |
+| Element                             | Class                   |
+| ----------------------------------- | ----------------------- |
+| `<div role="radiogroup">`           | `margo-radio-group`     |
+| `<button role="radio">`, the circle | `margo-radio`           |
+| `<span>`, the dot                   | `margo-radio-indicator` |
+| `<input type="radio">`              |                         |
 
 The input comes right after the button, hidden and out of the tab order: it is there for forms. The dot is kept in the page, and shown only when chosen: the stylesheet reads `[data-checked]` on it.
 

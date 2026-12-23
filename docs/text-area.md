@@ -14,9 +14,9 @@ TextArea(props: TextAreaProps): JSX.Element
 
 ## Parts
 
-| Part               | Element    | Class                     | Built on                   |              |
-| ------------------ | ---------- | ------------------------- | -------------------------- | ------------ |
-| `TextArea.Control` | `textarea` | `margo-text-area-control` | `Field.Control` of Base UI | the textarea |
+| Part               | Element    | Class                     |              |
+| ------------------ | ---------- | ------------------------- | ------------ |
+| `TextArea.Control` | `textarea` | `margo-text-area-control` | the textarea |
 
 `TextArea.Control` takes:
 

@@ -26,8 +26,8 @@ ButtonMicro(props: ButtonMicroProps): JSX.Element
 
 ## Behavior
 
-- Without `render`, or with a `<button>`, it is Base UI's `Button`: a native button, with `type="button"` unless you say otherwise.
-- With a link, `render={<a href="…" />}` or a component such as a router's `Link`, it stays a link: Base UI is not involved, the browser does the rest. Disabled, it gets `aria-disabled="true"` and `tabindex="-1"` and follows no click; an `<a>` also loses its `href`.
+- Without `render`, or with a `<button>`, it is a native button, with `type="button"` unless you say otherwise.
+- With a link, `render={<a href="…" />}` or a component such as a router's `Link`, it stays a link, and the browser does the rest. Disabled, it gets `aria-disabled="true"` and `tabindex="-1"` and follows no click; an `<a>` also loses its `href`.
 - With any other tag, such as `render={<div />}`, it is only a look: it gets `data-margo-static`, ignores the pointer, has no role and no tab stop. Use it to draw the component where nothing can be pressed.
 - `busy` sets `aria-busy="true"` and `aria-disabled="true"`: the element keeps its look and its focus, and a click or a key press does nothing. A link stays in the tab order too, and neither the pointer nor Enter follows it.
 - Muted `0.75rem` text, underlined `2px` below, with no border, no background and no padding: it is as big as its text.
@@ -37,7 +37,7 @@ ButtonMicro(props: ButtonMicroProps): JSX.Element
 
 Class: `margo-button-micro`.
 
-Stylesheet: `margo-ui/button-micro.css`, which imports no other stylesheet.
+Stylesheet: `margo-ui/button-micro.css`, which needs no other stylesheet of the package.
 
 ## Example
 

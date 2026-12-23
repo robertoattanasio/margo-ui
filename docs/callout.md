@@ -13,9 +13,9 @@ Callout(props: CalloutProps): JSX.Element
 
 ## Parts
 
-| Part            | Element | Class                 | Built on |           |
-| --------------- | ------- | --------------------- | -------- | --------- |
-| `Callout.Title` | `span`  | `margo-callout-title` |          | the title |
+| Part            | Element | Class                 |           |
+| --------------- | ------- | --------------------- | --------- |
+| `Callout.Title` | `span`  | `margo-callout-title` | the title |
 
 `Callout.Title` takes:
 

@@ -35,8 +35,8 @@ Both take `render` and every prop of a `span`. They sit in the order they are wr
 
 ## Behavior
 
-- Without `render`, or with a `<button>`, it is Base UI's `Button`: a native button, with `type="button"` unless you say otherwise.
-- With a link, `render={<a href="…" />}` or a component such as a router's `Link`, it stays a link: Base UI is not involved, the browser does the rest. Disabled, it gets `aria-disabled="true"` and `tabindex="-1"` and follows no click; an `<a>` also loses its `href`.
+- Without `render`, or with a `<button>`, it is a native button, with `type="button"` unless you say otherwise.
+- With a link, `render={<a href="…" />}` or a component such as a router's `Link`, it stays a link, and the browser does the rest. Disabled, it gets `aria-disabled="true"` and `tabindex="-1"` and follows no click; an `<a>` also loses its `href`.
 - With any other tag, such as `render={<div />}`, it is only a look: it gets `data-margo-static`, ignores the pointer, has no role and no tab stop. Use it to draw the component where nothing can be pressed.
 - `busy` sets `aria-busy="true"` and `aria-disabled="true"`: the element keeps its look and its focus, and a click or a key press does nothing. A link stays in the tab order too, and neither the pointer nor Enter follows it.
 - A row as wide as its container and at least `2rem` high, with `0.5rem` of padding on its sides and the small radius: muted `0.875rem` text, no border, no background and, as a link, no underline. Its content starts from the start of the row and stays on one line: a `ButtonMenu.Label` too long for the row ends with an ellipsis.
@@ -48,7 +48,7 @@ Both take `render` and every prop of a `span`. They sit in the order they are wr
 
 Class: `margo-button-menu`. `Menu.Item` and the other items of a Menu, and `Select.Item`, carry it too.
 
-Stylesheet: `margo-ui/button-menu.css`, which imports no other stylesheet. `margo-ui/menu.css` and `margo-ui/select.css` bring it.
+Stylesheet: `margo-ui/button-menu.css`, which needs no other stylesheet of the package. `margo-ui/menu.css` and `margo-ui/select.css` bring it.
 
 ## Example
 

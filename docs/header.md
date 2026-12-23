@@ -13,11 +13,11 @@ Header(props: HeaderProps): JSX.Element
 
 ## Parts
 
-| Part              | Element | Class                   | Built on |                                         |
-| ----------------- | ------- | ----------------------- | -------- | --------------------------------------- |
-| `Header.Leading`  | `span`  | `margo-header-leading`  |          | before the title, such as a back button |
-| `Header.Title`    | `span`  | `margo-header-title`    |          | the title                               |
-| `Header.Trailing` | `span`  | `margo-header-trailing` |          | after the title, such as a close button |
+| Part              | Element | Class                   |                                         |
+| ----------------- | ------- | ----------------------- | --------------------------------------- |
+| `Header.Leading`  | `span`  | `margo-header-leading`  | before the title, such as a back button |
+| `Header.Title`    | `span`  | `margo-header-title`    | the title                               |
+| `Header.Trailing` | `span`  | `margo-header-trailing` | after the title, such as a close button |
 
 Every part takes:
 
@@ -38,7 +38,7 @@ Give the title an `id` to name a dialog with `aria-labelledby`.
 
 - A full-width row with `1rem 1.25rem` of padding and `0.75rem` between the parts.
 - The title takes the space left, `1.125rem` and semibold in `on-main`, cut after two lines.
-- Leading and trailing never shrink. The trailing slot sits at the end of the row even without a title before it.
+- Leading and trailing never shrink. The trailing slot sits at the end of the row when it comes after the title or alone; right after the leading slot, it stays next to it.
 - No client code: it works from Server Components.
 
 Class: `margo-header`.
