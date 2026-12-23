@@ -16,8 +16,6 @@ ButtonSquare(props: ButtonSquareProps): JSX.Element
 | `size`     | `string`                          |          | `"1.75rem"`  | the side of the square, any CSS length                                                                                                       |
 | `...rest`  | `ComponentProps<"button">`        |          |              | spread on the element; the props of another element, such as `href`, go on the one given to `render`                                         |
 
-Give it an `aria-label`: the icon is `aria-hidden`, so without one a screen reader has nothing to say. TypeScript does not check it.
-
 ## Parts
 
 | Part                | Element | Class                      |                         |
@@ -59,6 +57,7 @@ Give it an `aria-label`: the icon is `aria-hidden`, so without one a screen read
 - Scales down to 95% while pressed, and ripples from the point where the pointer is released, from 80% opacity, see [Ripple](./ripple.md). Neither happens while it is disabled, busy or only a look.
 - Dimmed to 40% opacity and without pointer events when disabled.
 - The icon is a `1rem` square at any size: to change it, give `ButtonSquare.Icon` a class.
+- Give it an `aria-label`: the icon is `aria-hidden`, so without one a screen reader has nothing to say. TypeScript does not check it.
 - As the trigger of a [Menu](./menu.md) or a [Popover](./popover.md), `render={<ButtonSquare />}`, it keeps its look while the popup is open: no `primary` border. As the trigger of a [Tooltip](./tooltip.md), `render={<ButtonSquare>…</ButtonSquare>}`.
 - The root is a client component. The part is a plain element: it works from Server Components.
 
