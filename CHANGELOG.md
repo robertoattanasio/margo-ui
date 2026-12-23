@@ -1,5 +1,13 @@
 # margo-ui
 
+## 11.0.1
+
+### Patch Changes
+
+- 8e5b5f2: `ButtonSquare`: a square button for an icon alone, with a ripple, `1.75rem` by default and as large as its `size`.
+
+  `Ripple` starts from `--margo-ripple-opacity`, `0.5` unless set: ButtonSquare sets it to `0.8`.
+
 ## 11.0.0
 
 ### Major Changes
